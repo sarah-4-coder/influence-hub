@@ -4,7 +4,7 @@ export const agencyContent = {
     title: ['DEPLOY INFLUENCE', 'AT SCALE.'],
     description:
       'The high-performance platform for Brands and Agencies. Discover verified creators, manage logistics, and execute multi-node campaigns with zero manual friction.',
-    cta: 'Coming Soon',
+    cta: 'Create an account',
     secondaryCta: 'Custom Campaign Blueprint',
   },
   
@@ -107,11 +107,15 @@ export const agencyContent = {
     title: 'Open Your',
     titleHighlight: 'Portal.',
     subtitle: "Brands and Agencies sign up here to access India's most vetted influencer infrastructure.",
+    brandCard: {
+      title: 'For brands',
+      description: 'Find creators, launch campaigns, and review deliverables from your brand workspace.',
+      cta: 'Create a brand account',
+    },
     agencyCard: {
-      title: 'Agency / Brand Account',
-      description:
-        'Create your professional profile, browse verified creators, and deploy campaigns instantly.',
-      cta: 'Coming Soon',
+      title: 'For agencies',
+      description: 'Manage client workspaces, creator rosters, and campaign activity from your agency dashboard.',
+      cta: 'Create an agency account',
     },
     enterpriseCard: {
       title: 'Enterprise Concierge',

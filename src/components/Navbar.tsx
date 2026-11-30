@@ -1,14 +1,14 @@
+import { platformLinks } from "@/lib/platformLinks";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 
 interface NavbarProps {
-  onOpenBrandForm: () => void;
   variant?: "influencer" | "agency";
 }
 
-const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
+const Navbar = ({ variant = "agency" }: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const toggleMobileMenu = () => setIsMobileMenuOpen(open => !open);
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   const navLinks =
@@ -38,7 +38,12 @@ const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
           { href: "#proof", label: "Evidence", highlight: true },
         ];
 
-  const ctaText = variant === "influencer" ? "Join Network" : "Get Access";
+  const loginLinks = variant === "influencer"
+    ? [{ href: platformLinks.creator.login, label: "Login" }]
+    : [
+        { href: platformLinks.brand.login, label: "Brand login" },
+        { href: platformLinks.agency.login, label: "Agency login" },
+      ];
 
   return (
     <>
@@ -59,7 +64,7 @@ const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
           </span>
         </div>
 
-        <div className="hidden md:flex space-x-12 text-[10px] uppercase font-black tracking-[0.3em] text-muted-foreground">
+        <div className="hidden xl:flex space-x-12 text-[10px] uppercase font-black tracking-[0.3em] text-muted-foreground">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -71,30 +76,22 @@ const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden xl:flex items-center space-x-4">
           <ThemeToggle />
-          {variant === "influencer" ? (
-            <a
-              href="https://platform.dotfluence.in/login"
-              className="btn-protocol px-6 py-2.5 rounded-sm text-[10px] dark:hover:bg-white"
-            >
-              Login
+          {loginLinks.map(link => (
+            <a key={link.href} href={link.href} className="btn-protocol whitespace-nowrap rounded-sm px-4 py-2.5 text-[10px] dark:hover:bg-white">
+              {link.label}
             </a>
-          ) : (
-            <a
-              // href="https://platform.dotfluence.in/company/login"
-              className=" hidden btn-protocol px-6 py-2.5 rounded-sm text-[10px] dark:hover:bg-white"
-            >
-              {/* Login */}
-            </a>
-          )}
+          ))}
         </div>
 
         {/* Mobile Hamburger Button */}
         <button
           onClick={toggleMobileMenu}
-          className="md:hidden text-foreground hover:text-primary transition-colors z-[110]"
+          className="xl:hidden text-foreground hover:text-primary transition-colors z-[110]"
           aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="landing-mobile-menu"
         >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -102,7 +99,8 @@ const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`fixed inset-0 z-[99] bg-background/95 backdrop-blur-lg transition-all duration-500 md:hidden ${
+        id="landing-mobile-menu"
+        className={`fixed inset-0 z-[99] bg-background/95 backdrop-blur-lg transition-all duration-500 xl:hidden ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
@@ -123,32 +121,11 @@ const Navbar = ({ onOpenBrandForm, variant = "agency" }: NavbarProps) => {
           ))}
           <div className="pt-8 flex flex-col items-center space-y-6">
             <ThemeToggle />
-            {variant === "influencer"? (
-              <a
-                href="https://platform.dotfluence.in/login"
-                onClick={closeMobileMenu}
-                className="btn-protocol dark:hover:bg-white px-8 py-4 rounded-sm text-sm"
-              >
-                Login
+            {loginLinks.map(link => (
+              <a key={link.href} href={link.href} onClick={closeMobileMenu} className="btn-protocol rounded-sm px-8 py-4 text-sm dark:hover:bg-white">
+                {link.label}
               </a>
-            ):(
-              <a
-                // href="https://platform.dotfluence.in/company/login"
-                onClick={closeMobileMenu}
-                className="hidden btn-protocol dark:hover:bg-white px-8 py-4 rounded-sm text-sm"
-              >
-                {/* Login */}
-              </a>
-            )}
-            {/* <button
-              onClick={() => {
-                closeMobileMenu();
-                onOpenBrandForm();
-              }}
-              className="btn-protocol dark:hover:bg-white px-8 py-4 rounded-sm text-sm"
-            >
-              {ctaText}
-            </button> */}
+            ))}
           </div>
         </div>
       </div>

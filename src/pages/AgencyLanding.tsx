@@ -34,8 +34,8 @@ const AgencyLanding = () => {
   return (
     <div className={`relative ${theme === 'dark' ? 'dot-matrix scanline' : 'social-pattern'}`}>
       {theme === 'dark' ? <ParallaxBlobs /> : <LightThemeDecorations />}
-      <Navbar onOpenBrandForm={openBrandForm} variant="agency" />
-      <HeroSection content={agencyContent.hero} onOpenBrandForm={openBrandForm} variant="agency" />
+      <Navbar variant="agency" />
+      <HeroSection content={agencyContent.hero} variant="agency" />
       <ManualEraSection content={agencyContent.manualEra} />
       <ServicesSection content={agencyContent.services} />
       <MarqueeSection niches={agencyContent.niches} />

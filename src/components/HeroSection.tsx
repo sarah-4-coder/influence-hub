@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { platformLinks } from "@/lib/platformLinks";
 
 interface HeroContent {
   tagline: string;
@@ -9,13 +9,11 @@ interface HeroContent {
 }
 
 interface HeroSectionProps {
-  onOpenBrandForm: () => void;
   content: HeroContent;
   variant?: "influencer" | "agency";
 }
 
 const HeroSection = ({
-  onOpenBrandForm,
   content,
   variant = "agency",
 }: HeroSectionProps) => {
@@ -33,29 +31,21 @@ const HeroSection = ({
           {content.description}
         </p>
 
-        <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 justify-center items-center">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           {variant === "influencer" ? (
-            <Link
-              to="https://platform.dotfluence.in/login"
-              className="btn-protocol dark:hover:bg-white px-12 py-5 rounded-sm text-xs "
-            >
-              {content?.cta}
-            </Link>
+            <a href={platformLinks.creator.login} className="btn-protocol dark:hover:bg-white px-12 py-5 rounded-sm text-xs">
+              {content.cta}
+            </a>
           ) : (
-            <Link
-            to=""
-              // to="https://platform.dotfluence.in/company/login"
-              className="btn-protocol dark:hover:bg-white px-12 py-5 rounded-sm text-xs "
-            >
-              {content?.cta}
-            </Link>
+            <>
+              <a href={platformLinks.brand.signup} className="btn-protocol dark:hover:bg-white px-8 py-5 rounded-sm text-xs">
+                Sign up as a brand
+              </a>
+              <a href={platformLinks.agency.signup} className="rounded-sm border border-primary/40 px-8 py-5 text-xs font-black uppercase tracking-widest text-foreground transition-colors hover:bg-primary/10">
+                Sign up as an agency
+              </a>
+            </>
           )}
-          {/* <a
-            href={variant === "influencer" ? "/agency" : "#join"}
-            className="text-[11px] font-black uppercase tracking-[0.4em] text-foreground flex items-center group"
-          >
-            {content.secondaryCta}
-          </a> */}
         </div>
       </div>
     </section>

@@ -34,8 +34,8 @@ const InfluencerLanding = () => {
   return (
     <div className={`relative ${theme === 'dark' ? 'dot-matrix scanline' : 'social-pattern'}`}>
       {theme === 'dark' ? <ParallaxBlobs /> : <LightThemeDecorations />}
-      <Navbar onOpenBrandForm={openBrandForm} variant="influencer" />
-      <HeroSection content={influencerContent.hero} onOpenBrandForm={openBrandForm} variant="influencer" />
+      <Navbar variant="influencer" />
+      <HeroSection content={influencerContent.hero} variant="influencer" />
       <ManualEraSection content={influencerContent.manualEra} />
       <ServicesSection content={influencerContent.services} />
       <MarqueeSection niches={influencerContent.niches} />

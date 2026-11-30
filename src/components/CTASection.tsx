@@ -1,5 +1,5 @@
 import { useRevealAnimation } from "@/hooks/useRevealAnimation";
-import { Link } from "react-router-dom";
+import { platformLinks } from "@/lib/platformLinks";
 
 interface CTAContent {
   title: string;
@@ -70,12 +70,12 @@ const CTASection = ({
                 <p className="text-sm text-muted-foreground mb-10 leading-relaxed font-medium">
                   {content.creatorCard?.description}
                 </p>
-                <Link
-                  to="https://platform.dotfluence.in/login"
+                <a
+                  href={platformLinks.creator.login}
                   className="btn-protocol dark:hover:bg-white w-full py-5 rounded-sm text-[10px] block text-center"
                 >
                   {content.creatorCard?.cta}
-                </Link>
+                </a>
               </div>
 
               {/* Brand Card */}
@@ -96,39 +96,29 @@ const CTASection = ({
             </>
           ) : (
             <>
-              {/* Agency Card */}
-              <div
-                className="glass p-12 rounded-[2.5rem] border-primary/20 text-left hover:bg-primary/5 transition cursor-pointer group"
-              >
-                <h4 className="text-2xl font-black uppercase tracking-tighter mb-4 text-primary">
-                  {content.agencyCard?.title}
-                </h4>
-                <p className="text-sm text-muted-foreground mb-10 leading-relaxed font-medium">
-                  {content.agencyCard?.description}
-                </p>
-                <Link
-                  to="https://platform.dotfluence.in/company/signup"
-                  className="btn-protocol dark:hover:bg-white w-full py-5 rounded-sm text-[10px] block text-center opacity-50 cursor-not-allowed pointer-events-none"
-                >
-                  {content.agencyCard?.cta}
-                </Link>
-              </div>
-
-              {/* Enterprise Card */}
-              <div
-                className="glass p-12 rounded-[2.5rem] border-border text-left hover:bg-foreground/5 transition cursor-pointer group"
-                onClick={onOpenBrandForm}
-              >
-                <h4 className="text-2xl font-black uppercase tracking-tighter mb-4 text-foreground">
-                  {content.enterpriseCard?.title}
-                </h4>
-                <p className="text-sm text-muted-foreground mb-10 leading-relaxed font-medium">
-                  {content.enterpriseCard?.description}
-                </p>
-                <button className="bg-foreground text-background font-black w-full py-5 rounded-sm text-[10px] uppercase tracking-widest hover:bg-foreground/90 transition">
-                  {content.enterpriseCard?.cta}
-                </button>
-              </div>
+              {(["brand", "agency"] as const).map(role => {
+                const card = role === "brand" ? content.brandCard : content.agencyCard;
+                return (
+                  <div key={role} className="glass flex flex-col rounded-[2.5rem] border-primary/20 p-8 text-left md:p-12">
+                    <h3 className="mb-4 text-2xl font-black uppercase tracking-tighter text-primary">{card?.title}</h3>
+                    <p className="mb-8 flex-1 text-sm font-medium leading-relaxed text-muted-foreground">{card?.description}</p>
+                    <a href={platformLinks[role].signup} className="btn-protocol block w-full rounded-sm py-5 text-center text-[10px] dark:hover:bg-white">
+                      {card?.cta}
+                    </a>
+                    <a href={platformLinks[role].login} className="mt-4 self-center text-sm font-semibold text-foreground underline-offset-4 hover:underline">
+                      {role === "brand" ? "Brand login" : "Agency login"}
+                    </a>
+                  </div>
+                );
+              })}
+              {content.enterpriseCard && (
+                <div className="flex flex-col items-center gap-3 text-center md:col-span-2">
+                  <p className="text-sm text-muted-foreground">{content.enterpriseCard.description}</p>
+                  <button type="button" onClick={onOpenBrandForm} className="text-sm font-semibold text-foreground underline underline-offset-4">
+                    {content.enterpriseCard.cta}
+                  </button>
+                </div>
+              )}
             </>
           )}
         </div>
