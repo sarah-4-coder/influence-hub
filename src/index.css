@@ -1,356 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Serif:ital@0;1&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;500;700&display=swap");
-
 @layer base {
   :root {
-    /* Light theme - Influencer-centric with bold blue gradients */
-    --neon: 204 70% 53%;
-    --background: 0 0% 98%;
-    --foreground: 210 20% 15%;
-
+    --background: 0 0% 100%;
+    --foreground: 270 20% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 15%;
-
+    --card-foreground: 270 20% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 15%;
-
-    --primary: 204 70% 53%;
+    --popover-foreground: 270 20% 11%;
+    --primary: 217 91% 60%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 204 60% 95%;
-    --secondary-foreground: 204 70% 30%;
-
-    --muted: 210 10% 92%;
-    --muted-foreground: 210 10% 45%;
-
-    --accent: 195 85% 55%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84% 60%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 270 20% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 270 6% 42%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 270 20% 11%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 204 70% 53%;
-
-    --radius: 0.5rem;
-
-    --glass-bg: 0 0% 100% / 0.7;
-    --glass-border: 210 20% 90%;
-
-    /* Light theme gradients - Blue based */
-    --gradient-primary: linear-gradient(
-      135deg,
-      hsl(204 70% 53%),
-      hsl(220 70% 55%),
-      hsl(195 85% 55%)
-    );
-    --gradient-secondary: linear-gradient(
-      135deg,
-      hsl(40 95% 60%),
-      hsl(204 70% 53%)
-    );
-    --gradient-accent: linear-gradient(
-      135deg,
-      hsl(195 85% 55%),
-      hsl(170 70% 50%)
-    );
+    --border: 270 10% 88%;
+    --input: 270 10% 88%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
   }
 
-  .dark {
-    --neon: 75 100% 50%;
-    --background: 0 0% 1%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 4%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 75 100% 50%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 75 100% 50%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 100% / 0.05;
-    --input: 0 0% 100% / 0.05;
-    --ring: 75 100% 50%;
-
-    --glass-bg: 0 0% 100% / 0.02;
-    --glass-border: 0 0% 100% / 0.05;
-
-    --gradient-primary: linear-gradient(
-      135deg,
-      hsl(75 100% 50%),
-      hsl(75 100% 40%)
-    );
-    --gradient-secondary: linear-gradient(
-      135deg,
-      hsl(75 100% 50%),
-      hsl(85 90% 45%)
-    );
-    --gradient-accent: linear-gradient(
-      135deg,
-      hsl(170 60% 40%),
-      hsl(75 100% 50%)
-    );
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    @apply bg-background text-foreground;
-    font-family: "Plus Jakarta Sans", sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     overflow-x: hidden;
   }
-
-  .font-heading {
-    font-family: "Space Grotesk", sans-serif;
-  }
+  :focus-visible { outline: 3px solid #8134af; outline-offset: 3px; }
 }
 
 @layer components {
-  .dot-matrix {
-    background-image: radial-gradient(
-      hsl(var(--primary) / 0.1) 1px,
-      transparent 0
-    );
-    background-size: 30px 30px;
+  /* Creator pages: the Creator Studio look (cream, Instagram gradient). */
+  .site-creator {
+    --ink: #1c1424; --muted: #6a6175; --line: #2a1a3a17; --surface: #fff;
+    --gradient: linear-gradient(45deg, #f9a03f, #ee2a7b 45%, #8134af 75%, #515bd4);
+    --button: linear-gradient(45deg, #c71c64, #8134af 62%, #515bd4);
+    min-height: 100vh; color: var(--ink);
+    background:
+      radial-gradient(700px 480px at 100% 0, #ee2a7b24, transparent),
+      radial-gradient(640px 460px at 0 40%, #515bd41f, transparent),
+      radial-gradient(420px 320px at 0 0, #f9a03f1f, transparent),
+      #faf6f2;
   }
-
-  /* Light theme social pattern */
-  .social-pattern {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%233498DB' stroke-width='0.5' opacity='0.15'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' ry='5'%3E%3C/rect%3E%3Cpath d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z'%3E%3C/path%3E%3Cline x1='17.5' y1='6.5' x2='17.51' y2='6.5'%3E%3C/line%3E%3C/svg%3E");
-    background-size: 80px 80px;
+  .site-creator h1, .site-creator h2, .site-creator h3 { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; letter-spacing: -0.035em; }
+  .site-creator em { font: italic 400 1.08em "Instrument Serif", Georgia, serif; letter-spacing: 0; }
+  .creator-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px;
+    background: var(--button, linear-gradient(45deg, #c71c64, #8134af 62%, #515bd4)); color: #fff; font-weight: 800;
+    box-shadow: 0 10px 26px #8134af44; transition: transform .15s ease, box-shadow .15s ease;
   }
-
-  .dark .social-pattern {
-    background-image: none;
+  .creator-button:hover { transform: translateY(-1px); box-shadow: 0 14px 30px #8134af55; }
+  .creator-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px;
+    border-radius: 999px; font-weight: 700; color: var(--ink); background: #ffffffb3; border: 1px solid var(--line);
   }
+  .creator-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 14px 40px #8134af14; }
+  .creator-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; background: #8134af14; color: #5b2b85; }
+  .creator-gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .creator-fill { background: var(--gradient); color: #fff; }
 
-  .glass {
-    background: hsl(var(--glass-bg));
-    backdrop-filter: blur(20px);
-    border: 1px solid hsl(var(--glass-border));
+  /* Brand and agency pages: the business workspace look (near-black, blue, Outfit). */
+  .site-brand {
+    --ink: #f5f7fb; --muted: #9aa3b5; --line: #ffffff14; --surface: #0c0f16; --blue: #3b82f6;
+    min-height: 100vh; color: var(--ink); background: radial-gradient(900px 520px at 80% -10%, #3b82f62e, transparent), #050505;
   }
-
-  .neon-text {
-    color: hsl(var(--primary));
-    text-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  .site-brand h1, .site-brand h2, .site-brand h3 { font-family: Outfit, "Plus Jakarta Sans", sans-serif; font-weight: 650; letter-spacing: -0.045em; }
+  .brand-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px;
+    border-radius: 12px; background: var(--blue, #3b82f6); color: #fff; font-weight: 700; transition: background .15s ease;
   }
-
-  .neon-border-glow {
-    @apply transition-all duration-300;
+  .brand-button:hover { background: #2563eb; }
+  .brand-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px;
+    border-radius: 12px; font-weight: 600; color: var(--ink); border: 1px solid #ffffff24; background: #ffffff08;
   }
-
-  .neon-border-glow:hover {
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 30px hsl(var(--primary) / 0.1);
+  .brand-ghost:hover { background: #ffffff12; }
+  .brand-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .brand-rings { position: relative; isolation: isolate; overflow: hidden; }
+  .brand-rings::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: repeating-radial-gradient(ellipse at 110% 125%, transparent 0 18px, #3b82f614 19px 20px, transparent 21px 32px);
+    mask-image: linear-gradient(90deg, transparent 30%, #000);
   }
+  .site-brand :focus-visible { outline-color: #60a5fa; }
 
-  .btn-protocol {
-    @apply bg-primary text-primary-foreground font-extrabold uppercase tracking-widest transition-all duration-300;
-  }
-
-  .btn-protocol:hover {
-    @apply -translate-y-0.5;
-    box-shadow: 0 10px 30px hsl(var(--primary) / 0.4);
-  }
-
-  /* Light theme gradient button */
-  .btn-gradient {
-    background: var(--gradient-primary);
-    @apply text-white font-extrabold uppercase tracking-widest transition-all duration-300;
-  }
-
-  .btn-gradient:hover {
-    @apply -translate-y-0.5 scale-105;
-    box-shadow: 0 15px 40px hsl(var(--primary) / 0.5);
-  }
-
-  .dark .btn-protocol:hover {
-    @apply bg-white;
-  }
-
-  .scanline::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      hsl(var(--primary) / 0.05),
-      transparent
-    );
-    animation: scanline 8s linear infinite;
-    pointer-events: none;
-  }
-
-  /* Gradient text for light theme */
-  .gradient-text {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .dark .gradient-text {
-    background: none;
-    -webkit-text-fill-color: hsl(var(--primary));
-    color: hsl(var(--primary));
-  }
-}
-
-@layer utilities {
-  @keyframes scanline {
-    0% {
-      transform: translateY(-100%);
-    }
-    100% {
-      transform: translateY(100%);
-    }
-  }
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .animate-marquee {
-    animation: marquee 40s linear infinite;
-  }
-
-  .animate-marquee:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(50px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .reveal-animation {
-    animation: reveal-up 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  /* Sparkle animation */
-  @keyframes sparkle {
-    0%,
-    100% {
-      opacity: 0;
-      transform: scale(0) rotate(0deg);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1) rotate(180deg);
-    }
-  }
-
-  .animate-sparkle {
-    animation: sparkle 2s ease-in-out infinite;
-  }
-
-  /* Confetti float animation */
-  @keyframes confetti-float {
-    0% {
-      transform: translateY(0) rotate(0deg);
-      opacity: 1;
-    }
-    100% {
-      transform: translateY(-100vh) rotate(720deg);
-      opacity: 0;
-    }
-  }
-
-  .animate-confetti {
-    animation: confetti-float 8s ease-out infinite;
-  }
-
-  /* Blob morph animation */
-  @keyframes blob-morph {
-    0%,
-    100% {
-      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    }
-    25% {
-      border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
-    }
-    50% {
-      border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%;
-    }
-    75% {
-      border-radius: 60% 40% 60% 30% / 70% 30% 50% 60%;
-    }
-  }
-
-  .animate-blob {
-    animation: blob-morph 10s ease-in-out infinite;
-  }
-
-  /* Gradient shift animation */
-  @keyframes gradient-shift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
-  }
-
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient-shift 5s ease infinite;
-  }
-}
-
-/* =========================================
-   Custom Scrollbar – Dotfluence Landing
-   Theme-aware (Light + Dark)
-========================================= */
-
-/* Chrome, Edge, Safari */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent)));
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, hsl(var(--accent)), hsl(var(--primary)));
-}
-
-/* Firefox */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--primary)) transparent;
 }
