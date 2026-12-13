@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 
 const PLANS = {
   brand: [
-    { name: "First campaign", price: "Free", unit: "", note: "Your first self-managed campaign", fee: "0% Dotfluence fee", points: ["Campaign board and CRM", "Creator lookup", "Post verification", "Payments and ledger"], highlight: false },
-    { name: "Campaign pass", price: "₹999", unit: "one time", note: "Publish one more campaign", fee: "+ 7% on creator payouts", points: ["Everything in the free campaign", "Paid or barter campaigns", "Draft approvals and negotiation", "Reports of verified posts"], highlight: false },
+    { name: "First campaign", price: "Free", unit: "", note: "Your first self-managed campaign", fee: "0% Dotfluence fee", points: ["Campaign board and CRM", "Creator lookup", "Influencer Discovery and creator roster", "Post verification", "Payments and ledger"], highlight: false },
+    { name: "Campaign pass", price: "₹999", unit: "one time", note: "Publish one more campaign", fee: "+ 7% on creator payouts", points: ["Everything in the free campaign", "Paid or barter campaigns", "Content approvals and negotiation", "Reports of verified posts"], highlight: false },
     { name: "Monthly", price: "₹2,999", unit: "per month", note: "For brands running campaigns all the time", fee: "+ 7% on creator payouts", points: ["Everything in the pass", "Publish campaigns all month", "Best value from 3 campaigns a month", "Renews when you choose"], highlight: true },
   ],
   agency: [
-    { name: "First campaign", price: "Free", unit: "", note: "Shared across your clients", fee: "0% Dotfluence fee", points: ["Client workspaces", "Creator roster import", "Campaign board and CRM", "Payments and ledger"], highlight: false },
+    { name: "First campaign", price: "Free", unit: "", note: "Shared across your clients", fee: "0% Dotfluence fee", points: ["Client workspaces", "Creator roster import", "Influencer Discovery", "Campaign board and CRM", "Payments and ledger"], highlight: false },
     { name: "Agency pass", price: "₹1,499", unit: "one time", note: "One campaign, for any client", fee: "+ 7% on creator payouts", points: ["Everything in the free campaign", "Application inbox across clients", "Campaign portfolio", "Client finance view"], highlight: false },
     { name: "Agency monthly", price: "₹4,999", unit: "per month", note: "One plan covers every client workspace", fee: "+ 7% on creator payouts", points: ["Everything in the pass", "Publish for any client all month", "Shared Discovery access", "Renews when you choose"], highlight: true },
   ],

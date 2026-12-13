@@ -1,5 +1,5 @@
-import { ArrowRight, BellRing, CalendarCheck, CircleDollarSign, FileCheck2, Gift, Inbox, Link2, ListChecks, MessageSquareText, Receipt, ShieldCheck, Wallet } from "lucide-react";
-import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { ArrowRight, BellRing, CalendarCheck, CircleDollarSign, FileCheck2, FileDown, FileSignature, Gift, Hash, Inbox, Link2, ListChecks, LogOut, MessageSquareText, Receipt, Search, ShieldCheck, Smartphone, Wallet, Zap } from "lucide-react";
+import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, PaymentTrack, Tile } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
@@ -14,8 +14,8 @@ const PROTECTION = [
 const JOURNEY = [
   { Icon: ListChecks, title: "Pick a campaign", body: "Filter by niche. Each one shows the brand, brief, deliverables, fee and payment date." },
   { Icon: MessageSquareText, title: "Agree the fee", body: "Take the standard rate or ask for more. Counter-offers happen in the open, in writing." },
-  { Icon: FileCheck2, title: "Get the draft approved", body: "Submit your content. The brand approves it or asks for changes before anything goes live." },
-  { Icon: CircleDollarSign, title: "Post and get paid", body: "We check the post on your account, then pay 100% of your fee to UPI or bank." },
+  { Icon: FileCheck2, title: "Post and share the link", body: "Post on Instagram and paste the link. We check it on your account, tags included, straight away." },
+  { Icon: CircleDollarSign, title: "Get approved and paid", body: "The brand approves the post or asks for a fix. Then we pay 100% of your fee to UPI or bank." },
 ];
 
 const MORE = [
@@ -23,11 +23,19 @@ const MORE = [
   { Icon: Link2, title: "Apply from a link", body: "Brands can invite you on WhatsApp or SMS. Tap the link, verify your number and you’re in." },
   { Icon: Inbox, title: "Leads come to you", body: "Brands who find your media kit send enquiries to your Leads inbox with their brief and budget." },
   { Icon: Wallet, title: "Your payout, your way", body: "UPI or bank transfer. Save both and UPI is used first. Change it any time in settings." },
+  { Icon: Zap, title: "Fast track to shortlisting", body: "Happy with the standard rate? Say so when you apply and your application is fast-tracked." },
+  { Icon: FileSignature, title: "A signed agreement", body: "Fee, deliverables and timeline go into a partnership agreement you sign digitally and can download any time." },
+  { Icon: Hash, title: "Caption tags, ready to copy", body: "The exact @mentions and #hashtags the brand needs, copied in one tap so nothing is missed." },
+  { Icon: FileDown, title: "Receipts and invoices", body: "Download a payout receipt and invoice for every paid campaign, with any tax deduction shown." },
+  { Icon: Search, title: "Search campaigns", body: "Find campaigns by name, brand or niche, and see only the ones that match your niches." },
+  { Icon: Smartphone, title: "On your phone, like an app", body: "Add Dotfluence to your home screen and turn on alerts for new campaigns and updates. Opt in to WhatsApp campaign invites too." },
+  { Icon: LogOut, title: "Change of plans? Leave", body: "If a campaign no longer works for you, leave it from the campaign page." },
+  { Icon: Receipt, title: "Confirm your payment", body: "When a payout is sent, tap ‘Yes, received’ or ‘No, not yet’. If it hasn’t arrived, our team follows up." },
 ];
 
 function MyCampaigns() {
   const groups: [string, string, [string, string, number][]][] = [
-    ["Needs your action", "bg-[#ee2a7b]", [["Brew Lane · Cold brew launch", "Submit your draft by 22 Jan", 3], ["StrideFit · Run challenge", "Brand offered ₹13,500. Accept or counter", 5]]],
+    ["Needs your action", "bg-[#ee2a7b]", [["Brew Lane · Cold brew launch", "Submit your post link by 22 Jan", 3], ["StrideFit · Run challenge", "Brand offered ₹13,500. Accept or counter", 5]]],
     ["Waiting on brand", "bg-amber-400", [["Glow Theory · Monsoon Reel", "Post verified · paid by 30 Jan", 0]]],
     ["Completed", "bg-emerald-500", [["Nuvo Home · Diwali edit", "₹9,000 paid · UTR saved", 7]]],
   ];
@@ -94,13 +102,13 @@ const CreatorCampaigns = () => {
         eyebrow="Your campaigns, sorted"
         title={<>Always know <em className="creator-gradient-text">what’s next.</em></>}
         body="My campaigns groups everything by what needs doing: what needs your action, what’s waiting on the brand, what’s done and what closed. No more scrolling through chats to find the brief."
-        points={["Needs your action: drafts to submit, offers to answer", "Waiting on brand: approvals and payments in progress", "Completed: posts verified and payments made"]}
+        points={["Needs your action: post links to submit, offers to answer", "Waiting on brand: approvals and payments in progress", "Completed: posts verified and payments made"]}
         visual={<MyCampaigns />}
       />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Also included" title="More ways to land work" />
-        <div className="mt-10"><FeatureGrid audience="creator" columns={4} items={MORE} /></div>
+        <div className="mt-10"><FeatureList audience="creator" items={MORE} /></div>
       </section>
 
       <CtaBand audience="creator" title={<>Stop chasing. <em className="creator-gradient-text">Start getting paid.</em></>} body="Join free with your Instagram username and see the campaigns open for you." />

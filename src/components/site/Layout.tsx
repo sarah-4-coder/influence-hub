@@ -7,7 +7,9 @@ import { cn } from "@/lib/utils";
 
 export type Audience = "home" | "creator" | "brand";
 
-export const CREATOR_NAV = [
+type NavItem = { to: string; label: string; short?: string };
+
+export const CREATOR_NAV: NavItem[] = [
   { to: "/creators", label: "Overview" },
   { to: "/creators/campaigns", label: "Campaigns & pay" },
   { to: "/creators/growth", label: "Grow" },
@@ -15,10 +17,11 @@ export const CREATOR_NAV = [
   { to: "/creators/faq", label: "FAQ" },
 ];
 
-export const BRAND_NAV = [
+export const BRAND_NAV: NavItem[] = [
   { to: "/brands", label: "Overview" },
-  { to: "/brands/creator-lookup", label: "Creator lookup" },
-  { to: "/brands/sourcing", label: "Managed sourcing" },
+  { to: "/brands/discovery", label: "Discovery" },
+  { to: "/brands/creator-lookup", label: "Creator lookup", short: "Lookup" },
+  { to: "/brands/sourcing", label: "Managed sourcing", short: "Sourcing" },
   { to: "/brands/campaigns", label: "Campaigns" },
   { to: "/brands/payments", label: "Payments" },
   { to: "/agencies", label: "Agencies" },
@@ -88,11 +91,11 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
 
   return (
     <header className="site-nav" data-scrolled={scrolled || open}>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className={cn("mx-auto flex h-16 items-center justify-between gap-3 px-4 sm:px-6", audience === "brand" ? "max-w-7xl" : "max-w-6xl")}>
         <Wordmark audience={audience} />
         {links.length > 0 && (
           <nav aria-label="Pages" className={cn("hidden items-center gap-0.5 whitespace-nowrap", audience === "brand" ? "xl:flex" : "lg:flex")}>
-            {links.map(link => <NavLink key={link.to} to={link.to} end className="nav-link">{link.label}</NavLink>)}
+            {links.map(link => <NavLink key={link.to} to={link.to} end className="nav-link" title={link.short ? link.label : undefined}>{link.short ?? link.label}</NavLink>)}
           </nav>
         )}
         <div className="flex items-center gap-2">
@@ -264,6 +267,24 @@ export function FeatureGrid({ items, audience }: { items: Feature[]; audience: A
         body: feature.body,
         visual: <FeatureCard feature={feature} index={index} total={items.length} audience={audience} />,
       }))} />
+  );
+}
+
+/** A compact grid of small feature cards, for longer lists that shouldn't each take a scroll step. */
+export function FeatureList({ items, audience }: { items: Feature[]; audience: Audience }) {
+  const brand = audience === "brand";
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(({ Icon, title, body }, index) => (
+        <Reveal as="li" key={title} delay={(index % 3) * 60} className={cn("flex gap-4 p-5", brand ? "brand-card" : "creator-card")}>
+          <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", brand ? "bg-[#3b82f6]/15 text-[var(--accent-ink)]" : "bg-[#ee2a7b]/10 text-[#c1176a]")}><Icon className="size-5" aria-hidden="true" /></span>
+          <div className="min-w-0">
+            <h3 className="font-bold leading-snug">{title}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{body}</p>
+          </div>
+        </Reveal>
+      ))}
+    </ul>
   );
 }
 

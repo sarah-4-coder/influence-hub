@@ -8,6 +8,7 @@ const FAQ: [string, [string, string][]][] = [
     ["What if a brand doesn’t pay?", "Brands get reminders 3 days before the deadline and on the day. If they miss it, they can’t publish new campaigns until they pay, and our team follows up. After the deadline you can tell us if your money didn’t arrive."],
     ["Is any tax deducted?", "Campaign fees are shown as gross amounts. If the law requires a deduction such as TDS, it’s recorded so you have it for your tax filing."],
     ["Can I negotiate the fee?", "Yes. When you apply you can take the standard rate or ask for more. The brand can accept or send a counter-offer, all in writing."],
+    ["Do I get a receipt?", "Yes. Every paid campaign has a payout receipt and an invoice you can download from the campaign page."],
   ]],
   ["Instagram", [
     ["Do you need my Instagram password?", "Never. We read public numbers (followers, likes, comments and recent posts) through Instagram’s official API, the same data anyone can see on your profile."],
@@ -15,6 +16,7 @@ const FAQ: [string, [string, string][]][] = [
     ["How are posts checked?", "After you post, Dotfluence checks the content on your own account, including the caption tags the brand asked for, like @brand or #ad."],
   ]],
   ["Account and data", [
+    ["Is there an app?", "Add Dotfluence to your phone’s home screen and it opens like an app. Turn on alerts to hear about new campaigns and updates, and opt in to campaign invites on WhatsApp if you like."],
     ["Who can see my phone number?", "Your login phone stays private. A business email and phone are only shown to verified brands and agencies if you choose to add them."],
     ["Can I delete my data?", "Yes. You can ask us to remove your profile and data at any time from the data deletion page."],
     ["I have a question that isn’t here.", "Write to us from the contact page. A real person replies."],

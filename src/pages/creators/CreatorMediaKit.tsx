@@ -1,8 +1,14 @@
-import { ArrowRight, BadgeCheck, Inbox, Lock, MousePointerClick, RefreshCw, Share2, Sparkles, Star } from "lucide-react";
-import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { ArrowRight, BadgeCheck, Eye, Inbox, Lock, MousePointerClick, QrCode, RefreshCw, Share2, Sparkles, Star, Tags } from "lucide-react";
+import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { Sticker } from "@/components/site/Motion";
 import { LeadCard, MediaKitPhone } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
+
+const EXTRAS = [
+  { Icon: Tags, title: "Your services and prices", body: "List up to 6 services, like a Reel, a Story set, a carousel or UGC, each with your price or ‘Contact for pricing’." },
+  { Icon: QrCode, title: "A card with a QR code", body: "Download a ‘Work with me’ card with a QR code that opens your media kit. Great for events and DMs." },
+  { Icon: Eye, title: "Try it before you join", body: "Type your username on the free portfolio page to see your score and portfolio before you sign up." },
+];
 
 const FEATURES = [
   { Icon: Sparkles, title: "Built for you in one tap", body: "Your photo, bio, followers, engagement and best posts come straight from Instagram. Nothing to design." },
@@ -30,6 +36,7 @@ const CreatorMediaKit = () => {
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="What’s inside" title={<>A rate card that <em className="creator-gradient-text">sells you.</em></>} />
         <div className="mt-10"><FeatureGrid audience="creator" items={FEATURES} /></div>
+        <div className="mt-10"><FeatureList audience="creator" items={EXTRAS} /></div>
       </section>
 
       <Split

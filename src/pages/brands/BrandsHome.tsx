@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Building2, ClipboardList, FileSpreadsheet, IndianRupee, KanbanSquare, SearchCheck, ShieldAlert, UserRoundSearch, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, ClipboardList, Compass, Contact, FileSpreadsheet, IndianRupee, KanbanSquare, SearchCheck, ShieldAlert, UserRoundSearch, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CtaBand, Hero, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
 import { ScrollStory, Sticker } from "@/components/site/Motion";
@@ -7,17 +7,19 @@ import { platformLinks } from "@/lib/platformLinks";
 
 const PROBLEMS = [
   ["You can’t trust the numbers", "Insights arrive as screenshots. Bought followers look the same as real ones until the campaign flops."],
-  ["Finding creators eats weeks", "Scrolling hashtags, DMing hundreds, waiting for rate cards that never come."],
+  ["Finding creators eats weeks", "Scrolling hashtags, DMing hundreds, and tracking it all in a Google Sheet nobody updates."],
   ["Nobody checks the post", "Wrong caption, missing #ad, deleted after a day. You find out when the client does."],
   ["Payments are a mess", "Paying 40 creators one by one, no ledger, no proof, and a finance team asking questions."],
 ];
 
 const PRODUCT = [
   { to: "/brands/creator-lookup", Icon: UserRoundSearch, title: "Creator lookup", body: "Check any Instagram creator’s real followers, engagement and recent posts before you pay them, even if they’re not on Dotfluence." },
+  { to: "/brands/discovery", Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, then push the right ones into your campaign." },
+  { to: "/brands/discovery", Icon: Contact, title: "Creator roster", body: "Your own creator list, imported from a spreadsheet once. Filter it, save lists and assign creators to campaigns." },
   { to: "/brands/sourcing", Icon: ClipboardList, title: "Managed sourcing", body: "Send a brief. Our team hand-picks a shortlist of creators that fit your audience, budget and dates." },
-  { to: "/brands/campaigns", Icon: KanbanSquare, title: "Campaigns & CRM", body: "Post a campaign, review applicants on a board, negotiate, approve drafts and get every post verified." },
+  { to: "/brands/campaigns", Icon: KanbanSquare, title: "Campaigns & CRM", body: "Post a campaign, review applicants on a board, negotiate, and approve every post once it’s verified." },
   { to: "/brands/payments", Icon: Wallet, title: "Payments & ledger", body: "Pay every creator in one checkout after the campaign. Every rupee logged, exportable to CSV." },
-  { to: "/agencies", Icon: Building2, title: "Built for agencies", body: "A workspace for every client, one login, one plan, and a creator roster you can import from a spreadsheet." },
+  { to: "/agencies", Icon: Building2, title: "Built for agencies", body: "A workspace for every client, one login, one plan and one inbox for every application." },
   { to: "/pricing", Icon: IndianRupee, title: "Simple pricing", body: "Your first campaign is free. Then a ₹999 pass or a monthly plan, plus a small fee on creator payouts." },
 ];
 
@@ -73,16 +75,16 @@ const BrandsHome = () => {
         heading={<SectionTitle eyebrow="How it works" title={<>From first search to <em className="brand-gradient-text">final payout.</em></>} />}
         steps={[
           { eyebrow: "Before you spend anything", title: "See the real numbers, and the red flags", body: "Followers, engagement, likes, comments and recent posts from Instagram’s official API. If engagement is too low for the follower count, we warn you.", visual: <LookupShot warning /> },
-          { eyebrow: "While it runs", title: "Every creator on one board", body: "Shortlist, negotiate and approve drafts in one place. No spreadsheets, no group chats.", visual: <BoardShot /> },
+          { eyebrow: "While it runs", title: "Every creator on one board", body: "Shortlist, negotiate and approve content in one place. No spreadsheets, no group chats.", visual: <BoardShot /> },
           { eyebrow: "After the post goes live", title: "Pay for what was actually posted", body: "We check every post on the creator’s own account, tags included, and record likes and comments after 24 hours and 7 days.", visual: <div className="flex justify-center"><VerifyShot /></div> },
           { eyebrow: "At the end", title: "One payment, every creator paid", body: "Pay the whole campaign in one checkout by your deadline. We pay each creator and log every amount.", visual: <PaymentsShot /> },
         ]} />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="The platform" title="Everything from first search to final payout" body="Explore each part in detail." />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PRODUCT.map(({ to, Icon, title, body }, index) => (
-            <Reveal key={to} delay={(index % 3) * 70}>
+            <Reveal key={title} delay={(index % 4) * 60}>
               <Link to={to} className="brand-card group flex h-full flex-col p-6 transition-colors hover:border-[#3b82f6]/50">
                 <span className="grid size-11 place-items-center rounded-xl bg-[#3b82f6]/15"><Icon className="size-5 text-[var(--accent-ink)]" aria-hidden="true" /></span>
                 <h3 className="mt-4 text-xl font-semibold">{title}</h3>
@@ -100,12 +102,12 @@ const BrandsHome = () => {
           <Reveal className="brand-card p-7">
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--muted)]">Self-managed</p>
             <h3 className="mt-2 text-2xl font-semibold">You drive, we keep it honest</h3>
-            <p className="mt-2 leading-relaxed text-[var(--muted)]">You handle communication, negotiation and draft approvals in the workspace. Dotfluence verifies posts and handles payments. First campaign free, then 7% on creator payouts plus a pass or plan.</p>
+            <p className="mt-2 leading-relaxed text-[var(--muted)]">You handle communication, negotiation and content approvals in the workspace. Dotfluence verifies posts and handles payments. First campaign free, then 7% on creator payouts plus a pass or plan.</p>
           </Reveal>
           <Reveal className="rounded-2xl border border-[#3b82f6]/40 bg-[radial-gradient(500px_260px_at_100%_0,#3b82f633,transparent),var(--surface)] p-7" delay={80}>
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--accent-ink)]">Dotfluence Managed Service</p>
             <h3 className="mt-2 text-2xl font-semibold">Our team runs the campaign</h3>
-            <p className="mt-2 leading-relaxed text-[var(--muted)]">We talk to creators, negotiate, approve drafts and chase deliverables for you. 17% on creator payouts, no pass needed. You can also hand a running campaign over to us.</p>
+            <p className="mt-2 leading-relaxed text-[var(--muted)]">We talk to creators, negotiate, approve content and chase deliverables for you. 17% on creator payouts, no pass needed. You can also hand a running campaign over to us.</p>
           </Reveal>
         </div>
       </section>

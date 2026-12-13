@@ -1,5 +1,5 @@
-import { ArrowRight, BookUser, Building2, ClipboardList, Inbox, KanbanSquare, LayoutGrid, MessageCircle, Repeat2, Search, SlidersHorizontal, UsersRound, Wallet } from "lucide-react";
-import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Activity, ArrowRight, BookUser, Building2, ClipboardList, Compass, FileDown, Inbox, KanbanSquare, LayoutGrid, Lock, MessageCircle, Repeat2, Search, SlidersHorizontal, UsersRound, Wallet } from "lucide-react";
+import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { ScrollStory, Sticker } from "@/components/site/Motion";
 import { BoardShot, PaymentsShot, RosterShot, WorkspacesShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
@@ -8,6 +8,8 @@ const WORKSPACES = [
   { Icon: Building2, title: "A workspace per client", body: "Each client brand gets its own workspace: campaigns, creators, approvals and money kept apart." },
   { Icon: Repeat2, title: "Switch in one tap", body: "Jump between clients from the navbar. One login for your whole team, no shared passwords." },
   { Icon: Inbox, title: "One inbox for every application", body: "Review creator applications across all your clients’ campaigns from one Activity feed." },
+  { Icon: Activity, title: "Live activity feed", body: "Recent status changes across every client in one feed: who applied, who signed, who posted." },
+  { Icon: FileDown, title: "Export the CRM", body: "Download applications across all clients as a CSV for reports and client calls." },
   { Icon: KanbanSquare, title: "Campaign portfolio", body: "Every campaign across every client, searchable by campaign or client, with an ‘Open workspace’ shortcut." },
 ];
 
@@ -19,6 +21,8 @@ const ROSTER = [
 ];
 
 const MORE = [
+  { Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, and push them into any client’s campaign." },
+  { Icon: Lock, title: "Encrypted rosters", body: "Saved rosters are encrypted in your browser before they reach our servers." },
   { Icon: Search, title: "Creator lookup for every client", body: "Vet any creator’s real numbers before you pitch them to a client." },
   { Icon: ClipboardList, title: "Sourcing on demand", body: "Send Dotfluence a client brief and get a tailored shortlist, without hiring." },
   { Icon: Wallet, title: "Client finance, separated", body: "A finance view per client: funding, payouts and fees, ready for your invoice to them." },
@@ -71,7 +75,7 @@ const Agencies = () => {
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Also for agencies" title="The rest of your toolkit" />
-        <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={MORE} /></div>
+        <div className="mt-10"><FeatureList audience="brand" items={MORE} /></div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">

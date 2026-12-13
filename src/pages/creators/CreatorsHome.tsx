@@ -8,7 +8,7 @@ import { platformLinks } from "@/lib/platformLinks";
 const BEFORE_AFTER = [
   ["Asking brands for your money for months", "The payment date is on the campaign before you apply"],
   ["Brands that disappear after you post", "Brands who miss the date can’t publish new campaigns"],
-  ["Fees and briefs changing in DMs", "Fee, deliverables and caption rules agreed in writing"],
+  ["Fees and briefs changing in DMs", "Fee, deliverables and caption rules in an agreement you sign"],
   ["Rate card as a screenshot", "A live media kit with official Instagram numbers"],
   ["Guessing what to post next", "A score out of 100 and a daily AI coach"],
 ];
@@ -86,7 +86,7 @@ const CreatorsHome = () => {
         heading={<SectionTitle eyebrow="How it works" title={<>From sign up to <em className="creator-gradient-text">paid.</em></>} />}
         steps={[
           { eyebrow: "Step 1", title: "Join with your Instagram", body: "Add your username. We fill in your photo, bio and numbers. Add your niche, city and payout details and you’re done.", visual: <GrowthPhone /> },
-          { eyebrow: "Step 2", title: "Apply to campaigns", body: "See the fee, the work and the payment date. Apply, agree the fee, get your draft approved and post.", visual: <CampaignsPhone /> },
+          { eyebrow: "Step 2", title: "Apply to campaigns", body: "See the fee, the work and the payment date. Apply, agree the fee, then post and share the link.", visual: <CampaignsPhone /> },
           { eyebrow: "Step 3", title: "Get paid on the date", body: "We check your post is live with the right caption and tags. Then the money comes to your UPI or bank.", visual: <div className="flex justify-center"><PaymentTrack /></div> },
           { eyebrow: "Bonus", title: "Get found by brands", body: "Your media kit updates itself, and brands can send you deals straight from it.", visual: <MediaKitPhone /> },
         ]} />

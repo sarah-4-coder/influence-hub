@@ -14,6 +14,7 @@ const CreatorMediaKit = lazy(() => import("./pages/creators/CreatorMediaKit"));
 const CreatorFaq = lazy(() => import("./pages/creators/CreatorFaq"));
 const BrandsHome = lazy(() => import("./pages/brands/BrandsHome"));
 const BrandLookup = lazy(() => import("./pages/brands/BrandLookup"));
+const BrandDiscovery = lazy(() => import("./pages/brands/BrandDiscovery"));
 const BrandSourcing = lazy(() => import("./pages/brands/BrandSourcing"));
 const BrandCampaigns = lazy(() => import("./pages/brands/BrandCampaigns"));
 const BrandPayments = lazy(() => import("./pages/brands/BrandPayments"));
@@ -46,6 +47,7 @@ const App = () => (
             <Route path="/creators/faq" element={<CreatorFaq />} />
             <Route path="/brands" element={<BrandsHome />} />
             <Route path="/brands/creator-lookup" element={<BrandLookup />} />
+            <Route path="/brands/discovery" element={<BrandDiscovery />} />
             <Route path="/brands/sourcing" element={<BrandSourcing />} />
             <Route path="/brands/campaigns" element={<BrandCampaigns />} />
             <Route path="/brands/payments" element={<BrandPayments />} />

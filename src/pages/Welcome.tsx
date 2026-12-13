@@ -28,7 +28,7 @@ const PAINS = [
 const FLOW = [
   { who: "Brand", title: "Posts a campaign", body: "The brief, the budget and the date creators get paid, all set before anyone applies." },
   { who: "Creator", title: "Applies and agrees a fee", body: "Creators with real Instagram numbers apply. The fee is agreed in writing." },
-  { who: "Dotfluence", title: "Checks the post", body: "The brand approves the content. Then we check the live post on Instagram." },
+  { who: "Dotfluence", title: "Checks the post", body: "We check the live post on Instagram, tags included. Then the brand approves it." },
   { who: "Dotfluence", title: "Handles the payment", body: "The brand pays through Dotfluence. The creator gets the full fee, on time." },
 ];
 

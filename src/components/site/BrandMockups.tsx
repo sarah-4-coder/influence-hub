@@ -23,7 +23,7 @@ export function BoardShot({ className }: { className?: string }) {
   const columns = [
     { name: "Applied", count: 24, people: [["RS", "@riya.styles", "18.2K"], ["KM", "@kabir.moves", "42K"]] },
     { name: "Negotiation", count: 3, people: [["AN", "@anaya.eats", "9.8K"]], note: "Counter ₹9,000" },
-    { name: "Content Submitted", count: 5, people: [["DV", "@dev.vlogs", "61K"], ["SP", "@sana.paints", "27K"]], note: "Review draft" },
+    { name: "Content Submitted", count: 5, people: [["DV", "@dev.vlogs", "61K"], ["SP", "@sana.paints", "27K"]], note: "Review content" },
     { name: "Completed", count: 7, people: [["MK", "@meera.kitchen", "33K"]], verified: true },
   ];
   return (
@@ -206,11 +206,47 @@ export function WorkspacesShot({ className }: { className?: string }) {
   );
 }
 
+/** Influencer Discovery: registered creators, filters and business contacts. */
+export function DiscoveryShot({ className }: { className?: string }) {
+  const creators = [
+    ["AK", "@aanya.creates", "Beauty · Mumbai", "48.2K", "5.8%", true],
+    ["PR", "@priya.runs", "Fitness · Pune", "22K", "6.4%", true],
+    ["DV", "@dev.vlogs", "Travel · Jaipur", "61K", "3.9%", false],
+    ["SP", "@sana.paints", "Art · Kolkata", "27K", "7.1%", true],
+  ] as const;
+  return (
+    <Browser className={className} url="/company/influencers" label="Influencer Discovery">
+      <div className="space-y-3 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-outfit text-base font-semibold">Influencer Discovery</p>
+          <span className={cn(pill, "bg-emerald-400/15 text-emerald-300")}>2 selected</span>
+        </div>
+        <div className="flex flex-wrap gap-1.5 text-[10px]">
+          <span className="flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-white/40"><Search className="size-3.5 shrink-0" aria-hidden="true" />Search by name or niche</span>
+          {["Beauty", "Mumbai", "10K+", "3%+ engagement"].map(chip => <span key={chip} className="rounded-lg bg-[#3b82f6]/15 px-2 py-1.5 font-bold text-[#93c5fd]">{chip}</span>)}
+        </div>
+        <ul className="space-y-1.5">
+          {creators.map(([initials, handle, meta, followers, rate, contact], index) => (
+            <li key={handle} className={cn("flex items-center gap-2 rounded-lg border p-2", index < 2 ? "border-[#3b82f6]/40 bg-[#3b82f6]/10" : "border-white/5 bg-[#0e121b]")}>
+              <span className={cn("grid size-4 shrink-0 place-items-center rounded border", index < 2 ? "border-[#3b82f6] bg-[#3b82f6]" : "border-white/20")}>{index < 2 && <Check className="size-3" aria-hidden="true" />}</span>
+              <Avatar initials={initials} size="size-7" />
+              <div className="min-w-0 flex-1"><p className="truncate text-[11px] font-bold">{handle}</p><p className="truncate text-[9px] text-white/45">{meta}</p></div>
+              <span className="text-right text-[10px]"><b>{followers}</b><span className="block text-white/40">{rate}</span></span>
+              {contact && <span className="hidden rounded-md bg-white/5 px-1.5 py-0.5 text-[9px] text-white/60 sm:inline">Business contact</span>}
+            </li>
+          ))}
+        </ul>
+        <span className="block rounded-lg bg-[#3b82f6] py-2 text-center font-bold">Push 2 creators to campaign</span>
+      </div>
+    </Browser>
+  );
+}
+
 /** Roster import: map spreadsheet columns. */
-export function RosterShot({ className }: { className?: string }) {
+export function RosterShot({ className, url = "/agency/roster" }: { className?: string; url?: string }) {
   const map = [["Name", "Full Name"], ["IG", "Instagram Handle"], ["Mobile", "Phone Number"], ["City", "City"], ["Niche", "Niches"]];
   return (
-    <Browser className={className} url="/agency/roster" label="Creator roster import">
+    <Browser className={className} url={url} label="Creator roster import">
       <div className="space-y-3 p-4">
         <div className="flex items-center justify-between"><p className="font-outfit text-base font-semibold">Map columns</p><span className="flex items-center gap-1 text-white/50"><FileSpreadsheet className="size-3.5" aria-hidden="true" />roster_jan.csv · 418 rows</span></div>
         <ul className="space-y-1.5">

@@ -153,8 +153,8 @@ export function CampaignsPhone({ className }: { className?: string }) {
 export function PaymentTrack({ className }: { className?: string }) {
   const steps: [string, string, boolean][] = [
     ["Fee agreed in writing", "₹12,000 · 1 Reel + 2 Stories", true],
-    ["Draft approved by the brand", "Changes asked once, approved 14 Jan", true],
     ["Post checked live on Instagram", "Caption and tags match the brief", true],
+    ["Content approved by the brand", "Fix asked once, approved 14 Jan", true],
     ["Paid to your UPI", "Due 30 Jan · reference saved", false],
   ];
   return (
