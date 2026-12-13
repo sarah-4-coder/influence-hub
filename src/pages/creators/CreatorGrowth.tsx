@@ -1,6 +1,7 @@
 import { BarChart3, Clapperboard, Hash, ImagePlus, LineChart, Share2, Sparkles, Type, Users } from "lucide-react";
 import { ScoreForm } from "@/components/site/ScoreForm";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { GrowthPhone, PostStat } from "@/components/site/CreatorMockups";
 
 const PARTS = [
@@ -39,6 +40,7 @@ const CreatorGrowth = () => {
         title={<>Know your Instagram score. <em className="creator-gradient-text">Grow faster.</em></>}
         body="Get a free score out of 100 and simple tips on what to post next. No password needed."
         actions={<ScoreForm className="max-w-xl" id="growth-handle" />}
+        stickers={<><Sticker className="left-0 top-24" rotate={-8} delay={0}>🚀 +6 this week</Sticker><Sticker className="right-0 top-8" rotate={8} delay={1}>🏆 Excellent</Sticker><Sticker className="bottom-14 left-4" rotate={-5} delay={2}>🎬 Reels win</Sticker></>}
         visual={<GrowthPhone />}
       />
 

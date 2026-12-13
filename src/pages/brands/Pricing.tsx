@@ -40,10 +40,10 @@ const Pricing = () => {
       <section className="mx-auto max-w-6xl px-4 pb-6 pt-12 text-center sm:px-6 sm:pt-16">
         <SectionTitle center eyebrow="Pricing" title={<>Start free. <em className="brand-gradient-text">Pay as you grow.</em></>}
           body="No setup fee, no contract, and your first campaign has no Dotfluence fee. Creators always join free." />
-        <Reveal className="mt-8 inline-flex rounded-full border border-[var(--line)] bg-[#0c0f16] p-1" >
+        <Reveal className="mt-8 inline-flex rounded-full border border-[var(--line)] bg-[var(--surface)] p-1" >
           {(["brand", "agency"] as const).map(option => (
             <button key={option} type="button" onClick={() => setAudience(option)} aria-pressed={audience === option}
-              className={cn("min-h-10 rounded-full px-5 text-sm font-bold transition-colors", audience === option ? "bg-[#3b82f6] text-white" : "text-[var(--muted)] hover:text-white")}>
+              className={cn("min-h-10 rounded-full px-5 text-sm font-bold transition-colors", audience === option ? "bg-[#3b82f6] text-white" : "text-[var(--muted)] hover:text-[var(--ink)]")}>
               {option === "brand" ? "Brands" : "Agencies"}
             </button>
           ))}
@@ -52,14 +52,14 @@ const Pricing = () => {
 
       <section className="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:px-6 md:grid-cols-3">
         {PLANS[audience].map(plan => (
-          <div key={plan.name} className={cn("relative flex flex-col rounded-2xl border p-6 sm:p-7", plan.highlight ? "border-[#3b82f6]/60 bg-[radial-gradient(400px_220px_at_50%_0,#3b82f633,transparent),#0c0f16]" : "border-[var(--line)] bg-[#0c0f16]")}>
+          <div key={plan.name} className={cn("relative flex flex-col rounded-2xl border p-6 sm:p-7", plan.highlight ? "border-[#3b82f6]/60 bg-[radial-gradient(400px_220px_at_50%_0,#3b82f633,transparent),var(--surface)]" : "border-[var(--line)] bg-[var(--surface)]")}>
             {plan.highlight && <span className="absolute -top-3 left-6 rounded-full bg-[#3b82f6] px-3 py-1 text-[11px] font-bold">Most popular</span>}
             <p className="font-bold">{plan.name}</p>
             <p className="mt-3 flex items-baseline gap-2"><span className="font-outfit text-5xl font-semibold tracking-tight">{plan.price}</span><span className="text-sm text-[var(--muted)]">{plan.unit}</span></p>
             <p className="mt-1 text-sm text-[var(--muted)]">{plan.note}</p>
-            <p className="mt-4 rounded-lg bg-white/5 px-3 py-2 text-sm font-bold text-[#93c5fd]">{plan.fee}</p>
+            <p className="mt-4 rounded-lg bg-[var(--soft)] px-3 py-2 text-sm font-bold text-[var(--accent-ink)]">{plan.fee}</p>
             <ul className="mt-5 flex-1 space-y-2.5 text-[15px]">
-              {plan.points.map(point => <li key={point} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-[#60a5fa]" aria-hidden="true" />{point}</li>)}
+              {plan.points.map(point => <li key={point} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-[var(--accent-ink)]" aria-hidden="true" />{point}</li>)}
             </ul>
             <a href={audience === "brand" ? platformLinks.brand.signup : platformLinks.agency.signup} className={cn("mt-7", plan.highlight ? "brand-button" : "brand-ghost !min-h-12")}>
               {plan.price === "Free" ? "Start free" : "Get started"} <ArrowRight className="size-4" aria-hidden="true" />
@@ -73,7 +73,7 @@ const Pricing = () => {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {EXTRAS.map(([name, price, body], index) => (
             <Reveal key={name} delay={(index % 2) * 60} className="brand-card p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-lg font-semibold">{name}</h3><p className="font-outfit text-lg font-semibold text-[#93c5fd]">{price}</p></div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-lg font-semibold">{name}</h3><p className="font-outfit text-lg font-semibold text-[var(--accent-ink)]">{price}</p></div>
               <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{body}</p>
             </Reveal>
           ))}
@@ -82,7 +82,7 @@ const Pricing = () => {
 
       <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <SectionTitle eyebrow="Questions" title="Pricing, plainly" />
-        <div className="mt-8 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[#0c0f16]">
+        <div className="mt-8 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
           {FAQ.map(([q, a]) => <div key={q} className="p-5 sm:p-6"><h3 className="font-semibold">{q}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)]">{a}</p></div>)}
         </div>
       </section>

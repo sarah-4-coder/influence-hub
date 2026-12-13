@@ -1,5 +1,6 @@
 import { ArrowRight, AtSign, BadgeCheck, CalendarClock, Copy, Heart, History, ImageIcon, MessageCircle, ShieldAlert, TrendingUp, Users } from "lucide-react";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { LookupShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -29,12 +30,13 @@ const BrandLookup = () => {
         title={<>Check any creator <em className="brand-gradient-text">before you pay them.</em></>}
         body="Type an Instagram handle and get the truth in seconds: real followers, engagement, average likes and comments, how often they post and what they posted. Works for any Creator or Business account, even if they’re not on Dotfluence yet."
         actions={<a href={platformLinks.brand.signup} className="brand-button">Try creator lookup <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        stickers={<><Sticker dark className="-top-4 right-4" rotate={5} delay={0}>⚠ Red flag spotted</Sticker><Sticker dark className="-bottom-4 left-4" rotate={-4} delay={1.4}>Official Instagram data</Sticker></>}
         visual={<LookupShot />}
       />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <Reveal className="brand-card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
-          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#3b82f6]/15"><AtSign className="size-6 text-[#93c5fd]" aria-hidden="true" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#3b82f6]/15"><AtSign className="size-6 text-[var(--accent-ink)]" aria-hidden="true" /></span>
           <div className="min-w-0">
             <h2 className="text-xl font-semibold sm:text-2xl">Paste “@username” or an instagram.com link. Tap Analyze.</h2>
             <p className="mt-1 text-[var(--muted)]">Numbers come from Instagram’s official API: public data only, no passwords, no scraping, no screenshots.</p>
@@ -63,7 +65,7 @@ const BrandLookup = () => {
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <Reveal className="brand-card grid gap-6 p-6 sm:p-8 md:grid-cols-3">
           {[["30", "new lookups every 24 hours on each account"], ["3 days", "a profile you checked stays free to reopen"], ["₹0", "lookups are included with your workspace"]].map(([value, label]) => (
-            <div key={label}><p className="font-outfit text-4xl font-semibold text-[#93c5fd]">{value}</p><p className="mt-1 text-sm text-[var(--muted)]">{label}</p></div>
+            <div key={label}><p className="font-outfit text-4xl font-semibold text-[var(--accent-ink)]">{value}</p><p className="mt-1 text-sm text-[var(--muted)]">{label}</p></div>
           ))}
         </Reveal>
       </section>

@@ -230,7 +230,7 @@ export function RosterShot({ className }: { className?: string }) {
 /** A delivered post, checked on Instagram with its numbers recorded. */
 export function VerifyShot({ className }: { className?: string }) {
   return (
-    <div className={cn("brand-card w-full max-w-sm p-4", className)} aria-label="A verified campaign post">
+    <div className={cn("force-dark brand-card w-full max-w-sm p-4", className)} aria-label="A verified campaign post">
       <div className="flex items-center gap-2.5">
         <Avatar initials="MK" size="size-9" />
         <div className="min-w-0 flex-1"><p className="text-sm font-bold">@meera.kitchen</p><p className="text-xs text-[var(--muted)]">Reel · posted 12 Jan</p></div>
@@ -255,7 +255,7 @@ export function VerifyShot({ className }: { className?: string }) {
 /** Payment deadline card: the brand's promise, fixed at publishing. */
 export function DeadlineCard({ className }: { className?: string }) {
   return (
-    <div className={cn("brand-card w-full max-w-sm space-y-3 p-4", className)} aria-label="Payment deadline">
+    <div className={cn("force-dark brand-card w-full max-w-sm space-y-3 p-4", className)} aria-label="Payment deadline">
       <p className="flex items-center gap-2 text-sm font-bold"><Clock className="size-4 text-[#93c5fd]" aria-hidden="true" />Payment deadline · 30 Jan</p>
       <p className="text-xs leading-relaxed text-[var(--muted)]">Pay approved creators through Dotfluence by this date. It can’t be changed after publishing, and new campaigns pause while a payment is overdue.</p>
       <div className="flex items-center justify-between rounded-xl bg-[#3b82f6]/10 p-3">

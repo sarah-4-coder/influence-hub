@@ -1,5 +1,6 @@
 import { ArrowRight, BellRing, CalendarCheck, CircleDollarSign, FileCheck2, Gift, Inbox, Link2, ListChecks, MessageSquareText, Receipt, ShieldCheck, Wallet } from "lucide-react";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, PaymentTrack, Tile } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -60,6 +61,7 @@ const CreatorCampaigns = () => {
         title={<>See your pay and your payday <em className="creator-gradient-text">before you say yes.</em></>}
         body="On Dotfluence every paid campaign shows what you’ll earn and the date you’ll be paid, before you apply. The brand pays us, and we pay you. Simple."
         actions={<a href={platformLinks.creator.signup} className="creator-button">Find campaigns <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        stickers={<><Sticker className="left-0 top-16" rotate={-7} delay={0}>📅 Paid by 30 Jan</Sticker><Sticker className="bottom-20 right-0" rotate={6} delay={1.5}>✅ Post verified</Sticker></>}
         visual={<CampaignsPhone />}
       />
 

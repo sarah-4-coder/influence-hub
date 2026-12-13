@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, Filter, Gift, Handshake, LayoutList, Link2, MessageSquareReply, Rows3, Send, UserRoundCheck } from "lucide-react";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { BoardShot, VerifyShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -32,6 +33,7 @@ const BrandCampaigns = () => {
         title={<>Every creator, every stage, <em className="brand-gradient-text">one board.</em></>}
         body="Post a campaign and creators with official Instagram numbers apply. Shortlist, negotiate, approve drafts and see each post verified, without a single spreadsheet or WhatsApp group."
         actions={<a href={platformLinks.brand.signup} className="brand-button">Post your first campaign free <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        stickers={<><Sticker dark className="-top-4 right-6" rotate={5} delay={0}>31 to review</Sticker><Sticker dark className="-bottom-4 left-4" rotate={-4} delay={1.3}>✓ Draft approved</Sticker></>}
         visual={<BoardShot />}
       />
 
@@ -47,8 +49,8 @@ const BrandCampaigns = () => {
             <p className="text-sm font-bold text-[var(--muted)]">{label as string}</p>
             <ol className="mt-3 flex flex-wrap gap-2">
               {(stages as string[]).map((stage, index) => (
-                <li key={stage} className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-[#0c0f16] py-1.5 pl-1.5 pr-3.5 text-sm font-semibold">
-                  <span className="grid size-6 place-items-center rounded-full bg-[#3b82f6]/20 text-[11px] font-bold text-[#93c5fd]">{index + 1}</span>{stage}
+                <li key={stage} className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] py-1.5 pl-1.5 pr-3.5 text-sm font-semibold">
+                  <span className="grid size-6 place-items-center rounded-full bg-[#3b82f6]/20 text-[11px] font-bold text-[var(--accent-ink)]">{index + 1}</span>{stage}
                 </li>
               ))}
             </ol>
@@ -75,7 +77,7 @@ const BrandCampaigns = () => {
         body="Campaign growing faster than your team? Request a handover from the campaign page and Dotfluence Managed Service takes over creator communication, negotiation and approvals. The managed fee applies to new payouts from then on."
         visual={
           <Reveal className="brand-card mx-auto max-w-sm p-6">
-            <Handshake className="size-7 text-[#93c5fd]" aria-hidden="true" />
+            <Handshake className="size-7 text-[var(--accent-ink)]" aria-hidden="true" />
             <p className="mt-3 text-xl font-semibold">Request handover</p>
             <p className="mt-1 text-sm text-[var(--muted)]">Our team reviews and takes over. Your board, drafts and history stay where they are.</p>
             <span className="mt-5 block rounded-xl bg-[#3b82f6] py-2.5 text-center text-sm font-bold">Hand over to Dotfluence</span>

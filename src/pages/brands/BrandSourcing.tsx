@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarDays, ClipboardList, FileText, IndianRupee, ListPlus, MapPin, Receipt, Target, Users } from "lucide-react";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { SourcingShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -29,6 +30,7 @@ const BrandSourcing = () => {
         title={<>Tell us who you need. <em className="brand-gradient-text">We’ll find them.</em></>}
         body="Skip weeks of scrolling and DMs. Share your audience, budget and timeline, and the Dotfluence team hand-picks a shortlist of registered creators who fit, with a note on why each one works for you."
         actions={<a href={platformLinks.brand.signup} className="brand-button">Request a shortlist <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        stickers={<><Sticker dark className="-top-4 left-6" rotate={-5} delay={0}>Hand-picked for you</Sticker><Sticker dark className="-bottom-4 right-4" rotate={4} delay={1.2}>1 click to add all</Sticker></>}
         visual={<SourcingShot />}
       />
 
@@ -61,7 +63,7 @@ const BrandSourcing = () => {
               const I = Icon as typeof ClipboardList;
               return (
                 <div key={title as string} className="flex gap-4">
-                  <div className="flex flex-col items-center"><span className="grid size-10 place-items-center rounded-xl bg-[#3b82f6]/15"><I className="size-5 text-[#93c5fd]" aria-hidden="true" /></span>{index < 3 && <span className="mt-1 w-px flex-1 bg-[#3b82f6]/30" />}</div>
+                  <div className="flex flex-col items-center"><span className="grid size-10 place-items-center rounded-xl bg-[#3b82f6]/15"><I className="size-5 text-[var(--accent-ink)]" aria-hidden="true" /></span>{index < 3 && <span className="mt-1 w-px flex-1 bg-[#3b82f6]/30" />}</div>
                   <div className="pb-2"><p className="font-semibold">{title as string}</p><p className="text-sm text-[var(--muted)]">{body as string}</p></div>
                 </div>
               );

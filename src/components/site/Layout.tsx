@@ -1,6 +1,7 @@
 import { useEffect, useState, type ElementType, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { Bubbles, HeroStage, Rise, ScrollStory, ScrollSwing, Tilt, Words, useMouse } from "./Motion";
 import { legalLinks, platformLinks } from "@/lib/platformLinks";
 import { cn } from "@/lib/utils";
 
@@ -63,12 +64,14 @@ export function Wordmark({ audience }: { audience: Audience }) {
 }
 
 function PrimaryCta({ audience, className }: { audience: Audience; className?: string }) {
-  if (audience === "creator") return <a href={platformLinks.creator.signup} className={cn("creator-button !min-h-10 !px-4 text-sm", className)}>Join free</a>;
-  if (audience === "brand") return <a href={platformLinks.brand.signup} className={cn("brand-button !min-h-10 !px-4 text-sm", className)}>Start free</a>;
+  if (audience === "creator") return <a href={platformLinks.creator.signup} className={cn("creator-button !min-h-10 !px-4 whitespace-nowrap text-sm", className)}>Join free</a>;
+  if (audience === "brand") return <a href={platformLinks.brand.signup} className={cn("brand-button !min-h-10 !px-4 whitespace-nowrap text-sm", className)}>Start free</a>;
   return null;
 }
 
-export function SiteNav({ audience }: { audience: Audience }) {
+export type BrandTheme = "dark" | "light";
+
+export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience; theme?: BrandTheme; onToggleTheme?: () => void }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
@@ -88,7 +91,7 @@ export function SiteNav({ audience }: { audience: Audience }) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Wordmark audience={audience} />
         {links.length > 0 && (
-          <nav aria-label="Pages" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Pages" className={cn("hidden items-center gap-0.5 whitespace-nowrap", audience === "brand" ? "xl:flex" : "lg:flex")}>
             {links.map(link => <NavLink key={link.to} to={link.to} end className="nav-link">{link.label}</NavLink>)}
           </nav>
         )}
@@ -101,10 +104,16 @@ export function SiteNav({ audience }: { audience: Audience }) {
             </>
           ) : (
             <>
-              <a href={login} className="nav-link hidden sm:inline-flex">Log in</a>
+              {onToggleTheme && (
+                <button type="button" onClick={onToggleTheme} aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark theme" : "Light theme"}
+                  className="grid size-10 place-items-center rounded-full border border-current/15 transition-transform hover:rotate-12">
+                  {theme === "light" ? <Moon className="size-[18px]" aria-hidden="true" /> : <Sun className="size-[18px]" aria-hidden="true" />}
+                </button>
+              )}
+              <a href={login} className="nav-link hidden whitespace-nowrap sm:inline-flex">Log in</a>
               <PrimaryCta audience={audience} />
               <button type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="site-menu"
-                className="grid size-10 place-items-center rounded-full border border-current/15 lg:hidden" aria-label={open ? "Close menu" : "Open menu"}>
+                className={cn("grid size-10 place-items-center rounded-full border border-current/15", audience === "brand" ? "xl:hidden" : "lg:hidden")} aria-label={open ? "Close menu" : "Open menu"}>
                 {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
               </button>
             </>
@@ -112,7 +121,7 @@ export function SiteNav({ audience }: { audience: Audience }) {
         </div>
       </div>
       {open && links.length > 0 && (
-        <nav id="site-menu" aria-label="Pages" className="border-t border-[var(--line)] px-4 pb-5 pt-2 lg:hidden">
+        <nav id="site-menu" aria-label="Pages" className={cn("border-t border-[var(--line)] px-4 pb-5 pt-2", audience === "brand" ? "xl:hidden" : "lg:hidden")}>
           <ul className="mx-auto grid max-w-6xl gap-1">
             {links.map(link => (
               <li key={link.to}>
@@ -181,11 +190,20 @@ export function SiteFooter({ audience }: { audience: Audience }) {
 export function PageShell({ audience, children }: { audience: Audience; children: ReactNode }) {
   const { pathname } = useLocation();
   useReveal(pathname);
+  const [theme, setTheme] = useState<BrandTheme>(() => {
+    try { return localStorage.getItem("df-brand-theme") === "light" ? "light" : "dark"; } catch { return "dark"; }
+  });
+  const toggleTheme = () => setTheme(current => {
+    const next = current === "light" ? "dark" : "light";
+    try { localStorage.setItem("df-brand-theme", next); } catch { /* private mode */ }
+    return next;
+  });
   return (
-    <div className={cn(THEME[audience], "flex min-h-screen flex-col")}>
+    <div className={cn(THEME[audience], "relative flex min-h-screen flex-col")} data-theme={audience === "brand" ? theme : undefined}>
+      {audience !== "brand" && <Bubbles className="!fixed" />}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
-      <SiteNav audience={audience} />
-      <main id="main" className="flex-1">{children}</main>
+      <SiteNav audience={audience} theme={theme} onToggleTheme={audience === "brand" ? toggleTheme : undefined} />
+      <main id="main" className="relative z-[1] flex-1">{children}</main>
       <SiteFooter audience={audience} />
     </div>
   );
@@ -199,7 +217,7 @@ export function SectionTitle({ eyebrow, title, body, className, center }: { eyeb
   return (
     <Reveal className={cn("max-w-3xl", center && "mx-auto text-center", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-3 text-[clamp(1.9rem,4.6vw,3.2rem)] font-extrabold leading-[1.05]">{title}</h2>
+      <h2 className="mt-3 text-[clamp(1.9rem,4.6vw,3.2rem)] font-extrabold leading-[1.05]"><Words>{title}</Words></h2>
       {body && <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>}
     </Reveal>
   );
@@ -207,19 +225,39 @@ export function SectionTitle({ eyebrow, title, body, className, center }: { eyeb
 
 export type Feature = { Icon: ElementType; title: string; body: string };
 
-export function FeatureGrid({ items, audience, columns = 3 }: { items: Feature[]; audience: Audience; columns?: 2 | 3 | 4 }) {
+/** One feature, as a big card: used as the picture in a feature scroll story. */
+function FeatureCard({ feature, index, total, audience }: { feature: Feature; index: number; total: number; audience: Audience }) {
+  const { Icon, title, body } = feature;
+  const brand = audience === "brand";
   return (
-    <ul className={cn("grid gap-4 sm:grid-cols-2", columns === 3 && "lg:grid-cols-3", columns === 4 && "lg:grid-cols-4")}>
-      {items.map(({ Icon, title, body }, index) => (
-        <Reveal as="li" key={title} delay={(index % 4) * 60} className={cn("p-6", audience === "brand" ? "brand-card" : audience === "creator" ? "creator-card" : "pain-card")}>
-          <span className={cn("grid size-11 place-items-center rounded-2xl text-white", audience === "brand" ? "bg-[#3b82f6]/15 text-[#93c5fd]" : "creator-fill")}>
-            <Icon className="size-5" aria-hidden="true" />
-          </span>
-          <h3 className="mt-4 text-lg font-bold leading-snug">{title}</h3>
-          <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)]">{body}</p>
-        </Reveal>
-      ))}
-    </ul>
+    <Tilt max={6} className={cn("relative mx-auto w-full max-w-[520px] overflow-hidden p-7 sm:p-10", brand ? "pro-card !rounded-[28px]" : "fun-card !rounded-[32px]")}>
+      <div aria-hidden="true" className={cn("absolute -right-24 -top-24 size-72 rounded-full blur-3xl", brand ? "bg-[#3b82f6]/25" : "bg-[linear-gradient(45deg,#f9a03f,#ee2a7b,#8134af)] opacity-30")} />
+      <div aria-hidden="true" className={cn("absolute -bottom-28 -left-20 size-64 rounded-full blur-3xl", brand ? "bg-[#6366f1]/15" : "bg-[#515bd4]/20")} />
+      <div className="relative flex items-start justify-between">
+        <span className={cn(brand ? "pro-icon !size-20 !rounded-3xl" : "sticker-icon !size-20 !rounded-[26px]")}><Icon className="size-9" aria-hidden="true" /></span>
+        <span className={cn("font-display text-7xl font-extrabold leading-none tracking-tighter sm:text-8xl", brand ? "text-[var(--accent-ink)] opacity-25" : "creator-gradient-text opacity-40")} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+      </div>
+      <h3 className="relative mt-8 text-2xl font-extrabold leading-tight sm:text-3xl [transform:translateZ(30px)]">{title}</h3>
+      <p className="relative mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-lg [transform:translateZ(18px)]">{body}</p>
+      <div className="relative mt-8 flex items-center gap-1.5" aria-hidden="true">
+        {Array.from({ length: total }, (_, dot) => (
+          <span key={dot} className={cn("h-1.5 rounded-full transition-all", dot === index ? "w-8" : "w-1.5 opacity-25", brand ? "bg-[#3b82f6]" : "creator-fill")} />
+        ))}
+      </div>
+    </Tilt>
+  );
+}
+
+/** A feature list, shown as a pinned scroll story: titles light up on the left while big cards swap in 3D on the right. */
+export function FeatureGrid({ items, audience }: { items: Feature[]; audience: Audience; columns?: 2 | 3 | 4 }) {
+  return (
+    <ScrollStory compact tone={audience === "brand" ? "brand" : "creator"}
+      steps={items.map((feature, index) => ({
+        eyebrow: String(index + 1).padStart(2, "0"),
+        title: feature.title,
+        body: feature.body,
+        visual: <FeatureCard feature={feature} index={index} total={items.length} audience={audience} />,
+      }))} />
   );
 }
 
@@ -245,10 +283,11 @@ export function CtaBand({ audience, title, body }: { audience: "creator" | "bran
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <Reveal className={cn("relative overflow-hidden rounded-[32px] p-8 text-center sm:p-14",
-        audience === "creator" ? "bg-[#1c1424] text-white" : "brand-rings border border-[#3b82f6]/25 bg-[radial-gradient(700px_380px_at_50%_-20%,#3b82f640,transparent),#0a0d14]")}>
+        audience === "creator" ? "bg-[#1c1424] text-white" : "brand-rings border border-[#3b82f6]/25 bg-[radial-gradient(700px_380px_at_50%_-20%,#3b82f640,transparent),var(--surface)]")}>
+        <Bubbles tone={audience} />
         {audience === "creator" && <div aria-hidden="true" className="absolute -top-24 left-1/2 h-48 w-[80%] -translate-x-1/2 rounded-full bg-[linear-gradient(90deg,#f9a03f,#ee2a7b,#8134af,#515bd4)] opacity-40 blur-3xl" />}
         <h2 className="relative mx-auto max-w-2xl text-[clamp(1.9rem,4.6vw,3rem)] font-extrabold leading-tight">{title}</h2>
-        <p className="relative mx-auto mt-4 max-w-xl text-white/70">{body}</p>
+        <p className={cn("relative mx-auto mt-4 max-w-xl", audience === "creator" ? "text-white/70" : "text-[var(--muted)]")}>{body}</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           {audience === "creator" ? (
             <>
@@ -268,16 +307,19 @@ export function CtaBand({ audience, title, body }: { audience: "creator" | "bran
 }
 
 /** Top of every sub-page: words on the left, a product picture on the right (stacked on phones). */
-export function Hero({ eyebrow, title, body, actions, visual, className }: { eyebrow: string; title: ReactNode; body: ReactNode; actions?: ReactNode; visual?: ReactNode; className?: string }) {
+export function Hero({ eyebrow, title, body, actions, visual, stickers, className }: { eyebrow: string; title: ReactNode; body: ReactNode; actions?: ReactNode; visual?: ReactNode; stickers?: ReactNode; className?: string }) {
+  const mouse = useMouse();
   return (
-    <section className={cn("mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14", className)}>
+    <section {...mouse.handlers} className={cn("mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14", className)}>
       <Reveal>
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-4 text-[clamp(2.3rem,6.4vw,4.4rem)] font-extrabold leading-[1.02]">{title}</h1>
+        <h1 className="mt-4 text-[clamp(2.3rem,6.4vw,4.4rem)] font-extrabold leading-[1.02]"><Words inView={false} delay={0.1}>{title}</Words></h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>
         {actions && <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">{actions}</div>}
       </Reveal>
-      {visual && <Reveal delay={120} className="relative min-w-0">{visual}</Reveal>}
+      {visual && (
+        <div className="relative min-w-0"><HeroStage mouse={mouse} stickers={stickers}>{visual}</HeroStage></div>
+      )}
     </section>
   );
 }
@@ -299,7 +341,7 @@ export function Split({ eyebrow, title, body, points, visual, flip }: { eyebrow:
           </Reveal>
         )}
       </div>
-      <Reveal delay={100} className={cn("relative min-w-0", flip && "lg:order-1")}>{visual}</Reveal>
+      <ScrollSwing flip={flip} className={cn("relative min-w-0", flip && "lg:order-1")}>{visual}</ScrollSwing>
     </section>
   );
 }

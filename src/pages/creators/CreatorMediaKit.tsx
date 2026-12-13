@@ -1,5 +1,6 @@
 import { ArrowRight, BadgeCheck, Inbox, Lock, MousePointerClick, RefreshCw, Share2, Sparkles, Star } from "lucide-react";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { LeadCard, MediaKitPhone } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -22,6 +23,7 @@ const CreatorMediaKit = () => {
         title={<>One link to show brands <em className="creator-gradient-text">your best work.</em></>}
         body="Your media kit fills itself from Instagram: your numbers, your score and your best posts. Share the link, and brands can hire you from it."
         actions={<a href={platformLinks.creator.signup} className="creator-button">Make my media kit <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        stickers={<><Sticker className="left-0 top-20" rotate={-8} delay={0}>🔗 One link</Sticker><Sticker className="right-0 top-1/2" rotate={7} delay={1.3}>👋 Hire me</Sticker></>}
         visual={<MediaKitPhone />}
       />
 

@@ -1,14 +1,15 @@
 import { ArrowRight, BadgeCheck, Building2, ClipboardList, FileSpreadsheet, IndianRupee, KanbanSquare, SearchCheck, ShieldAlert, UserRoundSearch, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CtaBand, Hero, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
-import { BoardShot, LookupShot, VerifyShot } from "@/components/site/BrandMockups";
+import { ScrollStory, Sticker } from "@/components/site/Motion";
+import { BoardShot, LookupShot, PaymentsShot, VerifyShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
 const PROBLEMS = [
   ["You can’t trust the numbers", "Insights arrive as screenshots. Bought followers look the same as real ones until the campaign flops."],
   ["Finding creators eats weeks", "Scrolling hashtags, DMing hundreds, waiting for rate cards that never come."],
   ["Nobody checks the post", "Wrong caption, missing #ad, deleted after a day. You find out when the client does."],
-  ["Payments are a mess", "UPI to 40 creators, no ledger, no proof, and a finance team asking questions."],
+  ["Payments are a mess", "Paying 40 creators one by one, no ledger, no proof, and a finance team asking questions."],
 ];
 
 const PRODUCT = [
@@ -40,6 +41,7 @@ const BrandsHome = () => {
           <a href={platformLinks.brand.signup} className="brand-button">Start free <ArrowRight className="size-4" aria-hidden="true" /></a>
           <Link to="/agencies" className="brand-ghost !min-h-12">I run an agency</Link>
         </>}
+        stickers={<><Sticker dark className="-top-4 left-4" rotate={-5} delay={0}>✓ Post verified</Sticker><Sticker dark className="-bottom-4 right-6" rotate={4} delay={1.4}>No fake followers</Sticker></>}
         visual={<BoardShot />}
       />
 
@@ -58,8 +60,8 @@ const BrandsHome = () => {
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <Reveal className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
           {PROOF.map(({ Icon, value, label }) => (
-            <div key={label} className="bg-[#0a0d14] p-6">
-              <Icon className="size-5 text-[#60a5fa]" aria-hidden="true" />
+            <div key={label} className="bg-[var(--surface)] p-6">
+              <Icon className="size-5 text-[var(--accent-ink)]" aria-hidden="true" />
               <p className="mt-3 font-outfit text-2xl font-semibold">{value}</p>
               <p className="mt-1 text-sm text-[var(--muted)]">{label}</p>
             </div>
@@ -67,21 +69,14 @@ const BrandsHome = () => {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-2 [&>*]:min-w-0">
-          <SectionTitle eyebrow="Before you spend anything" title={<>See the real numbers, <em className="brand-gradient-text">and the red flags.</em></>}
-            body="Type any Instagram handle and get followers, engagement, average likes and comments, posting rhythm and recent posts from Instagram’s official API. If engagement is suspiciously low for the follower count, we tell you." />
-          <Reveal delay={100}><LookupShot warning /></Reveal>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-2 [&>*]:min-w-0">
-          <Reveal className="flex justify-center lg:order-1"><VerifyShot /></Reveal>
-          <SectionTitle className="lg:order-2" eyebrow="After the post goes live" title={<>Pay for what was <em className="brand-gradient-text">actually posted.</em></>}
-            body="Every post is checked on the creator’s own account, including the tags you asked for. Likes and comments are recorded after 24 hours and 7 days, so your report writes itself." />
-        </div>
-      </section>
+      <ScrollStory tone="brand"
+        heading={<SectionTitle eyebrow="How it works" title={<>From first search to <em className="brand-gradient-text">final payout.</em></>} />}
+        steps={[
+          { eyebrow: "Before you spend anything", title: "See the real numbers, and the red flags", body: "Followers, engagement, likes, comments and recent posts from Instagram’s official API. If engagement is too low for the follower count, we warn you.", visual: <LookupShot warning /> },
+          { eyebrow: "While it runs", title: "Every creator on one board", body: "Shortlist, negotiate and approve drafts in one place. No spreadsheets, no group chats.", visual: <BoardShot /> },
+          { eyebrow: "After the post goes live", title: "Pay for what was actually posted", body: "We check every post on the creator’s own account, tags included, and record likes and comments after 24 hours and 7 days.", visual: <div className="flex justify-center"><VerifyShot /></div> },
+          { eyebrow: "At the end", title: "One payment, every creator paid", body: "Pay the whole campaign in one checkout by your deadline. We pay each creator and log every amount.", visual: <PaymentsShot /> },
+        ]} />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <SectionTitle eyebrow="The platform" title="Everything from first search to final payout" body="Explore each part in detail." />
@@ -89,10 +84,10 @@ const BrandsHome = () => {
           {PRODUCT.map(({ to, Icon, title, body }, index) => (
             <Reveal key={to} delay={(index % 3) * 70}>
               <Link to={to} className="brand-card group flex h-full flex-col p-6 transition-colors hover:border-[#3b82f6]/50">
-                <span className="grid size-11 place-items-center rounded-xl bg-[#3b82f6]/15"><Icon className="size-5 text-[#93c5fd]" aria-hidden="true" /></span>
+                <span className="grid size-11 place-items-center rounded-xl bg-[#3b82f6]/15"><Icon className="size-5 text-[var(--accent-ink)]" aria-hidden="true" /></span>
                 <h3 className="mt-4 text-xl font-semibold">{title}</h3>
                 <p className="mt-1.5 flex-1 text-[15px] leading-relaxed text-[var(--muted)]">{body}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#93c5fd]">Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-ink)]">Learn more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
               </Link>
             </Reveal>
           ))}
@@ -107,8 +102,8 @@ const BrandsHome = () => {
             <h3 className="mt-2 text-2xl font-semibold">You drive, we keep it honest</h3>
             <p className="mt-2 leading-relaxed text-[var(--muted)]">You handle communication, negotiation and draft approvals in the workspace. Dotfluence verifies posts and handles payments. First campaign free, then 7% on creator payouts plus a pass or plan.</p>
           </Reveal>
-          <Reveal className="rounded-2xl border border-[#3b82f6]/40 bg-[radial-gradient(500px_260px_at_100%_0,#3b82f633,transparent),#0c0f16] p-7" delay={80}>
-            <p className="text-xs font-bold uppercase tracking-[.16em] text-[#93c5fd]">Dotfluence Managed Service</p>
+          <Reveal className="rounded-2xl border border-[#3b82f6]/40 bg-[radial-gradient(500px_260px_at_100%_0,#3b82f633,transparent),var(--surface)] p-7" delay={80}>
+            <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--accent-ink)]">Dotfluence Managed Service</p>
             <h3 className="mt-2 text-2xl font-semibold">Our team runs the campaign</h3>
             <p className="mt-2 leading-relaxed text-[var(--muted)]">We talk to creators, negotiate, approve drafts and chase deliverables for you. 17% on creator payouts, no pass needed. You can also hand a running campaign over to us.</p>
           </Reveal>

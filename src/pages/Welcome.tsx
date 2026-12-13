@@ -1,9 +1,10 @@
-import { ArrowRight, BadgeCheck, Building2, CheckCircle2, FileCheck2, Handshake, Megaphone, SearchCheck, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, CheckCircle2, SearchCheck, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import type { ElementType } from "react";
 import { Link } from "react-router-dom";
 import { PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
-import { CampaignsPhone } from "@/components/site/CreatorMockups";
-import { BoardShot } from "@/components/site/BrandMockups";
+import { CampaignsPhone, PaymentTrack } from "@/components/site/CreatorMockups";
+import { ScrollStory, ScrollSwing, Tilt, Words } from "@/components/site/Motion";
+import { BoardShot, VerifyShot } from "@/components/site/BrandMockups";
 
 const PAINS = [
   {
@@ -25,10 +26,10 @@ const PAINS = [
 ];
 
 const FLOW = [
-  { Icon: Megaphone, who: "Brand", title: "Posts a campaign", body: "The brief, the budget and the date creators get paid, all set before anyone applies." },
-  { Icon: Handshake, who: "Creator", title: "Applies and agrees a fee", body: "Creators with real Instagram numbers apply. The fee is agreed in writing." },
-  { Icon: FileCheck2, who: "Dotfluence", title: "Checks the post", body: "The brand approves the content. Then we check the live post on Instagram." },
-  { Icon: Wallet, who: "Dotfluence", title: "Handles the payment", body: "The brand pays through Dotfluence. The creator gets the full fee, on time." },
+  { who: "Brand", title: "Posts a campaign", body: "The brief, the budget and the date creators get paid, all set before anyone applies." },
+  { who: "Creator", title: "Applies and agrees a fee", body: "Creators with real Instagram numbers apply. The fee is agreed in writing." },
+  { who: "Dotfluence", title: "Checks the post", body: "The brand approves the content. Then we check the live post on Instagram." },
+  { who: "Dotfluence", title: "Handles the payment", body: "The brand pays through Dotfluence. The creator gets the full fee, on time." },
 ];
 
 const PROMISES = [
@@ -50,20 +51,20 @@ function Perks({ items, iconClass }: { items: [ElementType, string][]; iconClass
 function Choice({ compact }: { compact?: boolean }) {
   return (
     <div className="grid gap-4 text-left md:grid-cols-2">
-      <Link to="/creators" className="group relative flex flex-col overflow-hidden rounded-[28px] bg-[#faf6f2] p-6 text-[#1c1424] shadow-[0_30px_80px_-30px_#ee2a7b80] transition-transform hover:-translate-y-1 sm:p-8">
+      <Tilt className="rounded-[28px]" max={5}><Link to="/creators" className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#faf6f2] p-6 text-[#1c1424] shadow-[0_30px_80px_-30px_#ee2a7b80] transition-transform hover:-translate-y-1 sm:p-8">
         <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-[linear-gradient(45deg,#f9a03f,#ee2a7b,#8134af)] opacity-25 blur-3xl" />
         <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#8134af]"><Sparkles className="size-4" aria-hidden="true" /> I’m a creator</p>
         <h2 className="relative mt-3 font-display text-[clamp(1.7rem,3.6vw,2.4rem)] font-extrabold leading-[1.05]">Get brand deals. <span className="creator-gradient-text">Get paid on time.</span></h2>
         {!compact && <Perks iconClass="text-[#8134af]" items={[[Wallet, "Free to join. Keep your full fee"], [ShieldCheck, "See your payday before you say yes"], [BadgeCheck, "Free Instagram score and media kit"]]} />}
         <span className="creator-button relative mt-5 w-full sm:mt-6 sm:w-fit">I’m a creator <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-      </Link>
+      </Link></Tilt>
 
-      <Link to="/brands" className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#3b82f6]/30 bg-[radial-gradient(520px_300px_at_100%_0,#3b82f645,transparent),#05070b] p-6 text-[#f5f7fb] shadow-[0_30px_80px_-30px_#3b82f680] transition-transform hover:-translate-y-1 sm:p-8">
+      <Tilt className="rounded-[28px]" max={5}><Link to="/brands" className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-[#3b82f6]/30 bg-[radial-gradient(520px_300px_at_100%_0,#3b82f645,transparent),#05070b] p-6 text-[#f5f7fb] shadow-[0_30px_80px_-30px_#3b82f680] transition-transform hover:-translate-y-1 sm:p-8">
         <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#93c5fd]"><Building2 className="size-4" aria-hidden="true" /> I’m a brand or agency</p>
         <h2 className="relative mt-3 font-outfit text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold leading-[1.05] tracking-[-0.04em]">Find real creators. <span className="brand-gradient-text">Pay for real results.</span></h2>
         {!compact && <Perks iconClass="text-[#60a5fa]" items={[[SearchCheck, "Check any creator’s real numbers"], [CheckCircle2, "Every post checked before you pay"], [Building2, "One login for all your clients"]]} />}
         <span className="brand-button relative mt-5 w-full sm:mt-6 sm:w-fit">I’m a brand or agency <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-      </Link>
+      </Link></Tilt>
     </div>
   );
 }
@@ -81,7 +82,7 @@ const Welcome = () => {
             <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" aria-hidden="true" /> The Instagram campaign platform
           </span>
           <h1 className="mx-auto mt-5 max-w-4xl text-[clamp(2.4rem,7vw,5rem)] font-extrabold leading-[1]">
-            Brand deals, <em className="creator-gradient-text">made simple.</em>
+            <Words inView={false} delay={0.1}>Brand deals, <em className="creator-gradient-text">made simple.</em></Words>
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
             Dotfluence connects Instagram creators with brands and agencies. Fair deals, real numbers and payments on time.
@@ -95,11 +96,11 @@ const Welcome = () => {
       <section className="relative mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <SectionTitle center eyebrow="What is Dotfluence?" title={<>One place where creators and brands <em className="creator-gradient-text">work together.</em></>}
           body="Brands post campaigns. Creators apply. Dotfluence checks the numbers, checks the posts and makes sure everyone gets paid." />
-        <Reveal className="relative mx-auto mt-12 grid max-w-5xl items-end gap-6 text-left md:grid-cols-[1fr_300px]" delay={120}>
+        <ScrollSwing className="relative mx-auto mt-12 max-w-5xl"><div className="relative grid items-end gap-6 text-left md:grid-cols-[1fr_300px]">
           <div aria-hidden="true" className="absolute inset-x-10 -top-6 h-40 rounded-full bg-[linear-gradient(90deg,#f9a03f,#ee2a7b,#8134af,#3b82f6)] opacity-25 blur-3xl" />
           <BoardShot className="relative hidden md:block" />
           <CampaignsPhone className="relative" />
-        </Reveal>
+        </div></ScrollSwing>
       </section>
 
       {/* 3. The problem */}
@@ -125,23 +126,17 @@ const Welcome = () => {
         </div>
       </section>
 
-      {/* 4. How it works */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <SectionTitle eyebrow="How it works" title={<>We stand in the middle, so <em className="creator-gradient-text">both sides keep their word.</em></>} />
-        <ol className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {FLOW.map(({ Icon, who, title, body }, index) => (
-            <Reveal as="li" key={title} delay={index * 80} className="pain-card relative">
-              <div className="flex items-center justify-between">
-                <span className="creator-gradient-text font-display text-4xl font-extrabold">0{index + 1}</span>
-                <span className="grid size-10 place-items-center rounded-xl bg-white/5"><Icon className="size-5 text-white/80" aria-hidden="true" /></span>
-              </div>
-              <p className="mt-4 text-[11px] font-extrabold uppercase tracking-[.16em] text-[var(--muted)]">{who}</p>
-              <h3 className="mt-1 text-xl font-bold">{title}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)]">{body}</p>
-            </Reveal>
-          ))}
-        </ol>
+      {/* 4. How it works: pinned story */}
+      <ScrollStory tone="creator"
+        heading={<SectionTitle eyebrow="How it works" title={<>We stand in the middle, so <em className="creator-gradient-text">both sides keep their word.</em></>} />}
+        steps={[
+          { eyebrow: "01 · Brand", title: FLOW[0].title, body: FLOW[0].body, visual: <BoardShot /> },
+          { eyebrow: "02 · Creator", title: FLOW[1].title, body: FLOW[1].body, visual: <CampaignsPhone /> },
+          { eyebrow: "03 · Dotfluence", title: FLOW[2].title, body: FLOW[2].body, visual: <div className="flex justify-center"><VerifyShot className="force-dark" /></div> },
+          { eyebrow: "04 · Dotfluence", title: FLOW[3].title, body: FLOW[3].body, visual: <div className="flex justify-center"><PaymentTrack /></div> },
+        ]} />
 
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <Reveal className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {PROMISES.map(promise => (
             <div key={promise.label} className="bg-[#0d0b12] p-6">

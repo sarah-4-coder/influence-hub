@@ -1,5 +1,6 @@
 import { ArrowRight, BellRing, CalendarClock, CreditCard, Download, ListFilter, Lock, ReceiptText, Wallet } from "lucide-react";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { Sticker } from "@/components/site/Motion";
 import { DeadlineCard, PaymentsShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -27,6 +28,7 @@ const BrandPayments = () => {
         title={<>Pay 40 creators <em className="brand-gradient-text">in one go.</em> After they post.</>}
         body="Set a payment deadline when you publish. When the posts are live and verified, pay the whole campaign in one Razorpay checkout. Dotfluence pays every creator and logs every rupee."
         actions={<a href={platformLinks.brand.signup} className="brand-button">Start free <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        stickers={<><Sticker dark className="-top-4 left-6" rotate={-5} delay={0}>One checkout</Sticker><Sticker dark className="-bottom-4 right-4" rotate={4} delay={1.2}>Every rupee logged</Sticker></>}
         visual={<PaymentsShot />}
       />
 
@@ -51,7 +53,7 @@ const BrandPayments = () => {
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <Reveal className="brand-card grid gap-6 p-6 sm:p-8 md:grid-cols-3">
           {[["₹0", "Dotfluence fee on your first self-managed campaign"], ["7%", "on creator payouts after that, plus a pass or plan"], ["17%", "for campaigns run by Dotfluence Managed Service"]].map(([value, label]) => (
-            <div key={label}><p className="font-outfit text-4xl font-semibold text-[#93c5fd]">{value}</p><p className="mt-1 text-sm text-[var(--muted)]">{label}</p></div>
+            <div key={label}><p className="font-outfit text-4xl font-semibold text-[var(--accent-ink)]">{value}</p><p className="mt-1 text-sm text-[var(--muted)]">{label}</p></div>
           ))}
         </Reveal>
       </section>

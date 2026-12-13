@@ -1,6 +1,7 @@
 import { ArrowRight, BarChart3, BriefcaseBusiness, CalendarCheck, IndianRupee, LayoutTemplate, MessageSquareText, ShieldCheck, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
+import { ScrollStory, Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, GrowthPhone, MediaKitPhone, PaymentTrack } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
@@ -40,6 +41,7 @@ const CreatorsHome = () => {
           <a href={platformLinks.creator.signup} className="creator-button">Join free <ArrowRight className="size-4" aria-hidden="true" /></a>
           <Link to="/creators/campaigns" className="creator-ghost !min-h-12">How payments work</Link>
         </>}
+        stickers={<><Sticker className="left-0 top-10" rotate={-8} delay={0}>💸 Paid on time</Sticker><Sticker className="right-0 top-1/3" rotate={7} delay={1.2}>✨ 100% your fee</Sticker><Sticker className="bottom-16 left-2" rotate={-4} delay={2.4}>🔥 12 new campaigns</Sticker></>}
         visual={
           <div className="relative flex items-end justify-center gap-4">
             <div aria-hidden="true" className="absolute inset-10 rounded-full bg-[linear-gradient(45deg,#f9a03f,#ee2a7b,#8134af,#515bd4)] opacity-30 blur-3xl" />
@@ -80,22 +82,14 @@ const CreatorsHome = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <SectionTitle eyebrow="Three steps" title={<>From sign up to <em className="creator-gradient-text">paid.</em></>} />
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          {[
-            ["Join with your Instagram", "Add your username. We fill in your photo, bio and numbers from Instagram. Add your niche, city and UPI and you’re done."],
-            ["Apply to campaigns", "See the fee, deliverables and payment date. Apply, agree the fee, get the draft approved and post."],
-            ["Get paid on the date", "We check your post is live with the right caption and tags, and the money comes to your UPI or bank."],
-          ].map(([title, body], index) => (
-            <Reveal as="li" key={title} delay={index * 80} className="creator-card p-6">
-              <span className="creator-fill grid size-10 place-items-center rounded-full font-display text-lg font-extrabold">{index + 1}</span>
-              <h3 className="mt-4 text-xl font-bold">{title}</h3>
-              <p className="mt-1.5 leading-relaxed text-[var(--muted)]">{body}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
+      <ScrollStory tone="creator"
+        heading={<SectionTitle eyebrow="How it works" title={<>From sign up to <em className="creator-gradient-text">paid.</em></>} />}
+        steps={[
+          { eyebrow: "Step 1", title: "Join with your Instagram", body: "Add your username. We fill in your photo, bio and numbers. Add your niche, city and payout details and you’re done.", visual: <GrowthPhone /> },
+          { eyebrow: "Step 2", title: "Apply to campaigns", body: "See the fee, the work and the payment date. Apply, agree the fee, get your draft approved and post.", visual: <CampaignsPhone /> },
+          { eyebrow: "Step 3", title: "Get paid on the date", body: "We check your post is live with the right caption and tags. Then the money comes to your UPI or bank.", visual: <div className="flex justify-center"><PaymentTrack /></div> },
+          { eyebrow: "Bonus", title: "Get found by brands", body: "Your media kit updates itself, and brands can send you deals straight from it.", visual: <MediaKitPhone /> },
+        ]} />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <SectionTitle eyebrow="Explore" title="See every detail" />
