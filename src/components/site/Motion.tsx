@@ -1,8 +1,33 @@
-import { Children, isValidElement, useRef, type CSSProperties, type ElementType, type PointerEvent, type ReactNode } from "react";
+import { Children, isValidElement, useEffect, useRef, useState, type CSSProperties, type ElementType, type PointerEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const SPRING = { stiffness: 120, damping: 22, mass: 0.4 };
+
+const LITE_QUERY = "(max-width: 1023px), (pointer: coarse), (prefers-reduced-motion: reduce)";
+/** True on phones, tablets and touch screens (and for reduced motion): they get light, cheap animation. */
+export function useLite() {
+  const [lite, setLite] = useState(() => typeof window === "undefined" || window.matchMedia(LITE_QUERY).matches);
+  useEffect(() => {
+    const query = window.matchMedia(LITE_QUERY);
+    const update = () => setLite(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return lite;
+}
+
+/** The light version used on phones: a short fade and lift when it comes into view, no blur or 3D. */
+function LiteIn({ children, className, delay = 0, as = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "li" | "section" | "span" }) {
+  const Component = motion[as];
+  return (
+    <Component className={className} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -6% 0px" }} transition={{ duration: 0.45, delay, ease: [0.2, 0.7, 0.2, 1] }}>
+      {children}
+    </Component>
+  );
+}
 
 /** A card that tilts in 3D toward the mouse. Touch screens get a flat card. */
 export function Tilt({ as: Tag = "div", className, children, max = 9, style }: { as?: ElementType; className?: string; children: ReactNode; max?: number; style?: CSSProperties }) {
@@ -30,7 +55,10 @@ export function Tilt({ as: Tag = "div", className, children, max = 9, style }: {
 /** Splits a heading into words that rise into place one after another. Styled parts (like <em>) move as one word. */
 export function Words({ children, delay = 0, inView = true }: { children: ReactNode; delay?: number; inView?: boolean }) {
   const reduce = useReducedMotion();
+  const lite = useLite();
   if (reduce) return <>{children}</>;
+  if (lite) return inView ? <LiteIn as="span" className="inline-block">{children}</LiteIn>
+    : <motion.span className="inline-block" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay }}>{children}</motion.span>;
   const pieces: ReactNode[] = [];
   Children.forEach(children, child => {
     if (typeof child === "string") child.split(/(\s+)/).forEach(part => pieces.push(part));
@@ -63,7 +91,10 @@ export function Words({ children, delay = 0, inView = true }: { children: ReactN
 /** Rises into view: up, unblurred, slightly rotated back in 3D. */
 export function Rise({ children, className, delay = 0, as = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "li" | "section" }) {
   const reduce = useReducedMotion();
+  const lite = useLite();
   const Component = motion[as];
+  if (reduce) return <Component className={className}>{children}</Component>;
+  if (lite) return <LiteIn as={as} className={className} delay={Math.min(delay, 0.2)}>{children}</LiteIn>;
   return (
     <Component className={className}
       initial={reduce ? false : { opacity: 0, y: 70, rotateX: -22, scale: 0.94, filter: "blur(6px)" }}
@@ -104,7 +135,14 @@ export function HeroStage({ children, stickers, mouse }: { children: ReactNode; 
   const y = useTransform(progress, [0, 1], [40, -80]);
   const stickerX = useTransform(mouse.x, [-0.5, 0.5], [30, -30]);
   const stickerY = useTransform(() => mouse.y.get() * -30 + (progress.get() - 0.5) * -220);
+  const lite = useLite();
   if (reduce) return <div className="relative">{children}<div className="pointer-events-none absolute inset-0">{stickers}</div></div>;
+  if (lite) return (
+    <motion.div className="relative" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}>
+      {children}
+      {stickers && <div aria-hidden="true" className="pointer-events-none absolute inset-0">{stickers}</div>}
+    </motion.div>
+  );
   return (
     <div ref={ref} className="relative [perspective:1400px]">
       <motion.div style={{ rotateX, rotateY, scale, y, transformStyle: "preserve-3d" }} initial={{ opacity: 0, y: 120 }} animate={{ opacity: 1 }} transition={{ duration: 0.9, delay: 0.2 }}>
@@ -123,10 +161,12 @@ export function ScrollSwing({ children, flip, className }: { children: ReactNode
   const progress = useSpring(scrollYProgress, SPRING);
   const rotateY = useTransform(progress, [0, 0.45, 1], [flip ? 28 : -28, 0, flip ? -8 : 8]);
   const rotateX = useTransform(progress, [0, 0.45, 1], [12, 0, -6]);
-  const scale = useTransform(progress, [0, 0.45, 1], [0.82, 1, 0.96]);
-  const y = useTransform(progress, [0, 1], [90, -90]);
+  const scale = useTransform(progress, [0, 0.45, 1], [0.88, 1, 0.98]);
+  const y = useTransform(progress, [0, 1], [36, -36]);
   const opacity = useTransform(progress, [0, 0.22], [0, 1]);
+  const lite = useLite();
   if (reduce) return <div className={className}>{children}</div>;
+  if (lite) return <LiteIn className={className}>{children}</LiteIn>;
   return (
     <div ref={ref} className={cn("[perspective:1400px]", className)}>
       <motion.div style={{ rotateY, rotateX, scale, y, opacity, transformStyle: "preserve-3d" }}>{children}</motion.div>
@@ -169,7 +209,13 @@ function Bubble({ bubble, tone, scroll }: { bubble: typeof BUBBLES[number]; tone
 }
 
 /** Glossy bubbles that move at different depths as the page scrolls. */
-export function Bubbles({ tone = "creator", className }: { tone?: "creator" | "brand"; className?: string }) {
+export function Bubbles(props: { tone?: "creator" | "brand"; className?: string }) {
+  const lite = useLite();
+  // Phones skip the bubbles: moving blurred shapes on every scroll frame is what made them lag.
+  return lite ? null : <MovingBubbles {...props} />;
+}
+
+function MovingBubbles({ tone = "creator", className }: { tone?: "creator" | "brand"; className?: string }) {
   const { scrollY } = useScroll();
   const reduce = useReducedMotion();
   return (
@@ -218,39 +264,46 @@ function StoryVisual({ visual, index, count, progress }: { visual: ReactNode; in
 /** A pinned section: the text steps light up and the product screens swap in 3D as you scroll. Phones get a simple stacked version. */
 /** compact: the left side lists titles only and the picture carries the detail (used for feature lists). */
 export function ScrollStory({ steps, tone, heading, compact }: { steps: StoryStep[]; tone: "creator" | "brand"; heading?: ReactNode; compact?: boolean }) {
+  const lite = useLite();
+  return (
+    <section className="relative">
+      {heading && <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:pt-12">{heading}</div>}
+      {lite ? (
+        /* Phones, tablets and reduced motion: one step after another. */
+        <ol className={cn("mx-auto max-w-6xl px-4 sm:px-6", heading ? "pb-12 pt-8" : "py-12", compact ? "space-y-6" : "space-y-12")}>
+          {steps.map(step => (
+            <li key={step.title} className={cn("grid items-center gap-6", !compact && "md:grid-cols-2")}>
+              {!compact && <Rise>
+                <p className="eyebrow">{step.eyebrow}</p>
+                <h3 className="mt-2 text-2xl font-extrabold leading-tight">{step.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{step.body}</p>
+              </Rise>}
+              <Rise className="min-w-0">{step.visual}</Rise>
+            </li>
+          ))}
+        </ol>
+      ) : <PinnedStory steps={steps} tone={tone} compact={compact} />}
+    </section>
+  );
+}
+
+/** Wide screens: the pinned scroll story. Each step gets a set share of the scroll, so there's no dead space. */
+function PinnedStory({ steps, tone, compact }: { steps: StoryStep[]; tone: "creator" | "brand"; compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.3 });
   return (
-    <section className="relative">
-      {heading && <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">{heading}</div>}
-      {/* Wide screens: pinned scroll story. */}
-      {!reduce && (
-        <div ref={ref} className="relative hidden lg:block" style={{ height: `${steps.length * (compact ? 55 : 85) + 40}vh` }}>
-          <div className="sticky top-0 mx-auto grid h-screen max-w-6xl grid-cols-[0.9fr_1.1fr] items-center gap-12 px-6 pt-16">
-            <ol className={compact ? "space-y-[clamp(10px,2.2vh,22px)]" : "space-y-[clamp(14px,3vh,32px)]"}>
-              {steps.map((step, index) => <StoryText key={step.title} step={step} index={index} count={steps.length} progress={progress} tone={tone} compact={compact} />)}
-            </ol>
-            <div className="relative h-[min(620px,calc(100vh-110px))] [perspective:1600px]">
-              {steps.map((step, index) => <StoryVisual key={step.title} visual={step.visual} index={index} count={steps.length} progress={progress} />)}
-            </div>
-          </div>
+    // The pinned block is at most 760px tall and sits in the middle of tall screens, so there's no empty band around it.
+    <div ref={ref} className="relative" style={{ height: `calc(min(100vh, 760px) + ${steps.length * (compact ? 38 : 60)}vh)` }}>
+      <div className="sticky mx-auto grid max-w-6xl grid-cols-[0.9fr_1.1fr] items-center gap-12 px-6 pb-4"
+        style={{ top: "max(0px, calc(50vh - 380px))", height: "min(100vh, 760px)", paddingTop: "clamp(12px, calc(448px - 50vh), 68px)" }}>
+        <ol className={compact ? "space-y-[clamp(10px,2.2vh,22px)]" : "space-y-[clamp(14px,3vh,32px)]"}>
+          {steps.map((step, index) => <StoryText key={step.title} step={step} index={index} count={steps.length} progress={progress} tone={tone} compact={compact} />)}
+        </ol>
+        <div className="relative h-[min(560px,calc(100vh-120px))] [perspective:1600px]">
+          {steps.map((step, index) => <StoryVisual key={step.title} visual={step.visual} index={index} count={steps.length} progress={progress} />)}
         </div>
-      )}
-      {/* Phones and reduced motion: one step after another. */}
-      <ol className={cn("mx-auto max-w-6xl px-4 py-14 sm:px-6", compact ? "space-y-8" : "space-y-16", !reduce && "lg:hidden")}>
-        {steps.map((step, index) => (
-          <li key={step.title} className={cn("grid items-center gap-8", !compact && "md:grid-cols-2")}>
-            {!compact && <Rise>
-              <p className="eyebrow">{step.eyebrow}</p>
-              <h3 className="mt-2 text-2xl font-extrabold leading-tight">{step.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[var(--muted)]">{step.body}</p>
-            </Rise>}
-            <ScrollSwing flip={index % 2 === 1} className="min-w-0">{step.visual}</ScrollSwing>
-          </li>
-        ))}
-      </ol>
-    </section>
+      </div>
+    </div>
   );
 }

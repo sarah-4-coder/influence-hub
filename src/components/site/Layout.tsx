@@ -106,7 +106,7 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
             <>
               {onToggleTheme && (
                 <button type="button" onClick={onToggleTheme} aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"} title={theme === "light" ? "Dark theme" : "Light theme"}
-                  className="grid size-10 place-items-center rounded-full border border-current/15 transition-transform hover:rotate-12">
+                  className="hidden size-10 place-items-center rounded-full border border-current/15 transition-transform hover:rotate-12 sm:grid">
                   {theme === "light" ? <Moon className="size-[18px]" aria-hidden="true" /> : <Sun className="size-[18px]" aria-hidden="true" />}
                 </button>
               )}
@@ -134,6 +134,12 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
           <div className="mx-auto mt-3 flex max-w-6xl flex-wrap gap-2 px-1 text-sm font-semibold">
             <a href={login} className="rounded-full border border-current/15 px-4 py-2">Log in</a>
             {audience === "brand" && <a href={platformLinks.agency.signup} className="rounded-full border border-current/15 px-4 py-2">Agency sign up</a>}
+            {onToggleTheme && (
+              <button type="button" onClick={onToggleTheme} className="inline-flex items-center gap-2 rounded-full border border-current/15 px-4 py-2 sm:hidden">
+                {theme === "light" ? <Moon className="size-4" aria-hidden="true" /> : <Sun className="size-4" aria-hidden="true" />}
+                {theme === "light" ? "Dark theme" : "Light theme"}
+              </button>
+            )}
             <Link to={audience === "creator" ? "/brands" : "/creators"} className="rounded-full px-4 py-2 opacity-70">
               {audience === "creator" ? "I’m a brand instead" : "I’m a creator instead"}
             </Link>
@@ -327,7 +333,7 @@ export function Hero({ eyebrow, title, body, actions, visual, stickers, classNam
 /** Words beside a picture, alternating sides down the page. */
 export function Split({ eyebrow, title, body, points, visual, flip }: { eyebrow: string; title: ReactNode; body: ReactNode; points?: string[]; visual: ReactNode; flip?: boolean }) {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-16">
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:py-11 lg:grid-cols-2 lg:gap-16">
       <div className={cn("min-w-0", flip && "lg:order-2")}>
         <SectionTitle eyebrow={eyebrow} title={title} body={body} />
         {points && (

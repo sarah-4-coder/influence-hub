@@ -34,7 +34,7 @@ const BrandSourcing = () => {
         visual={<SourcingShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="How it works" title={<>Brief in. <em className="brand-gradient-text">Shortlist out.</em></>} />
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ title, body }, index) => (
@@ -47,7 +47,7 @@ const BrandSourcing = () => {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Your brief" title="Six answers. That’s all we need." />
         <div className="mt-10"><FeatureGrid audience="brand" items={BRIEF} /></div>
       </section>

@@ -44,7 +44,7 @@ const CreatorGrowth = () => {
         visual={<GrowthPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="How the score works" title={<>Five parts. <em className="creator-gradient-text">No mystery.</em></>}
           body="Your score adds up five things brands and Instagram both care about. Each part shows what you scored and how to improve it." />
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
@@ -90,7 +90,7 @@ const CreatorGrowth = () => {
         <FeatureGrid audience="creator" columns={4} items={COACH} />
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="More growth tools" title={<>Know your numbers <em className="creator-gradient-text">better than anyone.</em></>} />
         <div className="mt-10"><FeatureGrid audience="creator" items={TOOLS} /></div>
       </section>

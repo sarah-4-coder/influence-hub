@@ -27,7 +27,7 @@ const CreatorMediaKit = () => {
         visual={<MediaKitPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="What’s inside" title={<>A rate card that <em className="creator-gradient-text">sells you.</em></>} />
         <div className="mt-10"><FeatureGrid audience="creator" items={FEATURES} /></div>
       </section>

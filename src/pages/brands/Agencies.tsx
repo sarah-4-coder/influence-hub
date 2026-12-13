@@ -51,7 +51,7 @@ const Agencies = () => {
           { eyebrow: "Money", title: "Pay creators, keep records per client", body: "One checkout per campaign, every payout logged, and a finance view for each client.", visual: <PaymentsShot /> },
         ]} />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Multiple workspaces" title={<>Run ten clients <em className="brand-gradient-text">like you run one.</em></>}
           body="Your agency overview shows applications to review, client workspaces, active campaigns and totals, all at a glance." />
         <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={WORKSPACES} /></div>
@@ -69,7 +69,7 @@ const Agencies = () => {
         <FeatureGrid audience="brand" columns={4} items={ROSTER} />
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Also for agencies" title="The rest of your toolkit" />
         <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={MORE} /></div>
       </section>

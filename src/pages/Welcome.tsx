@@ -104,7 +104,7 @@ const Welcome = () => {
       </section>
 
       {/* 3. The problem */}
-      <section id="problem" className="scroll-mt-20 border-y border-white/5 bg-white/[.02] py-20">
+      <section id="problem" className="scroll-mt-20 border-y border-white/5 bg-white/[.02] py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionTitle center eyebrow="Why we built it" title={<>Influencer marketing is <em className="creator-gradient-text">broken.</em> For everyone.</>}
             body="Most brand deals still happen in DMs and screenshots. Creators wait months to get paid. Brands can’t tell real followers from fake ones. Nobody checks the post." />

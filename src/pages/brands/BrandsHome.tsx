@@ -45,7 +45,7 @@ const BrandsHome = () => {
         visual={<BoardShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Why it’s hard today" title={<>Influencer marketing shouldn’t feel like <em className="brand-gradient-text">a gamble.</em></>} />
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {PROBLEMS.map(([title, body], index) => (
@@ -57,7 +57,7 @@ const BrandsHome = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <Reveal className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
           {PROOF.map(({ Icon, value, label }) => (
             <div key={label} className="bg-[var(--surface)] p-6">
@@ -78,7 +78,7 @@ const BrandsHome = () => {
           { eyebrow: "At the end", title: "One payment, every creator paid", body: "Pay the whole campaign in one checkout by your deadline. We pay each creator and log every amount.", visual: <PaymentsShot /> },
         ]} />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="The platform" title="Everything from first search to final payout" body="Explore each part in detail." />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {PRODUCT.map(({ to, Icon, title, body }, index) => (
@@ -94,7 +94,7 @@ const BrandsHome = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Your way" title={<>Run it yourself, or <em className="brand-gradient-text">let us run it.</em></>} />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <Reveal className="brand-card p-7">

@@ -68,7 +68,7 @@ const Pricing = () => {
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Add when you need them" title="Services and extras" />
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {EXTRAS.map(([name, price, body], index) => (

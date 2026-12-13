@@ -65,7 +65,7 @@ const CreatorCampaigns = () => {
         visual={<CampaignsPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="How a campaign works" title={<>Four steps. <em className="creator-gradient-text">All in one place.</em></>} />
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {JOURNEY.map(({ Icon, title, body }, index) => (
@@ -86,7 +86,7 @@ const CreatorCampaigns = () => {
         visual={<div className="flex justify-center"><PaymentTrack /></div>}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <div className="mt-2"><FeatureGrid audience="creator" columns={4} items={PROTECTION} /></div>
       </section>
 
@@ -98,7 +98,7 @@ const CreatorCampaigns = () => {
         visual={<MyCampaigns />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Also included" title="More ways to land work" />
         <div className="mt-10"><FeatureGrid audience="creator" columns={4} items={MORE} /></div>
       </section>

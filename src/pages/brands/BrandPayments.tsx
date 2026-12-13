@@ -32,7 +32,7 @@ const BrandPayments = () => {
         visual={<PaymentsShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="How payment works" title={<>Simpler for you. <em className="brand-gradient-text">Fairer for creators.</em></>} />
         <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={WHY} /></div>
       </section>
@@ -45,7 +45,7 @@ const BrandPayments = () => {
         visual={<div className="flex justify-center"><DeadlineCard /></div>}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Financial hub" title="Your finance team will thank you" body="Funding received, Dotfluence fees, money awaiting payout and each creator’s payout status and due date, in one place." />
         <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={LEDGER} /></div>
       </section>

@@ -34,7 +34,7 @@ const BrandLookup = () => {
         visual={<LookupShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <Reveal className="brand-card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
           <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#3b82f6]/15"><AtSign className="size-6 text-[var(--accent-ink)]" aria-hidden="true" /></span>
           <div className="min-w-0">
@@ -44,7 +44,7 @@ const BrandLookup = () => {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="What you see" title={<>Six numbers that tell you <em className="brand-gradient-text">if they’re worth it.</em></>} />
         <div className="mt-10"><FeatureGrid audience="brand" items={STATS} /></div>
       </section>
@@ -57,7 +57,7 @@ const BrandLookup = () => {
         visual={<LookupShot warning />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Built in" title="And a few things that save you hours" />
         <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={EXTRAS} /></div>
       </section>

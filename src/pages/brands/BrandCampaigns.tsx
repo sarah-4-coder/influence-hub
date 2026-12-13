@@ -37,12 +37,12 @@ const BrandCampaigns = () => {
         visual={<BoardShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="Set it up in minutes" title="A campaign brief that does the filtering for you" />
         <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={SETUP} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="The pipeline" title={<>See where <em className="brand-gradient-text">every creator</em> stands.</>} body="Paid and barter campaigns each have their own stages, from first application to final payment." />
         {[["Paid campaigns", PAID], ["Barter campaigns", BARTER]].map(([label, stages]) => (
           <Reveal key={label as string} className="mt-8">
@@ -58,7 +58,7 @@ const BrandCampaigns = () => {
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
         <SectionTitle eyebrow="The CRM" title="Built for managing 5 creators or 500" />
         <div className="mt-10"><FeatureGrid audience="brand" items={CRM} /></div>
       </section>
