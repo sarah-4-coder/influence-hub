@@ -57,8 +57,8 @@ const CreatorCampaigns = () => {
     <PageShell audience="creator">
       <Hero
         eyebrow="Campaigns & getting paid"
-        title={<>Know the fee <em className="creator-gradient-text">and the payday</em> before you say yes.</>}
-        body="On Dotfluence every paid campaign shows what you’ll earn and the date you’ll be paid, before you apply. The brand pays through us, and we pay you. No chasing, no ‘sir please check’."
+        title={<>See your pay and your payday <em className="creator-gradient-text">before you say yes.</em></>}
+        body="On Dotfluence every paid campaign shows what you’ll earn and the date you’ll be paid, before you apply. The brand pays us, and we pay you. Simple."
         actions={<a href={platformLinks.creator.signup} className="creator-button">Find campaigns <ArrowRight className="size-4" aria-hidden="true" /></a>}
         visual={<CampaignsPhone />}
       />

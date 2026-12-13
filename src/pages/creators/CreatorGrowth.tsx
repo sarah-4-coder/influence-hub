@@ -36,8 +36,8 @@ const CreatorGrowth = () => {
     <PageShell audience="creator">
       <Hero
         eyebrow="Grow your Instagram"
-        title={<>Your Instagram, <em className="creator-gradient-text">scored out of 100.</em></>}
-        body="Find out exactly where your account is strong, where the points are hiding, and what to post next. Free, from Instagram’s official API, no password needed."
+        title={<>Know your Instagram score. <em className="creator-gradient-text">Grow faster.</em></>}
+        body="Get a free score out of 100 and simple tips on what to post next. No password needed."
         actions={<ScoreForm className="max-w-xl" id="growth-handle" />}
         visual={<GrowthPhone />}
       />

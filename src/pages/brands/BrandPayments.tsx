@@ -6,7 +6,7 @@ import { platformLinks } from "@/lib/platformLinks";
 const WHY = [
   { Icon: CalendarClock, title: "Pay after the campaign", body: "No money up front to publish. Pay approved creators through Dotfluence by the deadline you set." },
   { Icon: CreditCard, title: "One Razorpay checkout", body: "Cards, UPI and netbanking through Razorpay. Fund every creator on a campaign in one payment." },
-  { Icon: Wallet, title: "We pay the creators", body: "No collecting 40 UPI IDs. Dotfluence pays each creator and records the bank reference." },
+  { Icon: Wallet, title: "We pay the creators", body: "No collecting 40 sets of bank details. Dotfluence pays each creator and records the bank reference." },
   { Icon: BellRing, title: "Reminders built in", body: "We remind you 3 days before the deadline and on the day, so nothing goes overdue by accident." },
 ];
 
@@ -56,7 +56,7 @@ const BrandPayments = () => {
         </Reveal>
       </section>
 
-      <CtaBand audience="brand" title={<>No more <em className="brand-gradient-text">40 UPI transfers.</em></>} body="One checkout per campaign. Every creator paid. Every rupee on record." />
+      <CtaBand audience="brand" title={<>No more <em className="brand-gradient-text">40 separate transfers.</em></>} body="One checkout per campaign. Every creator paid. Every rupee on record." />
       <NextPage audience="brand" to="/agencies" label="Built for agencies" body="A workspace per client, one login and one plan." />
       <div className="h-10" />
     </PageShell>

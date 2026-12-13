@@ -34,8 +34,8 @@ const BrandsHome = () => {
     <PageShell audience="brand">
       <Hero
         eyebrow="For brands & agencies"
-        title={<>Instagram campaigns you can <em className="brand-gradient-text">prove</em> worked.</>}
-        body="Dotfluence finds creators with real numbers, runs every step of the campaign in one workspace, checks each post on Instagram and pays the creators for you. You pay after the campaign, by a date you choose."
+        title={<>Find real creators. <em className="brand-gradient-text">Pay for real results.</em></>}
+        body="Check any creator’s real numbers, run your whole campaign in one place, and pay only after we’ve checked the posts are live. Your first campaign is free."
         actions={<>
           <a href={platformLinks.brand.signup} className="brand-button">Start free <ArrowRight className="size-4" aria-hidden="true" /></a>
           <Link to="/agencies" className="brand-ghost !min-h-12">I run an agency</Link>
@@ -69,7 +69,7 @@ const BrandsHome = () => {
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-2 [&>*]:min-w-0">
-          <SectionTitle eyebrow="Before you spend a rupee" title={<>See the real numbers, <em className="brand-gradient-text">and the red flags.</em></>}
+          <SectionTitle eyebrow="Before you spend anything" title={<>See the real numbers, <em className="brand-gradient-text">and the red flags.</em></>}
             body="Type any Instagram handle and get followers, engagement, average likes and comments, posting rhythm and recent posts from Instagram’s official API. If engagement is suspiciously low for the follower count, we tell you." />
           <Reveal delay={100}><LookupShot warning /></Reveal>
         </div>

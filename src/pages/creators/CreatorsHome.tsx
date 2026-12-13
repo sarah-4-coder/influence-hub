@@ -5,7 +5,7 @@ import { CampaignsPhone, GrowthPhone, MediaKitPhone, PaymentTrack } from "@/comp
 import { platformLinks } from "@/lib/platformLinks";
 
 const BEFORE_AFTER = [
-  ["Chasing payments on WhatsApp for months", "The payment date is on the campaign before you apply"],
+  ["Asking brands for your money for months", "The payment date is on the campaign before you apply"],
   ["Brands that disappear after you post", "Brands who miss the date can’t publish new campaigns"],
   ["Fees and briefs changing in DMs", "Fee, deliverables and caption rules agreed in writing"],
   ["Rate card as a screenshot", "A live media kit with official Instagram numbers"],
@@ -34,8 +34,8 @@ const CreatorsHome = () => {
     <PageShell audience="creator">
       <Hero
         eyebrow="For Instagram creators"
-        title={<>Brand deals that <em className="creator-gradient-text">actually pay.</em> On time.</>}
-        body="You make the content. Brands get the reach. And then you wait months, chasing an invoice. Dotfluence fixes that: real campaigns, a payment date you see before applying, and the money coming to you through us."
+        title={<>Get brand deals. <em className="creator-gradient-text">Get paid on time.</em></>}
+        body="Find paid campaigns from real brands. See how much you’ll earn and when you’ll be paid, before you say yes. Free to join."
         actions={<>
           <a href={platformLinks.creator.signup} className="creator-button">Join free <ArrowRight className="size-4" aria-hidden="true" /></a>
           <Link to="/creators/campaigns" className="creator-ghost !min-h-12">How payments work</Link>

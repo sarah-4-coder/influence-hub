@@ -19,8 +19,8 @@ const CreatorMediaKit = () => {
     <PageShell audience="creator">
       <Hero
         eyebrow="Your media kit"
-        title={<>Stop sending screenshots. <em className="creator-gradient-text">Send one link.</em></>}
-        body="Your Dotfluence media kit is a live page with your official Instagram numbers, growth score and best posts. Brands trust it, and they can hire you from it."
+        title={<>One link to show brands <em className="creator-gradient-text">your best work.</em></>}
+        body="Your media kit fills itself from Instagram: your numbers, your score and your best posts. Share the link, and brands can hire you from it."
         actions={<a href={platformLinks.creator.signup} className="creator-button">Make my media kit <ArrowRight className="size-4" aria-hidden="true" /></a>}
         visual={<MediaKitPhone />}
       />

@@ -146,7 +146,7 @@ export function SiteFooter({ audience }: { audience: Audience }) {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Wordmark audience={audience} />
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--muted)]">India’s Instagram campaign platform. Real numbers, verified posts and payments that arrive on the date that was promised.</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--muted)]">The Instagram campaign platform. Real numbers, verified posts and payments that arrive on the date that was promised.</p>
         </div>
         {FOOTER.map(group => (
           <div key={group.title}>

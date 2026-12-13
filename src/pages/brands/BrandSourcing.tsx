@@ -12,7 +12,7 @@ const STEPS = [
 
 const BRIEF = [
   { Icon: Target, title: "Niche or category", body: "Beauty, food, fitness, finance, tech, parenting: whatever your audience follows." },
-  { Icon: MapPin, title: "Location or language", body: "Mumbai only? Hindi-speaking? Tier-2 cities? Tell us and we filter for it." },
+  { Icon: MapPin, title: "Location or language", body: "One city? One language? Smaller towns? Tell us and we filter for it." },
   { Icon: IndianRupee, title: "Creator budget", body: "What you plan to pay each creator, so we only pick people who fit it." },
   { Icon: Users, title: "Number of creators", body: "From 1 to 50 creators in a single request." },
   { Icon: CalendarDays, title: "Needed by", body: "The date you need the shortlist, so it lines up with your launch." },
