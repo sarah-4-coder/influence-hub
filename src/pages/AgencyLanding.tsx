@@ -1,30 +1,35 @@
-import { ArrowRight, BadgeCheck, Building2, CalendarClock, CheckCircle2, FileCheck2, Megaphone, Search, Users, Wallet } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, CalendarClock, CheckCircle2, FileCheck2, KanbanSquare, Megaphone, ReceiptText, Search, ShieldCheck, Sheet, UserSearch, Users, Wallet } from "lucide-react";
 import { SiteFooter, SiteHeader, usePageMeta } from "@/components/site/SiteChrome";
 import { platformLinks } from "@/lib/platformLinks";
 
 const FEATURES = [
+  { Icon: UserSearch, title: "Creator sourcing", body: "Send us your brief, budget and city. Our team hand-picks a shortlist of creators who fit, with their real numbers, by the date we agree." },
   { Icon: Search, title: "Creator lookup with real numbers", body: "Followers, engagement rate, average likes and recent posts for any Creator or Business account, straight from Instagram’s official API." },
-  { Icon: Megaphone, title: "Campaigns creators apply to", body: "Post a brief with deliverables, budget and dates. Creators apply, you shortlist, and agree each fee in one thread." },
-  { Icon: FileCheck2, title: "Content review and post checks", body: "Approve drafts before they go live, ask for changes, and check that each post is published with the caption rules you set." },
-  { Icon: Wallet, title: "Pay after the campaign", body: "No money up front. When the campaign ends you pay creators through Dotfluence by the deadline you choose, with invoices for your records." },
+  { Icon: Megaphone, title: "Campaigns creators apply to", body: "Post a brief with deliverables, budget and dates. Matched creators apply, and you agree each fee in writing." },
+  { Icon: KanbanSquare, title: "A board for every campaign", body: "Applicants, shortlists, agreed fees, drafts and live posts on one board. No spreadsheets, no lost DMs." },
+  { Icon: FileCheck2, title: "Content approved, posts verified", body: "Approve drafts before they go live, then we check each post is published on Instagram with your caption rules and tags." },
+  { Icon: ShieldCheck, title: "Protected payments", body: "Nothing up front. After the campaign you pay creators through Dotfluence by the date you set, so every payout is tracked and proven." },
+  { Icon: ReceiptText, title: "Invoices and a full ledger", body: "Every payment, fee and reference in one ledger you can filter and export for your accounts team." },
+  { Icon: Wallet, title: "Simple pricing", body: "Your first campaign is free with no platform fee. After that, a campaign pass or monthly plan plus a small fee per creator payout." },
 ];
 
 const AGENCY = [
-  { Icon: Building2, title: "Client workspaces", body: "Keep every client’s campaigns, creators and payments apart." },
-  { Icon: Users, title: "Your creator roster", body: "Bring the creators you already work with and invite them in." },
-  { Icon: BadgeCheck, title: "One place to report", body: "Live status of every application, draft and post across clients." },
+  { Icon: Building2, title: "All your clients, one login", body: "Run campaigns for every client brand from one agency workspace." },
+  { Icon: Sheet, title: "Bring your creator roster", body: "Import the creators you already work with from a spreadsheet and invite them in." },
+  { Icon: BadgeCheck, title: "Report with proof", body: "Verified live posts and payment records you can show clients." },
+  { Icon: Users, title: "Sourcing on demand", body: "Short on creators for a brief? Ask our team for a shortlist." },
 ];
 
 const STEPS = [
   "Create your brand or agency account",
   "Post your first campaign brief",
-  "Shortlist creators and agree fees",
-  "Approve content and pay after it’s live",
+  "Source or shortlist creators and agree fees",
+  "Approve content and pay after it’s verified live",
 ];
 
 const AgencyLanding = () => {
   usePageMeta("Instagram influencer campaigns for brands and agencies | Dotfluence",
-    "Find Instagram creators with real numbers, run campaigns, approve content and pay after the campaign. Your first campaign is free.");
+    "Creator sourcing, official Instagram numbers, verified posts and protected payments for Instagram campaigns in India. Your first campaign is free.");
   return (
     <div className="site-brand">
       <SiteHeader tone="light">
@@ -41,7 +46,7 @@ const AgencyLanding = () => {
             Instagram creator campaigns, from brief to payout.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#9aa3b5]">
-            Find creators with numbers you can trust, run every campaign in one workspace, and pay only after the content is live.
+            Source creators with numbers you can trust, run every campaign in one workspace, verify every post, and pay through Dotfluence only after the content is live.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="brand-button" href={platformLinks.brand.signup}>Create a brand account <ArrowRight className="size-4" aria-hidden="true" /></a>
@@ -50,8 +55,8 @@ const AgencyLanding = () => {
           <ul className="mt-10 grid gap-3 sm:grid-cols-3">
             {[
               ["Your first campaign is free", "No platform fee when you run it yourself."],
-              ["Pay after the campaign", "Nothing to pay up front."],
-              ["Official Instagram data", "No scraping, no guessed numbers."],
+              ["Pay after the content is live", "Nothing up front. Every payout tracked."],
+              ["Posts verified on Instagram", "Pay for what was promised."],
             ].map(([title, body]) => (
               <li key={title} className="brand-card flex gap-3 p-4">
                 <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#60a5fa]" aria-hidden="true" />
@@ -63,12 +68,12 @@ const AgencyLanding = () => {
 
         <section aria-labelledby="features-title" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 id="features-title" className="max-w-2xl text-[clamp(1.9rem,4.5vw,3.2rem)] leading-tight">Everything between “we need creators” and “they’re paid”</h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {FEATURES.map(({ Icon, title, body }, index) => (
               <li key={title} className={`brand-card p-6 ${index === 0 ? "border-t-2 !border-t-[#3b82f6]" : ""}`}>
                 <Icon className="size-6 text-[#60a5fa]" aria-hidden="true" />
-                <h3 className="mt-4 text-2xl">{title}</h3>
-                <p className="mt-2 leading-relaxed text-[#9aa3b5]">{body}</p>
+                <h3 className="mt-4 text-xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#9aa3b5]">{body}</p>
               </li>
             ))}
           </ul>
@@ -91,7 +96,7 @@ const AgencyLanding = () => {
 
         <section aria-labelledby="agency-title" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 id="agency-title" className="text-[clamp(1.9rem,4.5vw,3.2rem)] leading-tight">Built for agencies too</h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AGENCY.map(({ Icon, title, body }) => (
               <li key={title} className="brand-card p-6">
                 <Icon className="size-6 text-[#60a5fa]" aria-hidden="true" />
@@ -106,7 +111,7 @@ const AgencyLanding = () => {
           <div className="grid gap-6 rounded-2xl bg-[#3b82f6] p-6 text-white sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center">
             <div>
               <h2 id="managed-title" className="text-[clamp(1.8rem,4vw,2.8rem)] leading-tight">Want us to run it for you?</h2>
-              <p className="mt-3 max-w-xl text-white/90">Our team can find the creators, handle briefs and content, and manage payouts for you. Tell us about your campaign.</p>
+              <p className="mt-3 max-w-xl text-white/90">Our team finds the creators, handles briefs and content, verifies posts and manages payouts. One fee per creator, nothing up front. Tell us about your campaign.</p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">
               <a href={platformLinks.contact} className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-5 font-bold text-[#1d4ed8]">Talk to our team <ArrowRight className="size-4" aria-hidden="true" /></a>

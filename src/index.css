@@ -55,7 +55,7 @@
   .site-creator h1, .site-creator h2, .site-creator h3 { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; letter-spacing: -0.035em; }
   .site-creator em { font: italic 400 1.08em "Instrument Serif", Georgia, serif; letter-spacing: 0; }
   .creator-button {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 16px;
     background: var(--button, linear-gradient(45deg, #c71c64, #8134af 62%, #515bd4)); color: #fff; font-weight: 800;
     box-shadow: 0 10px 26px #8134af44; transition: transform .15s ease, box-shadow .15s ease;
   }
