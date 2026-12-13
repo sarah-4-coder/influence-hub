@@ -66,8 +66,8 @@
   }
   .creator-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 14px 40px #8134af14; }
   .creator-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; background: #8134af14; color: #5b2b85; }
-  .creator-gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .creator-fill { background: var(--gradient); color: #fff; }
+  .creator-gradient-text { background: var(--gradient, linear-gradient(45deg, #f9a03f, #ee2a7b 45%, #8134af 75%, #515bd4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .creator-fill { background: var(--gradient, linear-gradient(45deg, #f9a03f, #ee2a7b 45%, #8134af 75%, #515bd4)); color: #fff; }
 
   /* Brand and agency pages: the business workspace look (near-black, blue, Outfit). */
   .site-brand {
@@ -94,4 +94,53 @@
   }
   .site-brand :focus-visible { outline-color: #60a5fa; }
 
+}
+
+@layer components {
+  /* Home: dark ink with the Instagram gradient and the workspace blue. */
+  .site-home {
+    --ink: #f7f3fb; --muted: #a59cb3; --line: #ffffff14;
+    min-height: 100vh; color: var(--ink);
+    background:
+      radial-gradient(820px 520px at 85% -8%, #ee2a7b2e, transparent),
+      radial-gradient(760px 520px at -10% 12%, #515bd42b, transparent),
+      #09070d;
+  }
+  .site-home h1, .site-home h2, .site-home h3 { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif; letter-spacing: -0.035em; }
+  .site-home em { font: italic 400 1.08em "Instrument Serif", Georgia, serif; letter-spacing: 0; }
+  .site-brand em { font: italic 400 1.08em "Instrument Serif", Georgia, serif; letter-spacing: 0; }
+  .brand-gradient-text { background: linear-gradient(90deg, #93c5fd, #3b82f6 55%, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Sticky glass header. */
+  .site-nav { position: sticky; top: 0; z-index: 40; backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }
+  .site-nav[data-scrolled="true"] { border-bottom-color: var(--line); }
+  .site-creator .site-nav { background: #faf6f2cc; }
+  .site-brand .site-nav, .site-home .site-nav { background: #07070bcc; }
+  .nav-link { border-radius: 999px; padding: 8px 12px; font-size: 14px; font-weight: 600; color: var(--muted); transition: color .15s, background .15s; }
+  .nav-link:hover { color: var(--ink); }
+  .nav-link[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+
+  /* Eyebrow label above section titles. */
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; opacity: .6; }
+
+  /* Product shots. */
+  .shot { border-radius: 20px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 30px 80px -20px #00000059, 0 0 0 1px #ffffff08 inset; }
+  .shot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #ffffff12; background: #0b0d13; }
+  .shot-bar i { width: 9px; height: 9px; border-radius: 99px; background: #ffffff26; }
+  .phone { width: 100%; max-width: 300px; border-radius: 40px; padding: 9px; background: #121016; box-shadow: 0 40px 80px -24px #2a0f3f66, 0 0 0 1px #ffffff1a inset; }
+  .phone-screen { border-radius: 32px; overflow: hidden; background: #0d0a12; color: #f8f4fb; min-height: 520px; }
+  .ig-tile { border-radius: 10px; background: linear-gradient(135deg, var(--a, #f9a03f), var(--b, #ee2a7b)); }
+
+  /* Pain cards on home. */
+  .pain-card { border-radius: 24px; border: 1px solid #ffffff12; background: linear-gradient(180deg, #ffffff0a, #ffffff03); padding: 24px; }
+
+  /* Scroll reveal: content fades up once. Only hidden when JS has marked the page ready. */
+  .js-reveal [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .js-reveal [data-reveal][data-shown="true"] { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; } }
+
+  .marquee { display: flex; gap: 12px; width: max-content; animation: marquee 38s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
 }
