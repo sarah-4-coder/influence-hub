@@ -1,6 +1,7 @@
 import { BadgeCheck, CalendarCheck, Heart, Instagram, MapPin, MessageCircle, Play, Share2, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { DotfluenceMark } from "./DotfluenceMark";
 
 /** Pairs of gradient stops for fake Instagram post tiles. */
 export const TILES = [
@@ -88,7 +89,7 @@ export function MediaKitPhone({ className }: { className?: string }) {
   return (
     <Phone className={className} label="Public media kit on a phone">
       <div className="flex items-center justify-between px-4 pt-2">
-        <span className="grid size-7 place-items-center rounded-lg bg-[linear-gradient(45deg,#f9a03f,#ee2a7b_45%,#8134af_75%,#515bd4)] text-[11px] font-extrabold">d.</span>
+        <DotfluenceMark className="size-7" />
         <div className="flex gap-1.5">
           <span className="grid size-7 place-items-center rounded-full bg-white/10"><Instagram className="size-3.5" aria-hidden="true" /></span>
           <span className="grid size-7 place-items-center rounded-full bg-white/10"><Share2 className="size-3.5" aria-hidden="true" /></span>

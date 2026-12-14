@@ -4,6 +4,7 @@ import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Bubbles, HeroStage, Rise, ScrollStory, ScrollSwing, Tilt, Words, useMouse } from "./Motion";
 import { legalLinks, platformLinks } from "@/lib/platformLinks";
 import { cn } from "@/lib/utils";
+import { DotfluenceMark } from "./DotfluenceMark";
 
 export type Audience = "home" | "creator" | "brand";
 
@@ -54,8 +55,7 @@ function useReveal(key: string) {
 export function Wordmark({ audience }: { audience: Audience }) {
   return (
     <Link to="/" className="inline-flex shrink-0 items-center gap-2 font-display text-lg font-extrabold tracking-tight sm:text-xl" aria-label="Dotfluence home">
-      <span aria-hidden="true" className={cn("grid size-8 place-items-center rounded-xl text-base text-white",
-        audience === "brand" ? "bg-[#3b82f6]" : "bg-[linear-gradient(45deg,#f9a03f,#ee2a7b_45%,#8134af_75%,#515bd4)]")}>d.</span>
+      <DotfluenceMark />
       <span>Dotfluence</span>
       {audience !== "home" && (
         <span className="hidden rounded-full border border-current/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider opacity-70 min-[420px]:inline">
