@@ -165,8 +165,9 @@ export function PaymentTrack({ className }: { className?: string }) {
         <span className="text-xs font-bold text-[var(--muted)]">Paid by 30 Jan</span>
       </div>
       <p className="mt-3 font-display text-xl font-extrabold">Monsoon skincare Reel</p>
-      <div className="mt-3 flex items-end justify-between rounded-2xl bg-[#faf6f2] p-4">
-        <div><p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">You get</p><p className="font-display text-3xl font-extrabold">₹12,000</p></div>
+      {/* Light box on a card that may be dark: set its own text colours so they never inherit white. */}
+      <div className="mt-3 flex items-end justify-between rounded-2xl bg-[#faf6f2] p-4 text-[#1c1530]">
+        <div><p className="text-xs font-bold uppercase tracking-wider text-[#6b6478]">You get</p><p className="font-display text-3xl font-extrabold text-[#1c1530]">₹12,000</p></div>
         <p className="text-right text-xs font-bold text-emerald-700">100% of<br />your fee</p>
       </div>
       <ol className="mt-4 space-y-3">

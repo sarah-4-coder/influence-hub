@@ -47,9 +47,9 @@ function MyCampaigns() {
           <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--muted)]"><span className={`size-2 rounded-full ${dot}`} aria-hidden="true" />{title}</p>
           <ul className="mt-2 space-y-2">
             {items.map(([name, note, tile]) => (
-              <li key={name} className="flex items-center gap-3 rounded-2xl bg-[#faf6f2] p-2.5">
+              <li key={name} className="flex items-center gap-3 rounded-2xl bg-[#faf6f2] p-2.5 text-[#1c1530]">
                 <Tile index={tile} className="!aspect-square w-10 shrink-0 !rounded-xl" />
-                <span className="min-w-0"><span className="block truncate text-sm font-bold">{name}</span><span className="block text-xs text-[var(--muted)]">{note}</span></span>
+                <span className="min-w-0"><span className="block truncate text-sm font-bold">{name}</span><span className="block text-xs text-[#6b6478]">{note}</span></span>
               </li>
             ))}
           </ul>
