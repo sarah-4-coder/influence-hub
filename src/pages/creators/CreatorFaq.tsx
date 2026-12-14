@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { CtaBand, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
+import { CtaBand, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
 
 const FAQ: [string, [string, string][]][] = [
   ["Money", [
@@ -49,7 +49,6 @@ const CreatorFaq = () => {
         ))}
       </section>
       <CtaBand audience="creator" title={<>Ready when <em className="creator-gradient-text">you are.</em></>} body="Free to join. Your first campaign could be a tap away." />
-      <NextPage audience="creator" to="/creators" label="Back to the overview" body="Everything Dotfluence does for creators, on one page." />
       <div className="h-10" />
     </PageShell>
   );

@@ -1,36 +1,14 @@
-import { ArrowRight, BellRing, CalendarCheck, CircleDollarSign, FileCheck2, FileDown, FileSignature, Gift, Hash, Inbox, Link2, ListChecks, LogOut, MessageSquareText, Receipt, Search, ShieldCheck, Smartphone, Wallet, Zap } from "lucide-react";
-import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { ArrowRight, CircleDollarSign, FileCheck2, ListChecks, MessageSquareText } from "lucide-react";
+import { CtaBand, Hero, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, PaymentTrack, Tile } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
-const PROTECTION = [
-  { Icon: CalendarCheck, title: "The date is fixed first", body: "A brand can’t publish a paid campaign without a payment deadline, and can’t change it once it’s live. You see it before you apply." },
-  { Icon: BellRing, title: "Reminders before it’s due", body: "The brand is reminded 3 days before the deadline and again on the day. You don’t have to send a single ‘gentle reminder’." },
-  { Icon: ShieldCheck, title: "Overdue brands are paused", body: "If a brand misses the date, it can’t publish new campaigns until it pays. Our team steps in for you." },
-  { Icon: Receipt, title: "Every rupee on record", body: "Each payout is logged with a bank reference (UTR). After the deadline you can tell us if the money didn’t arrive." },
-];
-
 const JOURNEY = [
-  { Icon: ListChecks, title: "Pick a campaign", body: "Filter by niche. Each one shows the brand, brief, deliverables, fee and payment date." },
-  { Icon: MessageSquareText, title: "Agree the fee", body: "Take the standard rate or ask for more. Counter-offers happen in the open, in writing." },
-  { Icon: FileCheck2, title: "Post and share the link", body: "Post on Instagram and paste the link. We check it on your account, tags included, straight away." },
-  { Icon: CircleDollarSign, title: "Get approved and paid", body: "The brand approves the post or asks for a fix. Then we pay 100% of your fee to UPI or bank." },
-];
-
-const MORE = [
-  { Icon: Gift, title: "Barter campaigns too", body: "Product-for-content deals are tracked step by step: product sent, product received, content submitted." },
-  { Icon: Link2, title: "Apply from a link", body: "Brands can invite you on WhatsApp or SMS. Tap the link, verify your number and you’re in." },
-  { Icon: Inbox, title: "Leads come to you", body: "Brands who find your media kit send enquiries to your Leads inbox with their brief and budget." },
-  { Icon: Wallet, title: "Your payout, your way", body: "UPI or bank transfer. Save both and UPI is used first. Change it any time in settings." },
-  { Icon: Zap, title: "Fast track to shortlisting", body: "Happy with the standard rate? Say so when you apply and your application is fast-tracked." },
-  { Icon: FileSignature, title: "A signed agreement", body: "Fee, deliverables and timeline go into a partnership agreement you sign digitally and can download any time." },
-  { Icon: Hash, title: "Caption tags, ready to copy", body: "The exact @mentions and #hashtags the brand needs, copied in one tap so nothing is missed." },
-  { Icon: FileDown, title: "Receipts and invoices", body: "Download a payout receipt and invoice for every paid campaign, with any tax deduction shown." },
-  { Icon: Search, title: "Search campaigns", body: "Find campaigns by name, brand or niche, and see only the ones that match your niches." },
-  { Icon: Smartphone, title: "On your phone, like an app", body: "Add Dotfluence to your home screen and turn on alerts for new campaigns and updates. Opt in to WhatsApp campaign invites too." },
-  { Icon: LogOut, title: "Change of plans? Leave", body: "If a campaign no longer works for you, leave it from the campaign page." },
-  { Icon: Receipt, title: "Confirm your payment", body: "When a payout is sent, tap ‘Yes, received’ or ‘No, not yet’. If it hasn’t arrived, our team follows up." },
+  { Icon: ListChecks, title: "Pick a campaign", body: "Fee and payday shown up front." },
+  { Icon: MessageSquareText, title: "Agree the fee", body: "Accept it or ask for more." },
+  { Icon: FileCheck2, title: "Post and share the link", body: "We check it straight away." },
+  { Icon: CircleDollarSign, title: "Get approved and paid", body: "100% of your fee, to UPI or bank." },
 ];
 
 function MyCampaigns() {
@@ -67,15 +45,15 @@ const CreatorCampaigns = () => {
       <Hero
         eyebrow="Campaigns & getting paid"
         title={<>See your pay and your payday <em className="creator-gradient-text">before you say yes.</em></>}
-        body="On Dotfluence every paid campaign shows what you’ll earn and the date you’ll be paid, before you apply. The brand pays us, and we pay you. Simple."
+        body="Every paid campaign shows your fee and payday before you apply. The brand pays us, we pay you."
         actions={<a href={platformLinks.creator.signup} className="creator-button">Find campaigns <ArrowRight className="size-4" aria-hidden="true" /></a>}
         stickers={<><Sticker className="left-0 top-16" rotate={-7} delay={0}>📅 Paid by 30 Jan</Sticker><Sticker className="bottom-20 right-0" rotate={6} delay={1.5}>✅ Post verified</Sticker></>}
         visual={<CampaignsPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <SectionTitle eyebrow="How a campaign works" title={<>Four steps. <em className="creator-gradient-text">All in one place.</em></>} />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="swipe-row mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {JOURNEY.map(({ Icon, title, body }, index) => (
             <Reveal as="li" key={title} delay={index * 70} className="creator-card p-6">
               <div className="flex items-center justify-between"><span className="creator-gradient-text font-display text-4xl font-extrabold">0{index + 1}</span><Icon className="size-6 text-[#8134af]" aria-hidden="true" /></div>
@@ -89,30 +67,20 @@ const CreatorCampaigns = () => {
       <Split
         eyebrow="Protected payments"
         title={<>We hold brands to the date. <em className="creator-gradient-text">So you don’t have to.</em></>}
-        body="Getting paid shouldn’t depend on how politely you follow up. Here’s what protects your money on Dotfluence."
-        points={["Payment deadline set by the brand before publishing, and locked after", "Brand pays Dotfluence; Dotfluence pays you", "100% of your agreed fee. No commission from creators", "Payout reference saved so you can match it in your bank app"]}
+        body="No more polite follow-ups."
+        points={["Payday locked before you apply", "Brand pays us, we pay you", "100% of your fee. No commission"]}
         visual={<div className="flex justify-center"><PaymentTrack /></div>}
       />
-
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
-        <div className="mt-2"><FeatureGrid audience="creator" columns={4} items={PROTECTION} /></div>
-      </section>
 
       <Split flip
         eyebrow="Your campaigns, sorted"
         title={<>Always know <em className="creator-gradient-text">what’s next.</em></>}
-        body="My campaigns groups everything by what needs doing: what needs your action, what’s waiting on the brand, what’s done and what closed. No more scrolling through chats to find the brief."
-        points={["Needs your action: post links to submit, offers to answer", "Waiting on brand: approvals and payments in progress", "Completed: posts verified and payments made"]}
+        body="Every campaign, sorted by what needs doing."
+        points={["Needs your action", "Waiting on brand", "Completed and paid"]}
         visual={<MyCampaigns />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
-        <SectionTitle eyebrow="Also included" title="More ways to land work" />
-        <div className="mt-10"><FeatureList audience="creator" items={MORE} /></div>
-      </section>
-
-      <CtaBand audience="creator" title={<>Stop chasing. <em className="creator-gradient-text">Start getting paid.</em></>} body="Join free with your Instagram username and see the campaigns open for you." />
-      <NextPage audience="creator" to="/creators/growth" label="Grow your Instagram" body="Your score out of 100, a daily AI coach and how you compare." />
+      <CtaBand audience="creator" title={<>Stop chasing. <em className="creator-gradient-text">Start getting paid.</em></>} body="Join free and see the campaigns open for you." />
       <div className="h-10" />
     </PageShell>
   );

@@ -1,33 +1,8 @@
-import { Activity, ArrowRight, BookUser, Building2, ClipboardList, Compass, FileDown, Inbox, KanbanSquare, LayoutGrid, Lock, MessageCircle, Repeat2, Search, SlidersHorizontal, UsersRound, Wallet } from "lucide-react";
-import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { ArrowRight } from "lucide-react";
+import { CtaBand, Hero, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { ScrollStory, Sticker } from "@/components/site/Motion";
 import { BoardShot, PaymentsShot, RosterShot, WorkspacesShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
-
-const WORKSPACES = [
-  { Icon: Building2, title: "A workspace per client", body: "Each client brand gets its own workspace: campaigns, creators, approvals and money kept apart." },
-  { Icon: Repeat2, title: "Switch in one tap", body: "Jump between clients from the navbar. One login for your whole team, no shared passwords." },
-  { Icon: Inbox, title: "One inbox for every application", body: "Review creator applications across all your clients’ campaigns from one Activity feed." },
-  { Icon: Activity, title: "Live activity feed", body: "Recent status changes across every client in one feed: who applied, who signed, who posted." },
-  { Icon: FileDown, title: "Export the CRM", body: "Download applications across all clients as a CSV for reports and client calls." },
-  { Icon: KanbanSquare, title: "Campaign portfolio", body: "Every campaign across every client, searchable by campaign or client, with an ‘Open workspace’ shortcut." },
-];
-
-const ROSTER = [
-  { Icon: BookUser, title: "Import your spreadsheet", body: "Upload a CSV, map your columns to name, Instagram handle and phone, preview, and you’re done." },
-  { Icon: SlidersHorizontal, title: "Filter in seconds", body: "Search by name or handle, and filter by followers, niche, state and gender." },
-  { Icon: UsersRound, title: "Saved rosters", body: "Save filtered lists by name, like ‘Mumbai beauty 10K–50K’, and reuse them for the next client." },
-  { Icon: MessageCircle, title: "WhatsApp invites", body: "Ready-written invitation messages for each creator, so your roster joins the campaign fast." },
-];
-
-const MORE = [
-  { Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, and push them into any client’s campaign." },
-  { Icon: Lock, title: "Encrypted rosters", body: "Saved rosters are encrypted in your browser before they reach our servers." },
-  { Icon: Search, title: "Creator lookup for every client", body: "Vet any creator’s real numbers before you pitch them to a client." },
-  { Icon: ClipboardList, title: "Sourcing on demand", body: "Send Dotfluence a client brief and get a tailored shortlist, without hiring." },
-  { Icon: Wallet, title: "Client finance, separated", body: "A finance view per client: funding, payouts and fees, ready for your invoice to them." },
-  { Icon: LayoutGrid, title: "One plan, all clients", body: "Your agency pass or monthly plan covers every client workspace. Discovery access is shared too." },
-];
 
 /** Agencies: many client workspaces under one login. */
 const Agencies = () => {
@@ -37,7 +12,7 @@ const Agencies = () => {
       <Hero
         eyebrow="For agencies"
         title={<>Every client. Every campaign. <em className="brand-gradient-text">One login.</em></>}
-        body="Dotfluence gives your agency a separate workspace for each client brand, a creator roster you bring once and use everywhere, and one inbox for every application. Your team stops living in WhatsApp groups and spreadsheets."
+        body="A workspace per client, your creator list in one place, and one inbox for every application."
         actions={<>
           <a href={platformLinks.agency.signup} className="brand-button">Start as an agency <ArrowRight className="size-4" aria-hidden="true" /></a>
           <a href={platformLinks.agency.login} className="brand-ghost !min-h-12">Agency log in</a>
@@ -49,41 +24,26 @@ const Agencies = () => {
       <ScrollStory tone="brand"
         heading={<SectionTitle eyebrow="A day at your agency" title={<>Ten clients, <em className="brand-gradient-text">one calm dashboard.</em></>} />}
         steps={[
-          { eyebrow: "Clients", title: "A workspace for every client", body: "Add each client brand once. Their campaigns, creators and money stay separate, under your one login.", visual: <WorkspacesShot /> },
-          { eyebrow: "Creators", title: "Bring your creator list", body: "Import your spreadsheet, match the columns and your roster is ready for any client.", visual: <RosterShot /> },
-          { eyebrow: "Campaigns", title: "Run every campaign on a board", body: "Applications from all clients in one inbox. Shortlist, negotiate and approve in one place.", visual: <BoardShot /> },
-          { eyebrow: "Money", title: "Pay creators, keep records per client", body: "One checkout per campaign, every payout logged, and a finance view for each client.", visual: <PaymentsShot /> },
+          { eyebrow: "Clients", title: "A workspace for every client", body: "Kept apart, under one login.", visual: <WorkspacesShot /> },
+          { eyebrow: "Creators", title: "Bring your creator list", body: "Import once, use for any client.", visual: <RosterShot /> },
+          { eyebrow: "Campaigns", title: "Run every campaign on a board", body: "Every application in one inbox.", visual: <BoardShot /> },
+          { eyebrow: "Money", title: "Pay creators, keep records per client", body: "Every payout logged, per client.", visual: <PaymentsShot /> },
         ]} />
-
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
-        <SectionTitle eyebrow="Multiple workspaces" title={<>Run ten clients <em className="brand-gradient-text">like you run one.</em></>}
-          body="Your agency overview shows applications to review, client workspaces, active campaigns and totals, all at a glance." />
-        <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={WORKSPACES} /></div>
-      </section>
 
       <Split
         eyebrow="Creator roster"
         title={<>Your creators are your asset. <em className="brand-gradient-text">Bring them with you.</em></>}
-        body="Import the creator list you’ve built over the years from a spreadsheet. Organise it, filter it and push creators into any client’s campaign in a click."
-        points={["CSV import with column mapping and a preview", "Name, Instagram handle and phone required. Email, followers, city, niche and more optional", "Assign creators to any client campaign"]}
+        body="Import the list you’ve built over the years. Use it for any client."
+        points={["Import a CSV in a minute", "Filter and save lists", "Add creators to any client campaign"]}
         visual={<RosterShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <FeatureGrid audience="brand" columns={4} items={ROSTER} />
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
-        <SectionTitle eyebrow="Also for agencies" title="The rest of your toolkit" />
-        <div className="mt-10"><FeatureList audience="brand" items={MORE} /></div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
         <Reveal className="grid gap-6 rounded-2xl border border-[#3b82f6]/30 bg-[radial-gradient(600px_300px_at_0_0,#3b82f633,transparent),var(--surface)] p-6 sm:p-10 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
             <p className="eyebrow">Agency pricing</p>
             <h2 className="mt-3 text-[clamp(1.7rem,4vw,2.5rem)] font-semibold leading-tight">One plan covers <em className="brand-gradient-text">all your clients.</em></h2>
-            <p className="mt-3 text-[var(--muted)]">Your first self-managed campaign is free, shared across your clients. After that, pick a pass or a monthly plan.</p>
+            <p className="mt-3 text-[var(--muted)]">First campaign free. Then a pass or a monthly plan.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {[["₹1,499", "Campaign pass", "One campaign, any client"], ["₹4,999", "Per month", "Publish across clients all month"]].map(([price, name, note]) => (
@@ -93,8 +53,7 @@ const Agencies = () => {
         </Reveal>
       </section>
 
-      <CtaBand audience="brand" title={<>Give every client <em className="brand-gradient-text">a better campaign.</em></>} body="Set up your agency, add your first client workspace and import your roster in minutes." />
-      <NextPage audience="brand" to="/pricing" label="Pricing" body="Everything brands and agencies pay, in one table." />
+      <CtaBand audience="brand" title={<>Give every client <em className="brand-gradient-text">a better campaign.</em></>} body="Set up your agency in minutes." />
       <div className="h-10" />
     </PageShell>
   );

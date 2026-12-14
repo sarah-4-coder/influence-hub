@@ -72,16 +72,18 @@ export function Words({ children, delay = 0, inView = true }: { children: ReactN
         if (typeof piece === "string" && !piece.trim()) return piece;
         if (isValidElement(piece) && piece.type === "br") return <br key={key} className={(piece.props as { className?: string }).className} />;
         const order = index++;
-        const animate = { opacity: 1, y: "0%", rotateX: 0, filter: "blur(0px)" };
+        const variants = {
+          hidden: { opacity: 0, y: "70%", rotateX: -60, filter: "blur(8px)" },
+          shown: { opacity: 1, y: "0%", rotateX: 0, filter: "blur(0px)", transition: { duration: 0.7, delay: delay + order * 0.06, ease: [0.2, 0.7, 0.2, 1] } },
+        };
+        // The outer box is watched, not the moving word: the word starts clipped out of sight, so it never counts as "in view".
         return (
-          <span key={key} className="inline-block overflow-hidden pb-[0.12em] align-bottom [perspective:600px]">
-            <motion.span className="inline-block origin-bottom"
-              initial={{ opacity: 0, y: "70%", rotateX: -60, filter: "blur(8px)" }}
-              {...(inView ? { whileInView: animate, viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate })}
-              transition={{ duration: 0.7, delay: delay + order * 0.06, ease: [0.2, 0.7, 0.2, 1] }}>
+          <motion.span key={key} className="inline-block overflow-hidden pb-[0.12em] align-bottom [perspective:600px]"
+            initial="hidden" {...(inView ? { whileInView: "shown", viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate: "shown" })}>
+            <motion.span className="inline-block origin-bottom" variants={variants}>
               {piece}
             </motion.span>
-          </span>
+          </motion.span>
         );
       })}
     </>
@@ -267,7 +269,7 @@ export function ScrollStory({ steps, tone, heading, compact }: { steps: StorySte
   const lite = useLite();
   return (
     <section className="relative">
-      {heading && <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:pt-12">{heading}</div>}
+      {heading && <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 lg:pt-24">{heading}</div>}
       {lite ? (
         /* Phones, tablets and reduced motion: one step after another. */
         <ol className={cn("mx-auto max-w-6xl px-4 sm:px-6", heading ? "pb-12 pt-8" : "py-12", compact ? "space-y-6" : "space-y-12")}>

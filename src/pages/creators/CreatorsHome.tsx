@@ -1,31 +1,15 @@
-import { ArrowRight, BarChart3, BriefcaseBusiness, CalendarCheck, IndianRupee, LayoutTemplate, MessageSquareText, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
+import { CtaBand, Hero, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
 import { ScrollStory, Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, GrowthPhone, MediaKitPhone, PaymentTrack } from "@/components/site/CreatorMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
 const BEFORE_AFTER = [
-  ["Asking brands for your money for months", "The payment date is on the campaign before you apply"],
-  ["Brands that disappear after you post", "Brands who miss the date can’t publish new campaigns"],
-  ["Fees and briefs changing in DMs", "Fee, deliverables and caption rules in an agreement you sign"],
-  ["Rate card as a screenshot", "A live media kit with official Instagram numbers"],
-  ["Guessing what to post next", "A score out of 100 and a daily AI coach"],
-];
-
-const BENEFITS = [
-  { Icon: BriefcaseBusiness, title: "Paid campaigns that fit you", body: "Brands post Instagram campaigns with the brief, deliverables and budget up front. Apply to the ones that match your niche and size." },
-  { Icon: CalendarCheck, title: "Know when you’ll be paid", body: "Every paid campaign shows its payment deadline before you apply. The brand sets it when publishing and can’t move it later." },
-  { Icon: ShieldCheck, title: "Protected payments", body: "Brands pay through Dotfluence, then we pay you. Miss the date and the brand is paused from publishing until you’re paid." },
-  { Icon: IndianRupee, title: "Keep 100% of your fee", body: "Joining is free and Dotfluence takes no commission from creators. Brands pay our fee on top of what they agreed with you." },
-  { Icon: MessageSquareText, title: "Negotiate in the open", body: "Ask for more if the brief deserves it. Counter-offers and approvals live in one thread, not lost in DMs." },
-  { Icon: Wallet, title: "Straight to UPI or bank", body: "Add your UPI ID or bank account once. Every payout has a reference you can check." },
-];
-
-const EXPLORE = [
-  { to: "/creators/campaigns", Icon: BriefcaseBusiness, title: "Campaigns & getting paid", body: "How you find campaigns, agree a fee and get paid on the date." },
-  { to: "/creators/growth", Icon: BarChart3, title: "Grow your Instagram", body: "Your score out of 100, a daily AI coach and how you compare." },
-  { to: "/creators/media-kit", Icon: LayoutTemplate, title: "Your media kit", body: "One link brands trust, built from Instagram in a tap." },
+  ["Chasing brands for months", "Payday fixed before you apply"],
+  ["Brands vanish after you post", "Late brands get paused"],
+  ["Deals changing in DMs", "One signed agreement"],
+  ["Rate card as a screenshot", "A live media kit"],
 ];
 
 /** Creators overview: the pain, what changes, and where to read more. */
@@ -36,7 +20,7 @@ const CreatorsHome = () => {
       <Hero
         eyebrow="For Instagram creators"
         title={<>Get brand deals. <em className="creator-gradient-text">Get paid on time.</em></>}
-        body="Find paid campaigns from real brands. See how much you’ll earn and when you’ll be paid, before you say yes. Free to join."
+        body="Paid campaigns from real brands. See your fee and your payday before you say yes."
         actions={<>
           <a href={platformLinks.creator.signup} className="creator-button">Join free <ArrowRight className="size-4" aria-hidden="true" /></a>
           <Link to="/creators/campaigns" className="creator-ghost !min-h-12">How payments work</Link>
@@ -51,7 +35,7 @@ const CreatorsHome = () => {
         }
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <SectionTitle eyebrow="What changes" title={<>Creator life, <em className="creator-gradient-text">before and after</em> Dotfluence.</>} />
         <Reveal className="creator-card mt-8 overflow-hidden">
           <div className="hidden grid-cols-2 border-b border-[var(--line)] text-xs font-extrabold uppercase tracking-[.14em] text-[var(--muted)] sm:grid">
@@ -68,15 +52,9 @@ const CreatorsHome = () => {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
-        <SectionTitle eyebrow="What you get" title={<>Everything a working creator needs. <em className="creator-gradient-text">Free.</em></>}
-          body="Dotfluence charges brands, never creators. Here’s what that gets you." />
-        <div className="mt-10"><FeatureGrid audience="creator" items={BENEFITS} /></div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <SectionTitle eyebrow="And while you wait for the next deal" title={<>Free tools to <em className="creator-gradient-text">grow</em> and get noticed.</>} />
-        <div className="mt-10 grid items-start gap-10 md:grid-cols-2">
+        <div className="swipe-row mt-10 grid items-start gap-10 md:grid-cols-2">
           <Reveal className="text-center"><GrowthPhone /><p className="mt-4 font-bold">Score, breakdown and a daily AI coach</p></Reveal>
           <Reveal className="text-center" delay={100}><MediaKitPhone /><p className="mt-4 font-bold">A media kit that updates itself</p></Reveal>
         </div>
@@ -85,30 +63,13 @@ const CreatorsHome = () => {
       <ScrollStory tone="creator"
         heading={<SectionTitle eyebrow="How it works" title={<>From sign up to <em className="creator-gradient-text">paid.</em></>} />}
         steps={[
-          { eyebrow: "Step 1", title: "Join with your Instagram", body: "Add your username. We fill in your photo, bio and numbers. Add your niche, city and payout details and you’re done.", visual: <GrowthPhone /> },
-          { eyebrow: "Step 2", title: "Apply to campaigns", body: "See the fee, the work and the payment date. Apply, agree the fee, then post and share the link.", visual: <CampaignsPhone /> },
-          { eyebrow: "Step 3", title: "Get paid on the date", body: "We check your post is live with the right caption and tags. Then the money comes to your UPI or bank.", visual: <div className="flex justify-center"><PaymentTrack /></div> },
-          { eyebrow: "Bonus", title: "Get found by brands", body: "Your media kit updates itself, and brands can send you deals straight from it.", visual: <MediaKitPhone /> },
+          { eyebrow: "Step 1", title: "Join with your Instagram", body: "Add your username. We fill in the rest.", visual: <GrowthPhone /> },
+          { eyebrow: "Step 2", title: "Apply to campaigns", body: "See the fee and payday. Agree, post, share the link.", visual: <CampaignsPhone /> },
+          { eyebrow: "Step 3", title: "Get paid on the date", body: "We check the post, then pay your UPI or bank.", visual: <div className="flex justify-center"><PaymentTrack /></div> },
+          { eyebrow: "Bonus", title: "Get found by brands", body: "Brands send deals straight from your media kit.", visual: <MediaKitPhone /> },
         ]} />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
-        <SectionTitle eyebrow="Explore" title="See every detail" />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {EXPLORE.map(({ to, Icon, title, body }, index) => (
-            <Reveal key={to} delay={index * 80}>
-              <Link to={to} className="creator-card group flex h-full flex-col p-6 transition-transform hover:-translate-y-1">
-                <Icon className="size-6 text-[#8134af]" aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-bold">{title}</h3>
-                <p className="mt-1.5 flex-1 leading-relaxed text-[var(--muted)]">{body}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-bold text-[#8134af]">Read more <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <CtaBand audience="creator" title={<>Your next brand deal should <em className="creator-gradient-text">pay on time.</em></>} body="Free to join. Takes two minutes with your Instagram username. No password needed." />
-      <NextPage audience="creator" to="/creators/campaigns" label="Campaigns & getting paid" body="How protected payments work, step by step." />
+      <CtaBand audience="creator" title={<>Your next brand deal should <em className="creator-gradient-text">pay on time.</em></>} body="Free. Two minutes with your Instagram username." />
       <div className="h-10" />
     </PageShell>
   );

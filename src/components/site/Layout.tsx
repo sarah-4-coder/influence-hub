@@ -227,7 +227,7 @@ export function SectionTitle({ eyebrow, title, body, className, center }: { eyeb
     <Reveal className={cn("max-w-3xl", center && "mx-auto text-center", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 className="mt-3 text-[clamp(1.9rem,4.6vw,3.2rem)] font-extrabold leading-[1.05]"><Words>{title}</Words></h2>
-      {body && <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>}
+      {body && <p className={cn("mt-3 max-w-xl text-base leading-relaxed text-[var(--muted)]", center && "mx-auto")}>{body}</p>}
     </Reveal>
   );
 }
@@ -274,14 +274,11 @@ export function FeatureGrid({ items, audience }: { items: Feature[]; audience: A
 export function FeatureList({ items, audience }: { items: Feature[]; audience: Audience }) {
   const brand = audience === "brand";
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(({ Icon, title, body }, index) => (
-        <Reveal as="li" key={title} delay={(index % 3) * 60} className={cn("flex gap-4 p-5", brand ? "brand-card" : "creator-card")}>
-          <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", brand ? "bg-[#3b82f6]/15 text-[var(--accent-ink)]" : "bg-[#ee2a7b]/10 text-[#c1176a]")}><Icon className="size-5" aria-hidden="true" /></span>
-          <div className="min-w-0">
-            <h3 className="font-bold leading-snug">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{body}</p>
-          </div>
+    <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map(({ Icon, title }, index) => (
+        <Reveal as="li" key={title} delay={(index % 3) * 60} className={cn("flex items-center gap-3 px-4 py-3.5", brand ? "brand-card" : "creator-card")}>
+          <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", brand ? "bg-[#3b82f6]/15 text-[var(--accent-ink)]" : "bg-[#ee2a7b]/10 text-[#c1176a]")}><Icon className="size-[18px]" aria-hidden="true" /></span>
+          <h3 className="min-w-0 text-[15px] font-bold leading-snug">{title}</h3>
         </Reveal>
       ))}
     </ul>
@@ -289,14 +286,13 @@ export function FeatureList({ items, audience }: { items: Feature[]; audience: A
 }
 
 /** "Next: …" link at the end of each page, so the site reads as a guided tour. */
-export function NextPage({ to, label, body, audience }: { to: string; label: string; body: string; audience: Audience }) {
+export function NextPage({ to, label, audience }: { to: string; label: string; body?: string; audience: Audience }) {
   return (
     <Reveal className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
       <Link to={to} className={cn("group flex items-center justify-between gap-4 p-6 sm:p-8", audience === "brand" ? "brand-card hover:border-[#3b82f6]/50" : "creator-card")}>
         <div className="min-w-0">
           <p className="eyebrow">Next</p>
           <p className="mt-2 text-xl font-extrabold sm:text-2xl">{label}</p>
-          <p className="mt-1 text-[var(--muted)]">{body}</p>
         </div>
         <span className={cn("grid size-12 shrink-0 place-items-center rounded-full text-white transition-transform group-hover:translate-x-1", audience === "brand" ? "bg-[#3b82f6]" : "creator-fill")}>
           <ArrowRight className="size-5" aria-hidden="true" />
@@ -308,7 +304,7 @@ export function NextPage({ to, label, body, audience }: { to: string; label: str
 
 export function CtaBand({ audience, title, body }: { audience: "creator" | "brand"; title: ReactNode; body: string }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
       <Reveal className={cn("relative overflow-hidden rounded-[32px] p-8 text-center sm:p-14",
         audience === "creator" ? "bg-[#1c1424] text-white" : "brand-rings border border-[#3b82f6]/25 bg-[radial-gradient(700px_380px_at_50%_-20%,#3b82f640,transparent),var(--surface)]")}>
         <Bubbles tone={audience} />
@@ -337,11 +333,11 @@ export function CtaBand({ audience, title, body }: { audience: "creator" | "bran
 export function Hero({ eyebrow, title, body, actions, visual, stickers, className }: { eyebrow: string; title: ReactNode; body: ReactNode; actions?: ReactNode; visual?: ReactNode; stickers?: ReactNode; className?: string }) {
   const mouse = useMouse();
   return (
-    <section {...mouse.handlers} className={cn("mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14", className)}>
+    <section {...mouse.handlers} className={cn("mx-auto grid max-w-6xl items-center gap-10 px-4 pb-24 pt-20 sm:px-6 lg:pb-32 sm:pt-16 lg:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-14", className)}>
       <Reveal>
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-4 text-[clamp(2.3rem,6.4vw,4.4rem)] font-extrabold leading-[1.02]"><Words inView={false} delay={0.1}>{title}</Words></h1>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>
+        <p className="mt-5 max-w-lg text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>
         {actions && <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap">{actions}</div>}
       </Reveal>
       {visual && (
@@ -354,12 +350,12 @@ export function Hero({ eyebrow, title, body, actions, visual, stickers, classNam
 /** Words beside a picture, alternating sides down the page. */
 export function Split({ eyebrow, title, body, points, visual, flip }: { eyebrow: string; title: ReactNode; body: ReactNode; points?: string[]; visual: ReactNode; flip?: boolean }) {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:py-11 lg:grid-cols-2 lg:gap-16">
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:py-24 lg:grid-cols-2 lg:gap-16">
       <div className={cn("min-w-0", flip && "lg:order-2")}>
         <SectionTitle eyebrow={eyebrow} title={title} body={body} />
         {points && (
           <Reveal as="ul" className="mt-6 space-y-3">
-            {points.map(point => (
+            {points.slice(0, 3).map(point => (
               <li key={point} className="flex gap-3 text-[15px] leading-relaxed">
                 <span aria-hidden="true" className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-current/10 text-[11px] font-black">✓</span>
                 <span>{point}</span>
