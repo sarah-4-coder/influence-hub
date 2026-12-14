@@ -1,0 +1,2 @@
+# The pre-commit hook runs in sh, so it must keep Unix line endings on every OS.
+.githooks/* text eol=lf

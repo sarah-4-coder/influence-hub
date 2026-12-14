@@ -1,0 +1,53 @@
+# Secret scanning for Dotfluence (gitleaks). Used by the pre-commit hook and the GitHub workflow.
+# Real keys live only in .env files (ignored by git) and in Supabase / Vercel secrets.
+
+title = "Dotfluence secret scan"
+
+[extend]
+useDefault = true
+
+# --- Keys the default rules don't know about ---------------------------------------------------
+
+[[rules]]
+id = "razorpay-key"
+description = "Razorpay key id (live or test)"
+regex = '''\brzp_(?:live|test)_[A-Za-z0-9]{10,}\b'''
+keywords = ["rzp_live_", "rzp_test_"]
+
+[[rules]]
+id = "razorpay-secret"
+description = "Razorpay key secret or webhook secret assigned in code"
+regex = '''(?i)razorpay[_-]?(?:key[_-]?)?(?:secret|webhook[_-]?secret)\s*[:=]\s*["']?([A-Za-z0-9]{16,})'''
+secretGroup = 1
+keywords = ["razorpay"]
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret (server) key"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}'''
+keywords = ["sb_secret_"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Supabase service_role JWT (payload says role service_role)"
+# Base64 of '"role":"service_role"' as it appears inside the token payload.
+regex = '''\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*(?:InNlcnZpY2Vfcm9sZS|JzZXJ2aWNlX3JvbGUi|ic2VydmljZV9yb2xlI)[A-Za-z0-9_-]*\.[A-Za-z0-9_-]{10,}'''
+keywords = ["eyj"]
+
+[[rules]]
+id = "meta-access-token"
+description = "Meta / Instagram Graph API access token"
+regex = '''\b(?:EAA[A-Za-z0-9]{60,}|IG(?:QV|AA)[A-Za-z0-9_-]{60,})'''
+keywords = ["eaa", "igqv", "igaa"]
+
+# --- Values that are meant to be public ---------------------------------------------------------
+# Only Supabase publishable keys (the browser loads them by design) and obvious placeholders.
+# Never add service_role, sb_secret_ or any Razorpay key here.
+
+[[allowlists]]
+description = "Supabase publishable key and placeholder values"
+regexTarget = "secret"
+regexes = [
+  '''^sb_publishable_[A-Za-z0-9_-]+$''',
+  '''(?i)^(?:your[-_][a-z0-9_-]*|[a-z0-9_-]*placeholder[a-z0-9_-]*|changeme|x{4,}|<[^>]+>)$''',
+]

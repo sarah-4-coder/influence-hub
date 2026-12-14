@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets: real keys stay out of git (copy .env.example if one is added)
+.env
+.env.*
+!.env.example

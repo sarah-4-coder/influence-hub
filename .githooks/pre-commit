@@ -1,0 +1,33 @@
+#!/bin/sh
+# Blocks a commit when the staged changes contain an API key or other secret (gitleaks).
+# Installed automatically by `npm install` (see scripts/install-git-hooks.cjs).
+
+GITLEAKS=$(command -v gitleaks 2>/dev/null)
+
+# Windows: winget installs gitleaks here, and shells opened before the install don't see it on PATH yet.
+if [ -z "$GITLEAKS" ] && [ -n "$LOCALAPPDATA" ]; then
+  for candidate in "$LOCALAPPDATA"/Microsoft/WinGet/Links/gitleaks.exe "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks*/gitleaks.exe; do
+    [ -x "$candidate" ] && GITLEAKS="$candidate" && break
+  done
+fi
+
+if [ -z "$GITLEAKS" ]; then
+  echo ""
+  echo "  Commit blocked: gitleaks is not installed, so the secret check can't run."
+  echo "  Install it, open a new terminal, then commit again:"
+  echo "    Windows:  winget install --id Gitleaks.Gitleaks"
+  echo "    macOS:    brew install gitleaks"
+  echo "    Linux:    https://github.com/gitleaks/gitleaks#installing"
+  echo ""
+  exit 1
+fi
+
+"$GITLEAKS" git --staged --redact --no-banner --config .gitleaks.toml
+status=$?
+if [ $status -ne 0 ]; then
+  echo ""
+  echo "  Commit blocked: a secret was found in the staged changes (shown above, redacted)."
+  echo "  Move it to .env or to Supabase / Vercel secrets, unstage it, and commit again."
+  echo ""
+  exit 1
+fi
