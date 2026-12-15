@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import {
@@ -62,11 +62,11 @@ const NARROW: Record<Side, Spot[]> = {
 
 const COPY: Record<Side, { body: string; cta: string; to: string }> = {
   creator: {
-    body: "Find paid campaigns, agree your fee in writing and get paid on time. Free to join.",
+    body: "Find paid campaigns, agree your fee in writing and see your payday before you apply. Free to join.",
     cta: "I’m a creator", to: "/creators",
   },
   brand: {
-    body: "Find creators with real Instagram numbers and check every post before you pay. First campaign free.",
+    body: "Check creators’ real Instagram numbers, and see their posts checked before you pay. First campaign free.",
     cta: "I’m a brand or agency", to: "/brands",
   },
 };
@@ -106,7 +106,7 @@ function HeartShape({ size }: { size: number }) {
   );
 }
 
-function Floater({ kind }: { kind: Kind }) {
+const Floater = memo(function Floater({ kind }: { kind: Kind }) {
   switch (kind) {
     case "heart": return <HeartShape size={86} />;
     case "heartSm": return <HeartShape size={46} />;
@@ -126,15 +126,19 @@ function Floater({ kind }: { kind: Kind }) {
       </span>
     );
   }
-}
+});
 
+/* Position, pop, pointer push and bob each have their own layer, and all of them use only transform and
+   opacity, so the graphics chip moves them without laying out or repainting the page. */
 function Floaters({ spots, phase, refs }: { spots: Spot[]; phase: "idle" | "in" | "out"; refs?: React.MutableRefObject<(HTMLDivElement | null)[]> }) {
   return (
     <div className="dh-floaters" aria-hidden="true" data-phase={phase}>
       {spots.map((spot, index) => (
-        <div key={index} className="dh-float" style={{ left: phase === "in" ? "50%" : `${spot.x}%`, top: phase === "in" ? "50%" : `${spot.y}%`, "--i": index } as CSSProperties}>
-          <div ref={refs ? element => { refs.current[index] = element; } : undefined} className="dh-push">
-            <div className="dh-bob" style={{ "--d": `${(index % 4) * -1.3}s` } as CSSProperties}><Floater kind={spot.kind} /></div>
+        <div key={index} className="dh-float" style={{ "--x": `${spot.x}%`, "--y": `${spot.y}%`, "--i": index } as CSSProperties}>
+          <div className="dh-popper">
+            <div ref={refs ? element => { refs.current[index] = element; } : undefined} className="dh-push">
+              <div className="dh-bob" style={{ "--d": `${(index % 4) * -1.3}s` } as CSSProperties}><Floater kind={spot.kind} /></div>
+            </div>
           </div>
         </div>
       ))}
@@ -144,7 +148,7 @@ function Floaters({ spots, phase, refs }: { spots: Spot[]; phase: "idle" | "in" 
 
 /* ---------- The phone ---------- */
 
-function CreatorScreen() {
+const CreatorScreen = memo(function CreatorScreen() {
   return (
     <div className="dh-screen dh-reel">
       <div className="dh-reel-art" />
@@ -169,9 +173,9 @@ function CreatorScreen() {
       </div>
     </div>
   );
-}
+});
 
-function BrandScreen() {
+const BrandScreen = memo(function BrandScreen() {
   const rows = [["kabir.cooks", "#f9a03f", "#ee2a7b"], ["the.ananya", "#8134af", "#515bd4"], ["rohan.fits", "#3b82f6", "#22d3ee"]];
   return (
     <div className="dh-screen dh-dash">
@@ -198,16 +202,22 @@ function BrandScreen() {
       </ul>
     </div>
   );
-}
+});
 
+/* Both screens stay painted and only swap opacity, so nothing has to be drawn in the middle of the spin. */
 function Phone({ side, spinRef, tiltRef }: { side: Side; spinRef: React.RefObject<HTMLDivElement>; tiltRef: React.RefObject<HTMLDivElement> }) {
   return (
     <div className="dh-phone-stage" aria-hidden="true">
       <div ref={tiltRef} className="dh-tilt">
         <div ref={spinRef} className="dh-spin">
-          <div className="dh-phone dh-front">
+          <div className="dh-phone dh-front dh-front-creator" data-on={side === "creator"}>
             <div className="dh-notch" />
-            {side === "creator" ? <CreatorScreen /> : <BrandScreen />}
+            <CreatorScreen />
+            <div className="dh-glare" />
+          </div>
+          <div className="dh-phone dh-front dh-front-brand" data-on={side === "brand"}>
+            <div className="dh-notch" />
+            <BrandScreen />
             <div className="dh-glare" />
           </div>
           <div className="dh-phone dh-back"><DotfluenceMark className="size-20" /></div>
@@ -243,7 +253,7 @@ export function SideHero() {
   const [side, setSide] = useState<Side>("creator"); // what the buttons show as picked
   const [shown, setShown] = useState<Side>("creator"); // what the scene shows right now
   const [phase, setPhase] = useState<"idle" | "in" | "out">("idle");
-  const [wipe, setWipe] = useState<{ key: number; x: string; y: string; under: Side }>({ key: 0, x: "50%", y: "50%", under: "creator" });
+  const [wipe, setWipe] = useState({ on: false, x: "50%", y: "50%" }); // where the new colour grows from
 
   const stageRef = useRef<HTMLElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -360,7 +370,7 @@ export function SideHero() {
     timers.current.forEach(clearTimeout);
     timers.current = [];
     setSide(next);
-    setWipe(current => ({ key: current.key + 1, x, y, under: shown }));
+    setWipe({ on: true, x, y });
 
     if (reduce) { setShown(next); setPhase("idle"); return; }
 
@@ -381,8 +391,11 @@ export function SideHero() {
   return (
     <section ref={stageRef} className="dh-hero" data-side={shown} aria-labelledby="dh-title">
       {/* Colour: the old side sits underneath, the new side grows out from where you clicked. */}
-      <div className={cn("dh-bg", BG[wipe.under])} aria-hidden="true" />
-      <div key={wipe.key} className={cn("dh-bg", BG[side], wipe.key > 0 && !reduce && "dh-wipe")} style={{ "--cx": wipe.x, "--cy": wipe.y } as CSSProperties} aria-hidden="true" />
+      <div className="dh-bgs" style={{ "--cx": wipe.x, "--cy": wipe.y } as CSSProperties} aria-hidden="true">
+        {(["creator", "brand"] as const).map(name => (
+          <div key={name} className={cn("dh-bg", side === name && "dh-bg-top", side === name && wipe.on && !reduce && "dh-wipe")}><div className={cn("dh-bg-fill", BG[name])} /></div>
+        ))}
+      </div>
       <div ref={riseRef} className={cn("dh-rise", shown === "creator" ? "dh-rise-creator" : "dh-rise-brand")} aria-hidden="true" />
       {wide && <Floaters spots={spots} phase={phase} refs={pushRefs} />}
 
@@ -408,7 +421,7 @@ export function SideHero() {
           <div className="dh-pick">
             <p className="text-xs font-extrabold uppercase tracking-[.18em] text-white/60">Who are you?</p>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-1 xl:grid-cols-2">
-              <SideCard side="creator" active={side === "creator"} onPick={pick} icon={<Sparkles className="size-5" />} title="I’m a creator" line="Brand deals, paid on time" />
+              <SideCard side="creator" active={side === "creator"} onPick={pick} icon={<Sparkles className="size-5" />} title="I’m a creator" line="Brand deals with a fixed payday" />
               <SideCard side="brand" active={side === "brand"} onPick={pick} icon={<Building2 className="size-5" />} title="I’m a brand or agency" line="Real creators, checked posts" />
             </div>
             <Link to={COPY[side].to} className={cn("mt-4 w-full sm:w-fit", side === "creator" ? "creator-button" : "brand-button")}>

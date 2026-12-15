@@ -5,7 +5,7 @@ import { DeadlineCard, PaymentsShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
 const WHY = [
-  { Icon: CalendarClock, title: "Pay after the campaign", body: "No money up front to publish. Pay approved creators through Dotfluence by the deadline you set." },
+  { Icon: CalendarClock, title: "Pay after the campaign", body: "No creator fees up front. Pay approved creators through Dotfluence by the deadline you set." },
   { Icon: CreditCard, title: "One Razorpay checkout", body: "Cards, UPI and netbanking through Razorpay. Fund every creator on a campaign in one payment." },
   { Icon: Wallet, title: "We pay the creators", body: "No collecting 40 sets of bank details. Dotfluence pays each creator and records the bank reference." },
   { Icon: BellRing, title: "Reminders built in", body: "We remind you 3 days before the deadline and on the day, so nothing goes overdue by accident." },
@@ -39,9 +39,9 @@ const BrandPayments = () => {
 
       <Split
         eyebrow="The payment deadline"
-        title={<>A promise creators can see. <em className="brand-gradient-text">That’s why the good ones apply.</em></>}
-        body="Every paid campaign has a payment deadline you choose. Creators see it before applying, which is why serious creators pick Dotfluence campaigns. It’s locked once you publish, and new campaigns pause if a payment is overdue."
-        points={["You choose the date when you publish", "Locked after publishing, so creators trust it", "Overdue payments pause new campaigns until settled"]}
+        title={<>A promise creators can see. <em className="brand-gradient-text">It shows you’re serious.</em></>}
+        body="Every paid campaign has a payment deadline you choose. Creators see it before applying, so they know when you’ll pay. It’s locked once you publish, and new campaigns pause if a payment is overdue."
+        points={["You choose the date when you publish", "Locked after publishing, so it can’t slip", "Overdue payments pause new campaigns until settled"]}
         visual={<div className="flex justify-center"><DeadlineCard /></div>}
       />
 
@@ -58,7 +58,7 @@ const BrandPayments = () => {
         </Reveal>
       </section>
 
-      <CtaBand audience="brand" title={<>No more <em className="brand-gradient-text">40 separate transfers.</em></>} body="One checkout per campaign. Every creator paid. Every rupee on record." />
+      <CtaBand audience="brand" title={<>No more <em className="brand-gradient-text">40 separate transfers.</em></>} body="One checkout per campaign. We pay each creator. Every rupee on record." />
       <NextPage audience="brand" to="/agencies" label="Built for agencies" body="A workspace per client, one login and one plan." />
       <div className="h-10" />
     </PageShell>

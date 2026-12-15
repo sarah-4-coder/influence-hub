@@ -43,19 +43,19 @@ const CreatorMediaKit = () => {
         eyebrow="Leads inbox"
         title={<>Brands come <em className="creator-gradient-text">to you.</em></>}
         body="When a brand taps ‘Hire me’, the enquiry lands in your Leads inbox with the campaign type, brief, budget range and their email. Respond, mark it closed or say no, all in one place."
-        points={["Pending, Responded, Closed and Rejected, so nothing slips", "Their brief and budget before you reply", "Your phone number stays private"]}
+        points={["Pending, Responded, Closed and Rejected, so nothing slips", "Their brief and budget before you reply", "Your phone number is never on your public kit"]}
         visual={<div className="flex flex-col items-center gap-3"><LeadCard /><LeadCard className="opacity-70" /></div>}
       />
 
       <Split flip
         eyebrow="Private by default"
-        title={<>You choose who sees your <em className="creator-gradient-text">contact details.</em></>}
-        body="Add a business email and phone for brand work if you want to. Only verified brands and agencies with Discovery access can see them. Clear both fields and they’re gone."
+        title={<>Your contact details stay <em className="creator-gradient-text">off your public kit.</em></>}
+        body="Add a business email and phone for brand work if you want to. Verified brands and agencies with Discovery access can see them, and you can clear both fields any time. When you apply to a campaign, that campaign’s brand also gets a contact for you so they can reach you."
         visual={
           <div className="creator-card mx-auto max-w-sm p-6">
             <Lock className="size-6 text-[#8134af]" aria-hidden="true" />
             <p className="mt-3 font-display text-xl font-extrabold">Business contact</p>
-            <p className="mt-1 text-sm text-[var(--muted)]">Visible only to verified brands and agencies</p>
+            <p className="mt-1 text-sm text-[var(--muted)]">Never shown on your public media kit</p>
             <div className="mt-4 space-y-2">
               <p className="rounded-2xl bg-[#faf6f2] px-4 py-3 text-sm font-semibold">collabs@aanyacreates.in</p>
               <p className="rounded-2xl bg-[#faf6f2] px-4 py-3 text-sm font-semibold">+91 ••••• ••210</p>

@@ -8,7 +8,7 @@ const PLANS = {
   brand: [
     { name: "First campaign", price: "Free", unit: "", note: "Your first self-managed campaign", fee: "0% Dotfluence fee", points: ["Campaign board and CRM", "Creator lookup", "Influencer Discovery and creator roster", "Post verification", "Payments and ledger"], highlight: false },
     { name: "Campaign pass", price: "₹999", unit: "one time", note: "Publish one more campaign", fee: "+ 7% on creator payouts", points: ["Everything in the free campaign", "Paid or barter campaigns", "Content approvals and negotiation", "Reports of verified posts"], highlight: false },
-    { name: "Monthly", price: "₹2,999", unit: "per month", note: "For brands running campaigns all the time", fee: "+ 7% on creator payouts", points: ["Everything in the pass", "Publish campaigns all month", "Best value from 3 campaigns a month", "Renews when you choose"], highlight: true },
+    { name: "Monthly", price: "₹2,999", unit: "per month", note: "For brands running campaigns all the time", fee: "+ 7% on creator payouts", points: ["Everything in the pass", "Publish campaigns all month", "Best value from 4 campaigns a month", "Renews when you choose"], highlight: true },
   ],
   agency: [
     { name: "First campaign", price: "Free", unit: "", note: "Shared across your clients", fee: "0% Dotfluence fee", points: ["Client workspaces", "Creator roster import", "Influencer Discovery", "Campaign board and CRM", "Payments and ledger"], highlight: false },
@@ -53,7 +53,7 @@ const Pricing = () => {
       <section className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:px-6 md:grid-cols-3 lg:gap-6 lg:py-14">
         {PLANS[audience].map(plan => (
           <div key={plan.name} className={cn("relative flex flex-col rounded-2xl border p-6 sm:p-7", plan.highlight ? "border-[#3b82f6]/60 bg-[radial-gradient(400px_220px_at_50%_0,#3b82f633,transparent),var(--surface)]" : "border-[var(--line)] bg-[var(--surface)]")}>
-            {plan.highlight && <span className="absolute -top-3 left-6 rounded-full bg-[#3b82f6] px-3 py-1 text-[11px] font-bold">Most popular</span>}
+            {plan.highlight && <span className="absolute -top-3 left-6 rounded-full bg-[#3b82f6] px-3 py-1 text-[11px] font-bold">For regular campaigns</span>}
             <p className="font-bold">{plan.name}</p>
             <p className="mt-3 flex items-baseline gap-2"><span className="font-outfit text-5xl font-semibold tracking-tight">{plan.price}</span><span className="text-sm text-[var(--muted)]">{plan.unit}</span></p>
             <p className="mt-1 text-sm text-[var(--muted)]">{plan.note}</p>

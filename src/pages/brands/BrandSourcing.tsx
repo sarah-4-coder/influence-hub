@@ -55,8 +55,8 @@ const BrandSourcing = () => {
       <Split
         eyebrow="What you get"
         title={<>Not a list of handles. <em className="brand-gradient-text">A reasoned shortlist.</em></>}
-        body="Every creator on your shortlist is registered on Dotfluence, with official Instagram numbers and a note on fit and availability from our team. One click adds them all to your campaign, ready to brief."
-        points={["Registered creators only, so they can apply, sign off and get paid through Dotfluence", "A ‘fit and availability’ note for every creator", "Delivered by the date in your quote", "Add the whole shortlist to an active campaign at once"]}
+        body="Every creator on your shortlist is registered on Dotfluence, and comes with a note on fit and availability from our team. One click adds them all to your campaign, ready to brief."
+        points={["Registered creators only, so they can apply, sign off and get paid through Dotfluence", "A ‘fit and availability’ note for every creator", "A delivery date in your quote", "Add the whole shortlist to an active campaign at once"]}
         visual={
           <Reveal className="brand-card space-y-4 p-6">
             {[[ClipboardList, "Brief received", "We read your brief and audience."], [Receipt, "Quote ready", "Sourcing fee, shortlist size and delivery date."], [IndianRupee, "Payment verified", "Your request moves to our sourcing team."], [ListPlus, "Shortlist delivered", "Creators with notes, ready to add."]].map(([Icon, title, body], index) => {

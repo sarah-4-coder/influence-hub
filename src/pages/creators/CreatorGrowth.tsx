@@ -25,14 +25,14 @@ const COACH = [
 const TOOLS = [
   { Icon: Users, title: "Compare with any creator", body: "Put your numbers next to another public creator’s. Up to 10 comparisons a day." },
   { Icon: BarChart3, title: "What content works", body: "Reels, carousels or photos: see which format gets you the most likes and comments." },
-  { Icon: LineChart, title: "Followers over time", body: "Your follower count is checked twice a day, so you see the real trend." },
+  { Icon: LineChart, title: "Followers over time", body: "Your follower count is checked regularly, so you see the real trend." },
   { Icon: Share2, title: "Share your score", body: "A ready-made 1080×1920 story image of your score, to post in one tap." },
   { Icon: ImagePlus, title: "Score to media kit", body: "Turn your score and best posts into a media kit with one tap." },
 ];
 
 /** Creator growth tools: score, AI coach, compare. */
 const CreatorGrowth = () => {
-  usePageMeta("Grow your Instagram | Dotfluence for creators", "A free Instagram score out of 100, a daily AI coach with Reel hooks and captions, and comparisons with creators your size.");
+  usePageMeta("Grow your Instagram | Dotfluence for creators", "A free Instagram score out of 100, a weekly AI coach with Reel hooks and captions, and comparisons with creators your size.");
   return (
     <PageShell audience="creator">
       <Hero
@@ -82,7 +82,7 @@ const CreatorGrowth = () => {
       <Split flip
         eyebrow="AI coach"
         title={<>Ideas for your next post, <em className="creator-gradient-text">from your own posts.</em></>}
-        body="The coach reads what has worked on your account and gives you fresh ideas every day. Not generic tips: hooks, captions and hashtags made for your niche."
+        body="The coach reads what has worked on your account and gives you fresh ideas every week. Not generic tips: hooks, captions and hashtags made for your niche."
         visual={<div className="grid grid-cols-2 gap-3"><PostStat index={0} likes="6.2K" comments="211" label="Best Reel" /><PostStat index={2} likes="4.8K" comments="164" label="2nd best" /><PostStat index={5} likes="1.1K" comments="38" label="Photo" /><PostStat index={7} likes="3.9K" comments="122" label="Carousel" /></div>}
       />
 
@@ -102,7 +102,7 @@ const CreatorGrowth = () => {
         </Reveal>
       </section>
 
-      <CtaBand audience="creator" title={<>See your score <em className="creator-gradient-text">in 10 seconds.</em></>} body="Just your Instagram username. No sign up needed for the score." />
+      <CtaBand audience="creator" title={<>See your score <em className="creator-gradient-text">in seconds.</em></>} body="Just your Instagram username. No sign up needed for the score." />
       <NextPage audience="creator" to="/creators/media-kit" label="Your media kit" body="One link brands trust, built from Instagram in a tap." />
       <div className="h-10" />
     </PageShell>

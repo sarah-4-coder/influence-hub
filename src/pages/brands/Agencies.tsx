@@ -6,9 +6,9 @@ import { platformLinks } from "@/lib/platformLinks";
 
 const WORKSPACES = [
   { Icon: Building2, title: "A workspace per client", body: "Each client brand gets its own workspace: campaigns, creators, approvals and money kept apart." },
-  { Icon: Repeat2, title: "Switch in one tap", body: "Jump between clients from the navbar. One login for your whole team, no shared passwords." },
+  { Icon: Repeat2, title: "Switch in one tap", body: "Jump between clients from the navbar. One login covers all of them." },
   { Icon: Inbox, title: "One inbox for every application", body: "Review creator applications across all your clients’ campaigns from one Activity feed." },
-  { Icon: Activity, title: "Live activity feed", body: "Recent status changes across every client in one feed: who applied, who signed, who posted." },
+  { Icon: Activity, title: "Live activity feed", body: "Recent status changes across every client in one feed: who applied, who was approved, who posted." },
   { Icon: FileDown, title: "Export the CRM", body: "Download applications across all clients as a CSV for reports and client calls." },
   { Icon: KanbanSquare, title: "Campaign portfolio", body: "Every campaign across every client, searchable by campaign or client, with an ‘Open workspace’ shortcut." },
 ];
@@ -17,11 +17,11 @@ const ROSTER = [
   { Icon: BookUser, title: "Import your spreadsheet", body: "Upload a CSV, map your columns to name, Instagram handle and phone, preview, and you’re done." },
   { Icon: SlidersHorizontal, title: "Filter in seconds", body: "Search by name or handle, and filter by followers, niche, state and gender." },
   { Icon: UsersRound, title: "Saved rosters", body: "Save filtered lists by name, like ‘Mumbai beauty 10K–50K’, and reuse them for the next client." },
-  { Icon: MessageCircle, title: "WhatsApp invites", body: "Ready-written invitation messages for each creator, so your roster joins the campaign fast." },
+  { Icon: MessageCircle, title: "WhatsApp invites", body: "For creators not on Dotfluence yet: a ready-written message with their own join link, sent from your WhatsApp." },
 ];
 
 const MORE = [
-  { Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, and push them into any client’s campaign." },
+  { Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, then share a client’s campaign link with the right ones." },
   { Icon: Lock, title: "Encrypted rosters", body: "Saved rosters are encrypted in your browser before they reach our servers." },
   { Icon: Search, title: "Creator lookup for every client", body: "Vet any creator’s real numbers before you pitch them to a client." },
   { Icon: ClipboardList, title: "Sourcing on demand", body: "Send Dotfluence a client brief and get a tailored shortlist, without hiring." },
@@ -64,8 +64,8 @@ const Agencies = () => {
       <Split
         eyebrow="Creator roster"
         title={<>Your creators are your asset. <em className="brand-gradient-text">Bring them with you.</em></>}
-        body="Import the creator list you’ve built over the years from a spreadsheet. Organise it, filter it and push creators into any client’s campaign in a click."
-        points={["CSV import with column mapping and a preview", "Name, Instagram handle and phone required. Email, followers, city, niche and more optional", "Assign creators to any client campaign"]}
+        body="Import the creator list you’ve built over the years from a spreadsheet. Organise it, filter it and invite creators to any client’s campaign in a few clicks."
+        points={["CSV import with column mapping and a preview", "Name, Instagram handle and phone required. Email, followers, city, niche and more optional", "Invite creators to any client campaign"]}
         visual={<RosterShot />}
       />
 

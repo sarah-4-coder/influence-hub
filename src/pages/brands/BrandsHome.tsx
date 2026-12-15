@@ -14,10 +14,10 @@ const PROBLEMS = [
 
 const PRODUCT = [
   { to: "/brands/creator-lookup", Icon: UserRoundSearch, title: "Creator lookup", body: "Check any Instagram creator’s real followers, engagement and recent posts before you pay them, even if they’re not on Dotfluence." },
-  { to: "/brands/discovery", Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, then push the right ones into your campaign." },
-  { to: "/brands/discovery", Icon: Contact, title: "Creator roster", body: "Your own creator list, imported from a spreadsheet once. Filter it, save lists and assign creators to campaigns." },
+  { to: "/brands/discovery", Icon: Compass, title: "Influencer Discovery", body: "Browse registered creators by niche, city, followers and engagement, then contact the right ones and share your campaign link." },
+  { to: "/brands/discovery", Icon: Contact, title: "Creator roster", body: "Your own creator list, imported from a spreadsheet once. Filter it, save lists and invite creators to campaigns." },
   { to: "/brands/sourcing", Icon: ClipboardList, title: "Managed sourcing", body: "Send a brief. Our team hand-picks a shortlist of creators that fit your audience, budget and dates." },
-  { to: "/brands/campaigns", Icon: KanbanSquare, title: "Campaigns & CRM", body: "Post a campaign, review applicants on a board, negotiate, and approve every post once it’s verified." },
+  { to: "/brands/campaigns", Icon: KanbanSquare, title: "Campaigns & CRM", body: "Post a campaign, review applicants on a board, negotiate, and approve each post once it’s live." },
   { to: "/brands/payments", Icon: Wallet, title: "Payments & ledger", body: "Pay every creator in one checkout after the campaign. Every rupee logged, exportable to CSV." },
   { to: "/agencies", Icon: Building2, title: "Built for agencies", body: "A workspace for every client, one login, one plan and one inbox for every application." },
   { to: "/pricing", Icon: IndianRupee, title: "Simple pricing", body: "Your first campaign is free. Then a ₹999 pass or a monthly plan, plus a small fee on creator payouts." },
@@ -25,14 +25,14 @@ const PRODUCT = [
 
 const PROOF = [
   { Icon: SearchCheck, value: "Official", label: "Instagram API numbers, never screenshots" },
-  { Icon: BadgeCheck, value: "Every post", label: "checked on the creator’s own account" },
+  { Icon: BadgeCheck, value: "Live posts", label: "checked on the creator’s own account" },
   { Icon: ShieldAlert, value: "Red flag", label: "warning for engagement too low for the follower count" },
   { Icon: FileSpreadsheet, value: "1 ledger", label: "for every campaign payment and fee, with CSV export" },
 ];
 
 /** Brands and agencies overview. */
 const BrandsHome = () => {
-  usePageMeta("For brands & agencies | Dotfluence", "Find real Instagram creators, run campaigns in one workspace, get every post verified and pay creators after the campaign. Your first campaign is free.");
+  usePageMeta("For brands & agencies | Dotfluence", "Find real Instagram creators, run campaigns in one workspace, get posts verified and pay creators after the campaign. Your first campaign is free.");
   return (
     <PageShell audience="brand">
       <Hero
@@ -43,7 +43,7 @@ const BrandsHome = () => {
           <a href={platformLinks.brand.signup} className="brand-button">Start free <ArrowRight className="size-4" aria-hidden="true" /></a>
           <Link to="/agencies" className="brand-ghost !min-h-12">I run an agency</Link>
         </>}
-        stickers={<><Sticker dark className="-top-4 left-4" rotate={-5} delay={0}>✓ Post verified</Sticker><Sticker dark className="-bottom-4 right-6" rotate={4} delay={1.4}>No fake followers</Sticker></>}
+        stickers={<><Sticker dark className="-top-4 left-4" rotate={-5} delay={0}>✓ Post verified</Sticker><Sticker dark className="-bottom-4 right-6" rotate={4} delay={1.4}>⚠ Red flags shown</Sticker></>}
         visual={<BoardShot />}
       />
 
@@ -76,8 +76,8 @@ const BrandsHome = () => {
         steps={[
           { eyebrow: "Before you spend anything", title: "See the real numbers, and the red flags", body: "Followers, engagement, likes, comments and recent posts from Instagram’s official API. If engagement is too low for the follower count, we warn you.", visual: <LookupShot warning /> },
           { eyebrow: "While it runs", title: "Every creator on one board", body: "Shortlist, negotiate and approve content in one place. No spreadsheets, no group chats.", visual: <BoardShot /> },
-          { eyebrow: "After the post goes live", title: "Pay for what was actually posted", body: "We check every post on the creator’s own account, tags included, and record likes and comments after 24 hours and 7 days.", visual: <div className="flex justify-center"><VerifyShot /></div> },
-          { eyebrow: "At the end", title: "One payment, every creator paid", body: "Pay the whole campaign in one checkout by your deadline. We pay each creator and log every amount.", visual: <PaymentsShot /> },
+          { eyebrow: "After the post goes live", title: "Pay for what was actually posted", body: "We check posts and Reels on the creator’s own account, tags included, and record likes and comments after 24 hours and 7 days.", visual: <div className="flex justify-center"><VerifyShot /></div> },
+          { eyebrow: "At the end", title: "One payment for every creator", body: "Pay the whole campaign in one checkout by your deadline. We pay each creator and log every amount.", visual: <PaymentsShot /> },
         ]} />
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">

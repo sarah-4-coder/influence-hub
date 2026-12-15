@@ -72,16 +72,16 @@ export function Words({ children, delay = 0, inView = true }: { children: ReactN
         if (typeof piece === "string" && !piece.trim()) return piece;
         if (isValidElement(piece) && piece.type === "br") return <br key={key} className={(piece.props as { className?: string }).className} />;
         const order = index++;
-        const animate = { opacity: 1, y: "0%", rotateX: 0, filter: "blur(0px)" };
+        // Watch the outer span: the inner word starts clipped out of sight, so watching it would never fire.
         return (
-          <span key={key} className="inline-block overflow-hidden pb-[0.12em] align-bottom [perspective:600px]">
+          <motion.span key={key} className="inline-block overflow-hidden pb-[0.12em] align-bottom [perspective:600px]" initial="hidden"
+            {...(inView ? { whileInView: "shown", viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate: "shown" })}>
             <motion.span className="inline-block origin-bottom"
-              initial={{ opacity: 0, y: "70%", rotateX: -60, filter: "blur(8px)" }}
-              {...(inView ? { whileInView: animate, viewport: { once: true, margin: "0px 0px -10% 0px" } } : { animate })}
+              variants={{ hidden: { opacity: 0, y: "70%", rotateX: -60, filter: "blur(8px)" }, shown: { opacity: 1, y: "0%", rotateX: 0, filter: "blur(0px)" } }}
               transition={{ duration: 0.7, delay: delay + order * 0.06, ease: [0.2, 0.7, 0.2, 1] }}>
               {piece}
             </motion.span>
-          </span>
+          </motion.span>
         );
       })}
     </>

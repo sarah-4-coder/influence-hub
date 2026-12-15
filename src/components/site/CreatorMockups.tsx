@@ -76,7 +76,7 @@ export function GrowthPhone({ className }: { className?: string }) {
         </div>
         <div className="rounded-2xl border border-[#ee2a7b]/30 bg-[linear-gradient(135deg,#ee2a7b1f,#515bd41a)] p-3">
           <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#f9a8d4]"><Sparkles className="size-3.5" aria-hidden="true" /> AI coach</p>
-          <p className="mt-1 text-[13px] font-semibold leading-snug">Your Reels get 2.4× the likes of photos. Post 2 Reels this week, before 8 pm.</p>
+          <p className="mt-1 text-[13px] font-semibold leading-snug">Your Reels get 2.4× the likes of photos. Post 2 Reels this week.</p>
           <p className="mt-2 rounded-xl bg-black/30 p-2 text-[11px] text-[#d9cfe6]">Hook idea: “3 things nobody tells you about skincare in humid weather…”</p>
         </div>
       </div>
@@ -128,7 +128,7 @@ export function CampaignsPhone({ className }: { className?: string }) {
   return (
     <Phone className={className} label="Campaigns screen on a phone">
       <div className="space-y-3 p-4">
-        <div className="flex items-center justify-between"><p className="font-display text-lg font-extrabold">Campaigns</p><span className="rounded-full bg-emerald-400/15 px-2 py-1 text-[10px] font-bold text-emerald-300">12 open for you</span></div>
+        <div className="flex items-center justify-between"><p className="font-display text-lg font-extrabold">Campaigns</p><span className="rounded-full bg-emerald-400/15 px-2 py-1 text-[10px] font-bold text-emerald-300">Open for you</span></div>
         {items.map(item => (
           <div key={item.title} className="rounded-2xl bg-[#18121f] p-3">
             <div className="flex items-center gap-2.5">
@@ -167,8 +167,8 @@ export function PaymentTrack({ className }: { className?: string }) {
       <p className="mt-3 font-display text-xl font-extrabold">Monsoon skincare Reel</p>
       {/* Light box on a card that may be dark: set its own text colours so they never inherit white. */}
       <div className="mt-3 flex items-end justify-between rounded-2xl bg-[#faf6f2] p-4 text-[#1c1530]">
-        <div><p className="text-xs font-bold uppercase tracking-wider text-[#6b6478]">You get</p><p className="font-display text-3xl font-extrabold text-[#1c1530]">₹12,000</p></div>
-        <p className="text-right text-xs font-bold text-emerald-700">100% of<br />your fee</p>
+        <div><p className="text-xs font-bold uppercase tracking-wider text-[#6b6478]">Your fee</p><p className="font-display text-3xl font-extrabold text-[#1c1530]">₹12,000</p></div>
+        <p className="text-right text-xs font-bold text-emerald-700">No<br />commission</p>
       </div>
       <ol className="mt-4 space-y-3">
         {steps.map(([title, note, done]) => (

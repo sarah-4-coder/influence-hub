@@ -1,8 +1,4 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Welcome from "./pages/Welcome";
 import NotFound from "./pages/NotFound";
@@ -21,8 +17,6 @@ const BrandPayments = lazy(() => import("./pages/brands/BrandPayments"));
 const Agencies = lazy(() => import("./pages/brands/Agencies"));
 const Pricing = lazy(() => import("./pages/brands/Pricing"));
 
-const queryClient = new QueryClient();
-
 /** New page starts at the top, unless the link points at a section. */
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -31,10 +25,7 @@ function ScrollToTop() {
 }
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
+  <>
       <BrowserRouter>
         <ScrollToTop />
         <Suspense fallback={<div className="min-h-screen bg-[#09070d]" />}>
@@ -60,8 +51,7 @@ const App = () => (
           </Routes>
         </Suspense>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  </>
 );
 
 export default App;

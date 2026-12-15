@@ -104,7 +104,7 @@ export function LookupShot({ className, warning }: { className?: string; warning
 /** Managed sourcing: the brief, the quote and the shortlist. */
 export function SourcingShot({ className }: { className?: string }) {
   const stages = ["Brief received", "Quote ready", "Payment verified", "Shortlist delivered"];
-  const shortlist = [["PR", "@priya.runs", "Fitness · Pune · 22K", "Posts 4×/week, audience 70% women 18–30"], ["AJ", "@arjun.lifts", "Fitness · Bengaluru · 58K", "Available from 10 Feb, did 2 sportswear launches"], ["NK", "@neha.km", "Wellness · Delhi · 14K", "High saves on Reels, fits the yoga angle"]];
+  const shortlist = [["PR", "@priya.runs", "Fitness · Pune · 22K", "Posts 4× a week, strong running Reels"], ["AJ", "@arjun.lifts", "Fitness · Bengaluru · 58K", "Available from 10 Feb, did 2 sportswear launches"], ["NK", "@neha.km", "Wellness · Delhi · 14K", "Steady engagement, fits the yoga angle"]];
   return (
     <Browser className={className} url="/company/sourcing" label="Managed sourcing request">
       <div className="space-y-3 p-4">
@@ -219,7 +219,7 @@ export function DiscoveryShot({ className }: { className?: string }) {
       <div className="space-y-3 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-outfit text-base font-semibold">Influencer Discovery</p>
-          <span className={cn(pill, "bg-emerald-400/15 text-emerald-300")}>2 selected</span>
+          <span className={cn(pill, "bg-emerald-400/15 text-emerald-300")}>4 creators</span>
         </div>
         <div className="flex flex-wrap gap-1.5 text-[10px]">
           <span className="flex min-w-0 flex-1 items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-white/40"><Search className="size-3.5 shrink-0" aria-hidden="true" />Search by name or niche</span>
@@ -227,8 +227,7 @@ export function DiscoveryShot({ className }: { className?: string }) {
         </div>
         <ul className="space-y-1.5">
           {creators.map(([initials, handle, meta, followers, rate, contact], index) => (
-            <li key={handle} className={cn("flex items-center gap-2 rounded-lg border p-2", index < 2 ? "border-[#3b82f6]/40 bg-[#3b82f6]/10" : "border-white/5 bg-[#0e121b]")}>
-              <span className={cn("grid size-4 shrink-0 place-items-center rounded border", index < 2 ? "border-[#3b82f6] bg-[#3b82f6]" : "border-white/20")}>{index < 2 && <Check className="size-3" aria-hidden="true" />}</span>
+            <li key={handle} className={cn("flex items-center gap-2 rounded-lg border p-2", index < 1 ? "border-[#3b82f6]/40 bg-[#3b82f6]/10" : "border-white/5 bg-[#0e121b]")}>
               <Avatar initials={initials} size="size-7" />
               <div className="min-w-0 flex-1"><p className="truncate text-[11px] font-bold">{handle}</p><p className="truncate text-[9px] text-white/45">{meta}</p></div>
               <span className="text-right text-[10px]"><b>{followers}</b><span className="block text-white/40">{rate}</span></span>
@@ -236,7 +235,7 @@ export function DiscoveryShot({ className }: { className?: string }) {
             </li>
           ))}
         </ul>
-        <span className="block rounded-lg bg-[#3b82f6] py-2 text-center font-bold">Push 2 creators to campaign</span>
+        <span className="block rounded-lg bg-[#3b82f6] py-2 text-center font-bold">Preview profile</span>
       </div>
     </Browser>
   );
@@ -257,7 +256,7 @@ export function RosterShot({ className, url = "/agency/roster" }: { className?: 
             </li>
           ))}
         </ul>
-        <div className="flex gap-2"><span className="flex-1 rounded-lg border border-white/10 py-2 text-center font-bold">Save roster</span><span className="flex-1 rounded-lg bg-[#3b82f6] py-2 text-center font-bold">Assign to campaign</span></div>
+        <div className="flex gap-2"><span className="flex-1 rounded-lg border border-white/10 py-2 text-center font-bold">Save roster</span><span className="flex-1 rounded-lg bg-[#3b82f6] py-2 text-center font-bold">Invite to campaign</span></div>
       </div>
     </Browser>
   );
@@ -276,7 +275,7 @@ export function VerifyShot({ className }: { className?: string }) {
         <span className="absolute bottom-2 left-2 right-2 rounded-lg bg-black/45 px-2 py-1 text-[11px] text-white backdrop-blur">Monsoon-proof glow ✨ <b>@glowtheory</b> <b>#ad</b></span>
       </Tile>
       <ul className="mt-3 space-y-1.5 text-xs">
-        {["Posted on the creator’s own account", "Caption has @glowtheory and #ad", "Live on the agreed date"].map(item => (
+        {["Posted on the creator’s own account", "Caption has @glowtheory and #ad", "Live on Instagram now"].map(item => (
           <li key={item} className="flex items-center gap-2"><Check className="size-3.5 text-emerald-400" aria-hidden="true" />{item}</li>
         ))}
       </ul>

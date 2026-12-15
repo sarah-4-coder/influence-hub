@@ -17,8 +17,8 @@ const ROSTER = [
   { Icon: BookUser, title: "Import your spreadsheet", body: "Upload a CSV, match your columns to name, Instagram handle and phone, check the preview, done." },
   { Icon: SlidersHorizontal, title: "Filter in seconds", body: "Search by name or handle, and filter by follower range, niche, state and gender." },
   { Icon: Contact, title: "Saved rosters", body: "Save a filtered list by name, like ‘Mumbai beauty 10K–50K’, and open it again for the next launch." },
-  { Icon: Plus, title: "Assign to a campaign", body: "Push selected creators into any active campaign in one click." },
-  { Icon: MessageCircle, title: "WhatsApp invites", body: "A ready-written invitation for each creator, with your campaign link inside." },
+  { Icon: Plus, title: "Invite to a campaign", body: "Select creators and invite them to any active campaign together. They choose to accept." },
+  { Icon: MessageCircle, title: "WhatsApp invites", body: "For creators not on Dotfluence yet: a ready-written message with their own join link, sent from your WhatsApp." },
   { Icon: Lock, title: "Encrypted before it’s saved", body: "Saved rosters are encrypted in your browser before they reach our servers." },
 ];
 
@@ -38,22 +38,22 @@ const BrandDiscovery = () => {
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Influencer Discovery" title={<>Every registered creator, <em className="brand-gradient-text">filtered your way.</em></>}
-          body="Each creator in Discovery has joined Dotfluence with official Instagram numbers, so they can apply, agree a fee and get paid through the platform. Switch between a card grid and a list." />
+          body="Each creator in Discovery has joined Dotfluence, so they can apply, agree a fee and get paid through the platform. Creator and Business accounts show official Instagram numbers; personal accounts are marked. Switch between a card grid and a list." />
         <div className="mt-10 lg:mt-14"><FeatureList audience="brand" items={FILTERS} /></div>
       </section>
 
       <Split
         eyebrow="From search to campaign"
-        title={<>Pick creators. <em className="brand-gradient-text">Push them to a campaign.</em></>}
-        body="Tick the creators you like and push them all into an active campaign at once. They land on your campaign board, ready to brief."
-        points={["Select many creators at once", "Add them to any active campaign you manage", "Open each creator’s details and Instagram profile"]}
+        title={<>Pick creators. <em className="brand-gradient-text">Bring them to your campaign.</em></>}
+        body="Open a creator to see their numbers, niche and bio. Like them? Reach out through their business contact and share your campaign link, so they can apply in a minute."
+        points={["Open each creator’s details and Instagram profile", "Reach them through their business email or phone", "Share your campaign link so they can apply"]}
         visual={<DiscoveryShot />}
       />
 
       <Split flip
         eyebrow="Business contacts"
         title={<>Reach creators <em className="brand-gradient-text">directly.</em></>}
-        body="Many creators share a business email and phone for brand work. Subscribe to Discovery contacts to see all of them, or unlock a single creator when you only need one. Creators choose what they share and can remove it any time."
+        body="Creators can list a business email and phone for brand work. Subscribe to Discovery contacts to see all of them, or unlock a single creator when you only need one. Creators choose what they share and can remove it any time."
         points={["₹799 a month for every listed business contact", "Or unlock one creator from ₹99, priced by follower count", "Agencies share one Discovery plan across all client workspaces"]}
         visual={
           <Reveal className="force-dark brand-card w-full max-w-sm space-y-3 p-5">
@@ -67,7 +67,7 @@ const BrandDiscovery = () => {
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20" id="roster">
         <SectionTitle eyebrow="Creator roster" title={<>Your own creator list, <em className="brand-gradient-text">minus the spreadsheet.</em></>}
-          body="Brands and agencies both get a private creator roster. Bring the creators you already know, organise them, and move them into campaigns without copying rows between tabs." />
+          body="Brands and agencies both get a private creator roster. Bring the creators you already know, organise them, and invite them to campaigns without copying rows between tabs." />
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:mt-14">
           <Reveal><RosterShot url="/company/roster" /></Reveal>
           <ul className="space-y-3">

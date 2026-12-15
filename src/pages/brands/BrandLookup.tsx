@@ -5,7 +5,7 @@ import { LookupShot } from "@/components/site/BrandMockups";
 import { platformLinks } from "@/lib/platformLinks";
 
 const STATS = [
-  { Icon: Users, title: "Followers and following", body: "The real count from Instagram today, not the number in last month’s media kit." },
+  { Icon: Users, title: "Followers and following", body: "The count straight from Instagram, not the number in last month’s media kit." },
   { Icon: TrendingUp, title: "Engagement rate", body: "Worked out from their recent posts, with a badge so you can judge it at a glance." },
   { Icon: Heart, title: "Average likes", body: "What a typical post really gets. If likes are hidden, we say so." },
   { Icon: MessageCircle, title: "Average comments", body: "The best sign of a real, talking audience." },
@@ -15,7 +15,7 @@ const STATS = [
 
 const EXTRAS = [
   { Icon: ShieldAlert, title: "Fake follower warning", body: "A red flag when engagement is too low for the follower count, which can mean inactive or bought followers." },
-  { Icon: BadgeCheck, title: "‘On Dotfluence’ badge", body: "If the creator has joined, open their media kit or add them to a campaign straight away." },
+  { Icon: BadgeCheck, title: "‘On Dotfluence’ badge", body: "If the creator has joined, open their media kit or see them in Discovery straight away." },
   { Icon: Copy, title: "Invite anyone", body: "Not on Dotfluence yet? Copy a ready-made DM inviting them to a free portfolio." },
   { Icon: History, title: "Your recent lookups", body: "Saved profiles reopen without using a lookup. Profiles checked in the last 3 days open free." },
 ];

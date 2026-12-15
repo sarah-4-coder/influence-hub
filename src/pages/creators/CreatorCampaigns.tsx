@@ -7,28 +7,28 @@ import { platformLinks } from "@/lib/platformLinks";
 const PROTECTION = [
   { Icon: CalendarCheck, title: "The date is fixed first", body: "A brand can’t publish a paid campaign without a payment deadline, and can’t change it once it’s live. You see it before you apply." },
   { Icon: BellRing, title: "Reminders before it’s due", body: "The brand is reminded 3 days before the deadline and again on the day. You don’t have to send a single ‘gentle reminder’." },
-  { Icon: ShieldCheck, title: "Overdue brands are paused", body: "If a brand misses the date, it can’t publish new campaigns until it pays. Our team steps in for you." },
+  { Icon: ShieldCheck, title: "Overdue brands are paused", body: "If a brand misses the date, it can’t publish new campaigns until it pays, and our team follows up." },
   { Icon: Receipt, title: "Every rupee on record", body: "Each payout is logged with a bank reference (UTR). After the deadline you can tell us if the money didn’t arrive." },
 ];
 
 const JOURNEY = [
-  { Icon: ListChecks, title: "Pick a campaign", body: "Filter by niche. Each one shows the brand, brief, deliverables, fee and payment date." },
+  { Icon: ListChecks, title: "Pick a campaign", body: "See the ones that match your niches. Each one shows the brand, brief, deliverables, fee and payment date." },
   { Icon: MessageSquareText, title: "Agree the fee", body: "Take the standard rate or ask for more. Counter-offers happen in the open, in writing." },
-  { Icon: FileCheck2, title: "Post and share the link", body: "Post on Instagram and paste the link. We check it on your account, tags included, straight away." },
-  { Icon: CircleDollarSign, title: "Get approved and paid", body: "The brand approves the post or asks for a fix. Then we pay 100% of your fee to UPI or bank." },
+  { Icon: FileCheck2, title: "Post and share the link", body: "Post on Instagram and paste the link. We check posts and Reels on your account, tags included. Stories are checked by hand." },
+  { Icon: CircleDollarSign, title: "Get approved and paid", body: "The brand approves the post or asks for a fix. The brand pays by the deadline, and we pay you by UPI or bank transfer." },
 ];
 
 const MORE = [
   { Icon: Gift, title: "Barter campaigns too", body: "Product-for-content deals are tracked step by step: product sent, product received, content submitted." },
-  { Icon: Link2, title: "Apply from a link", body: "Brands can invite you on WhatsApp or SMS. Tap the link, verify your number and you’re in." },
+  { Icon: Link2, title: "Apply from a link", body: "Brands can send you an invite link on WhatsApp. Tap it, verify your number and apply." },
   { Icon: Inbox, title: "Leads come to you", body: "Brands who find your media kit send enquiries to your Leads inbox with their brief and budget." },
   { Icon: Wallet, title: "Your payout, your way", body: "UPI or bank transfer. Save both and UPI is used first. Change it any time in settings." },
   { Icon: Zap, title: "Fast track to shortlisting", body: "Happy with the standard rate? Say so when you apply and your application is fast-tracked." },
   { Icon: FileSignature, title: "A signed agreement", body: "Fee, deliverables and timeline go into a partnership agreement you sign digitally and can download any time." },
   { Icon: Hash, title: "Caption tags, ready to copy", body: "The exact @mentions and #hashtags the brand needs, copied in one tap so nothing is missed." },
-  { Icon: FileDown, title: "Receipts and invoices", body: "Download a payout receipt and invoice for every paid campaign, with any tax deduction shown." },
+  { Icon: FileDown, title: "Receipts and invoices", body: "Download a payout receipt and invoice for every paid campaign, and see any tax deduction on the campaign page." },
   { Icon: Search, title: "Search campaigns", body: "Find campaigns by name, brand or niche, and see only the ones that match your niches." },
-  { Icon: Smartphone, title: "On your phone, like an app", body: "Add Dotfluence to your home screen and turn on alerts for new campaigns and updates. Opt in to WhatsApp campaign invites too." },
+  { Icon: Smartphone, title: "On your phone, like an app", body: "Add Dotfluence to your home screen and turn on alerts for new campaigns, invitations and updates." },
   { Icon: LogOut, title: "Change of plans? Leave", body: "If a campaign no longer works for you, leave it from the campaign page." },
   { Icon: Receipt, title: "Confirm your payment", body: "When a payout is sent, tap ‘Yes, received’ or ‘No, not yet’. If it hasn’t arrived, our team follows up." },
 ];
@@ -61,13 +61,13 @@ function MyCampaigns() {
 
 /** Creator campaigns and protected payments, in detail. */
 const CreatorCampaigns = () => {
-  usePageMeta("Campaigns & getting paid | Dotfluence for creators", "How creators find Instagram campaigns on Dotfluence, agree a fee in writing and get paid on a date fixed before they apply.");
+  usePageMeta("Campaigns & getting paid | Dotfluence for creators", "How creators find Instagram campaigns on Dotfluence, agree a fee in writing and see the payment deadline before they apply.");
   return (
     <PageShell audience="creator">
       <Hero
         eyebrow="Campaigns & getting paid"
         title={<>See your pay and your payday <em className="creator-gradient-text">before you say yes.</em></>}
-        body="On Dotfluence every paid campaign shows what you’ll earn and the date you’ll be paid, before you apply. The brand pays us, and we pay you. Simple."
+        body="On Dotfluence every paid campaign shows what you’ll earn and the brand’s payment deadline, before you apply. The brand pays us, and we pay you. Simple."
         actions={<a href={platformLinks.creator.signup} className="creator-button">Find campaigns <ArrowRight className="size-4" aria-hidden="true" /></a>}
         stickers={<><Sticker className="left-0 top-16" rotate={-7} delay={0}>📅 Paid by 30 Jan</Sticker><Sticker className="bottom-20 right-0" rotate={6} delay={1.5}>✅ Post verified</Sticker></>}
         visual={<CampaignsPhone />}
@@ -87,10 +87,10 @@ const CreatorCampaigns = () => {
       </section>
 
       <Split
-        eyebrow="Protected payments"
+        eyebrow="Payment rules"
         title={<>We hold brands to the date. <em className="creator-gradient-text">So you don’t have to.</em></>}
-        body="Getting paid shouldn’t depend on how politely you follow up. Here’s what protects your money on Dotfluence."
-        points={["Payment deadline set by the brand before publishing, and locked after", "Brand pays Dotfluence; Dotfluence pays you", "100% of your agreed fee. No commission from creators", "Payout reference saved so you can match it in your bank app"]}
+        body="Getting paid shouldn’t depend on how politely you follow up. Here’s how Dotfluence keeps brands to the date they set."
+        points={["Payment deadline set by the brand before publishing, and locked after", "Brand pays Dotfluence; Dotfluence pays you", "No commission from creators. Only tax (TDS) is deducted from your fee", "Payout reference saved so you can match it in your bank app"]}
         visual={<div className="flex justify-center"><PaymentTrack /></div>}
       />
 
@@ -112,7 +112,7 @@ const CreatorCampaigns = () => {
       </section>
 
       <CtaBand audience="creator" title={<>Stop chasing. <em className="creator-gradient-text">Start getting paid.</em></>} body="Join free with your Instagram username and see the campaigns open for you." />
-      <NextPage audience="creator" to="/creators/growth" label="Grow your Instagram" body="Your score out of 100, a daily AI coach and how you compare." />
+      <NextPage audience="creator" to="/creators/growth" label="Grow your Instagram" body="Your score out of 100, a weekly AI coach and how you compare." />
       <div className="h-10" />
     </PageShell>
   );

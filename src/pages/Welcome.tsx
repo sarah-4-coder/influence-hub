@@ -28,15 +28,15 @@ const PAINS = [
 
 const FLOW = [
   { who: "Brand", title: "Posts a campaign", body: "The brief, the budget and the date creators get paid, all set before anyone applies." },
-  { who: "Creator", title: "Applies and agrees a fee", body: "Creators with real Instagram numbers apply. The fee is agreed in writing." },
+  { who: "Creator", title: "Applies and agrees a fee", body: "Creators apply, with Instagram numbers you can check. The fee is agreed in writing." },
   { who: "Dotfluence", title: "Checks the post", body: "We check the live post on Instagram, tags included. Then the brand approves it." },
-  { who: "Dotfluence", title: "Handles the payment", body: "The brand pays through Dotfluence. The creator gets the full fee, on time." },
+  { who: "Dotfluence", title: "Handles the payment", body: "The brand pays through Dotfluence by the fixed date. We pay the creator and take no commission." },
 ];
 
 const PROMISES = [
-  { value: "Free", label: "for creators. They keep 100% of their fee." },
+  { value: "Free", label: "for creators. We take no commission from their fee." },
   { value: "1st", label: "campaign free for every brand and agency." },
-  { value: "Real", label: "numbers from Instagram’s official API. No screenshots." },
+  { value: "Real", label: "numbers from Instagram’s official API, for Creator and Business accounts." },
   { value: "One", label: "place for creators, campaigns, content and payments." },
 ];
 
@@ -55,15 +55,15 @@ function Choice({ compact }: { compact?: boolean }) {
       <Tilt className="rounded-[28px]" max={5}><Link to="/creators" className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-[#faf6f2] p-6 text-[#1c1424] shadow-[0_30px_80px_-30px_#ee2a7b80] transition-transform hover:-translate-y-1 sm:p-8">
         <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-[linear-gradient(45deg,#f9a03f,#ee2a7b,#8134af)] opacity-25 blur-3xl" />
         <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#8134af]"><Sparkles className="size-4" aria-hidden="true" /> I’m a creator</p>
-        <h2 className="relative mt-3 font-display text-[clamp(1.7rem,3.6vw,2.4rem)] font-extrabold leading-[1.05]">Get brand deals. <span className="creator-gradient-text">Get paid on time.</span></h2>
-        {!compact && <Perks iconClass="text-[#8134af]" items={[[Wallet, "Free to join. Keep your full fee"], [ShieldCheck, "See your payday before you say yes"], [BadgeCheck, "Free Instagram score and media kit"]]} />}
+        <h2 className="relative mt-3 font-display text-[clamp(1.7rem,3.6vw,2.4rem)] font-extrabold leading-[1.05]">Get brand deals. <span className="creator-gradient-text">Know your payday.</span></h2>
+        {!compact && <Perks iconClass="text-[#8134af]" items={[[Wallet, "Free to join. No commission"], [ShieldCheck, "See your payday before you say yes"], [BadgeCheck, "Free Instagram score and media kit"]]} />}
         <span className="creator-button relative mt-5 w-full sm:mt-6 sm:w-fit">I’m a creator <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
       </Link></Tilt>
 
       <Tilt className="rounded-[28px]" max={5}><Link to="/brands" className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-[#3b82f6]/30 bg-[radial-gradient(520px_300px_at_100%_0,#3b82f645,transparent),#05070b] p-6 text-[#f5f7fb] shadow-[0_30px_80px_-30px_#3b82f680] transition-transform hover:-translate-y-1 sm:p-8">
         <p className="relative flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.16em] text-[#93c5fd]"><Building2 className="size-4" aria-hidden="true" /> I’m a brand or agency</p>
         <h2 className="relative mt-3 font-outfit text-[clamp(1.7rem,3.6vw,2.4rem)] font-semibold leading-[1.05] tracking-[-0.04em]">Find real creators. <span className="brand-gradient-text">Pay for real results.</span></h2>
-        {!compact && <Perks iconClass="text-[#60a5fa]" items={[[SearchCheck, "Check any creator’s real numbers"], [CheckCircle2, "Every post checked before you pay"], [Building2, "One login for all your clients"]]} />}
+        {!compact && <Perks iconClass="text-[#60a5fa]" items={[[SearchCheck, "Check any creator’s real numbers"], [CheckCircle2, "See posts checked before you pay"], [Building2, "One login for all your clients"]]} />}
         <span className="brand-button relative mt-5 w-full sm:mt-6 sm:w-fit">I’m a brand or agency <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
       </Link></Tilt>
     </div>
@@ -73,7 +73,7 @@ function Choice({ compact }: { compact?: boolean }) {
 /** Home: choose your side first, then learn what Dotfluence is and why it exists. */
 const Welcome = () => {
   usePageMeta("Dotfluence | Brand deals, made simple",
-    "Dotfluence connects Instagram creators with brands and agencies. Real numbers, checked posts and payments on time.");
+    "Dotfluence connects Instagram creators with brands and agencies. Real numbers, checked posts and payment dates fixed up front.");
   return (
     <PageShell audience="home">
       {/* 1. Hero: pick a side and the whole scene changes with you */}
@@ -82,7 +82,7 @@ const Welcome = () => {
       {/* 2. What it looks like */}
       <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 lg:pb-28 lg:pt-24">
         <SectionTitle center eyebrow="What is Dotfluence?" title={<>One place where creators and brands <em className="creator-gradient-text">work together.</em></>}
-          body="Brands post campaigns. Creators apply. Dotfluence checks the numbers, checks the posts and makes sure everyone gets paid." />
+          body="Brands post campaigns. Creators apply. Dotfluence checks the numbers, checks the posts and handles the payment." />
         <ScrollSwing className="relative mx-auto mt-12 max-w-5xl"><div className="relative grid items-end gap-6 text-left md:grid-cols-[1fr_300px]">
           <div aria-hidden="true" className="absolute inset-x-10 -top-6 h-40 rounded-full bg-[linear-gradient(90deg,#f9a03f,#ee2a7b,#8134af,#3b82f6)] opacity-25 blur-3xl" />
           <BoardShot className="relative hidden md:block" />
@@ -94,7 +94,7 @@ const Welcome = () => {
       <section id="problem" className="scroll-mt-20 border-y border-white/5 bg-white/[.02] py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionTitle center eyebrow="Why we built it" title={<>Influencer marketing is <em className="creator-gradient-text">broken.</em> For everyone.</>}
-            body="Most brand deals still happen in DMs and screenshots. Creators wait months to get paid. Brands can’t tell real followers from fake ones. Nobody checks the post." />
+            body="Most brand deals still happen in DMs and screenshots. Creators can wait months to get paid. Brands can’t tell real followers from fake ones. Nobody checks the post." />
         </div>
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:mt-16 lg:gap-6 px-4 sm:px-6 md:grid-cols-2">
           {PAINS.map((group, groupIndex) => (
