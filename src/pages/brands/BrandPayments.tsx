@@ -32,9 +32,9 @@ const BrandPayments = () => {
         visual={<PaymentsShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="How payment works" title={<>Simpler for you. <em className="brand-gradient-text">Fairer for creators.</em></>} />
-        <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={WHY} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="brand" columns={4} items={WHY} /></div>
       </section>
 
       <Split
@@ -45,12 +45,12 @@ const BrandPayments = () => {
         visual={<div className="flex justify-center"><DeadlineCard /></div>}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Financial hub" title="Your finance team will thank you" body="Funding received, Dotfluence fees, money awaiting payout and each creator’s payout status and due date, in one place." />
-        <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={LEDGER} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="brand" columns={4} items={LEDGER} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         <Reveal className="brand-card grid gap-6 p-6 sm:p-8 md:grid-cols-3">
           {[["₹0", "Dotfluence fee on your first self-managed campaign"], ["7%", "on creator payouts after that, plus a pass or plan"], ["17%", "for campaigns run by Dotfluence Managed Service"]].map(([value, label]) => (
             <div key={label}><p className="font-outfit text-4xl font-semibold text-[var(--accent-ink)]">{value}</p><p className="mt-1 text-sm text-[var(--muted)]">{label}</p></div>

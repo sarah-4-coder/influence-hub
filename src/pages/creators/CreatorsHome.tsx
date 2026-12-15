@@ -51,7 +51,7 @@ const CreatorsHome = () => {
         }
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="What changes" title={<>Creator life, <em className="creator-gradient-text">before and after</em> Dotfluence.</>} />
         <Reveal className="creator-card mt-8 overflow-hidden">
           <div className="hidden grid-cols-2 border-b border-[var(--line)] text-xs font-extrabold uppercase tracking-[.14em] text-[var(--muted)] sm:grid">
@@ -68,15 +68,15 @@ const CreatorsHome = () => {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="What you get" title={<>Everything a working creator needs. <em className="creator-gradient-text">Free.</em></>}
           body="Dotfluence charges brands, never creators. Here’s what that gets you." />
-        <div className="mt-10"><FeatureGrid audience="creator" items={BENEFITS} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="creator" items={BENEFITS} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="And while you wait for the next deal" title={<>Free tools to <em className="creator-gradient-text">grow</em> and get noticed.</>} />
-        <div className="mt-10 grid items-start gap-10 md:grid-cols-2">
+        <div className="mt-10 grid items-start gap-10 md:grid-cols-2 lg:mt-14">
           <Reveal className="text-center"><GrowthPhone /><p className="mt-4 font-bold">Score, breakdown and a daily AI coach</p></Reveal>
           <Reveal className="text-center" delay={100}><MediaKitPhone /><p className="mt-4 font-bold">A media kit that updates itself</p></Reveal>
         </div>
@@ -91,9 +91,9 @@ const CreatorsHome = () => {
           { eyebrow: "Bonus", title: "Get found by brands", body: "Your media kit updates itself, and brands can send you deals straight from it.", visual: <MediaKitPhone /> },
         ]} />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Explore" title="See every detail" />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-14 lg:gap-6">
           {EXPLORE.map(({ to, Icon, title, body }, index) => (
             <Reveal key={to} delay={index * 80}>
               <Link to={to} className="creator-card group flex h-full flex-col p-6 transition-transform hover:-translate-y-1">

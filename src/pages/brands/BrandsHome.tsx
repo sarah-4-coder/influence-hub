@@ -47,9 +47,9 @@ const BrandsHome = () => {
         visual={<BoardShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Why it’s hard today" title={<>Influencer marketing shouldn’t feel like <em className="brand-gradient-text">a gamble.</em></>} />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
           {PROBLEMS.map(([title, body], index) => (
             <Reveal key={title} delay={index * 60} className="brand-card flex gap-4 p-6">
               <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-red-500/15 text-sm font-black text-red-300">✕</span>
@@ -59,7 +59,7 @@ const BrandsHome = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <Reveal className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
           {PROOF.map(({ Icon, value, label }) => (
             <div key={label} className="bg-[var(--surface)] p-6">
@@ -80,9 +80,9 @@ const BrandsHome = () => {
           { eyebrow: "At the end", title: "One payment, every creator paid", body: "Pay the whole campaign in one checkout by your deadline. We pay each creator and log every amount.", visual: <PaymentsShot /> },
         ]} />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="The platform" title="Everything from first search to final payout" body="Explore each part in detail." />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:mt-14 lg:gap-6">
           {PRODUCT.map(({ to, Icon, title, body }, index) => (
             <Reveal key={title} delay={(index % 4) * 60}>
               <Link to={to} className="brand-card group flex h-full flex-col p-6 transition-colors hover:border-[#3b82f6]/50">
@@ -96,9 +96,9 @@ const BrandsHome = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Your way" title={<>Run it yourself, or <em className="brand-gradient-text">let us run it.</em></>} />
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:gap-6">
           <Reveal className="brand-card p-7">
             <p className="text-xs font-bold uppercase tracking-[.16em] text-[var(--muted)]">Self-managed</p>
             <h3 className="mt-2 text-2xl font-semibold">You drive, we keep it honest</h3>

@@ -31,7 +31,7 @@ const CreatorFaq = () => {
       <section className="mx-auto max-w-3xl px-4 pb-6 pt-12 sm:px-6 sm:pt-16">
         <SectionTitle eyebrow="FAQ" title={<>Questions creators <em className="creator-gradient-text">ask us.</em></>} body="Straight answers about money, Instagram and your data." />
       </section>
-      <section className="mx-auto max-w-3xl space-y-10 px-4 pb-10 sm:px-6">
+      <section className="mx-auto max-w-3xl space-y-10 px-4 pb-16 sm:px-6 lg:pb-24">
         {FAQ.map(([group, items]) => (
           <Reveal key={group}>
             <h2 className="text-sm font-extrabold uppercase tracking-[.16em] text-[var(--muted)]">{group}</h2>

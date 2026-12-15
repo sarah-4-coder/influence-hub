@@ -267,10 +267,10 @@ export function ScrollStory({ steps, tone, heading, compact }: { steps: StorySte
   const lite = useLite();
   return (
     <section className="relative">
-      {heading && <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:pt-12">{heading}</div>}
+      {heading && <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:pt-20">{heading}</div>}
       {lite ? (
         /* Phones, tablets and reduced motion: one step after another. */
-        <ol className={cn("mx-auto max-w-6xl px-4 sm:px-6", heading ? "pb-12 pt-8" : "py-12", compact ? "space-y-6" : "space-y-12")}>
+        <ol className={cn("mx-auto max-w-6xl px-4 sm:px-6", heading ? "pb-14 pt-10" : "py-12", compact ? "space-y-6" : "space-y-16")}>
           {steps.map(step => (
             <li key={step.title} className={cn("grid items-center gap-6", !compact && "md:grid-cols-2")}>
               {!compact && <Rise>

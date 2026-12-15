@@ -44,10 +44,10 @@ const CreatorGrowth = () => {
         visual={<GrowthPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="How the score works" title={<>Five parts. <em className="creator-gradient-text">No mystery.</em></>}
           body="Your score adds up five things brands and Instagram both care about. Each part shows what you scored and how to improve it." />
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:mt-14">
           <Reveal className="creator-card p-6 sm:p-8">
             <ul className="space-y-5">
               {PARTS.map(([label, max, note]) => (
@@ -86,16 +86,16 @@ const CreatorGrowth = () => {
         visual={<div className="grid grid-cols-2 gap-3"><PostStat index={0} likes="6.2K" comments="211" label="Best Reel" /><PostStat index={2} likes="4.8K" comments="164" label="2nd best" /><PostStat index={5} likes="1.1K" comments="38" label="Photo" /><PostStat index={7} likes="3.9K" comments="122" label="Carousel" /></div>}
       />
 
-      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-24">
         <FeatureGrid audience="creator" columns={4} items={COACH} />
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="More growth tools" title={<>Know your numbers <em className="creator-gradient-text">better than anyone.</em></>} />
-        <div className="mt-10"><FeatureGrid audience="creator" items={TOOLS} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="creator" items={TOOLS} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <Reveal className="creator-card p-6 sm:p-10">
           <h2 className="text-[clamp(1.6rem,4vw,2.4rem)] font-extrabold leading-tight">Using a personal account?</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-[var(--muted)]">Instagram only shares numbers for Creator and Business accounts. Switching is free, takes a minute in the Instagram app, and you can switch back any time. We walk you through it.</p>

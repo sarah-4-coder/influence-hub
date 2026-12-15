@@ -226,8 +226,8 @@ export function SectionTitle({ eyebrow, title, body, className, center }: { eyeb
   return (
     <Reveal className={cn("max-w-3xl", center && "mx-auto text-center", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-3 text-[clamp(1.9rem,4.6vw,3.2rem)] font-extrabold leading-[1.05]"><Words>{title}</Words></h2>
-      {body && <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>}
+      <h2 className="mt-4 text-[clamp(1.9rem,4.6vw,3.2rem)] font-extrabold leading-[1.05]"><Words>{title}</Words></h2>
+      {body && <p className="mt-5 text-base leading-relaxed text-[var(--muted)] sm:text-lg">{body}</p>}
     </Reveal>
   );
 }
@@ -274,13 +274,13 @@ export function FeatureGrid({ items, audience }: { items: Feature[]; audience: A
 export function FeatureList({ items, audience }: { items: Feature[]; audience: Audience }) {
   const brand = audience === "brand";
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
       {items.map(({ Icon, title, body }, index) => (
-        <Reveal as="li" key={title} delay={(index % 3) * 60} className={cn("flex gap-4 p-5", brand ? "brand-card" : "creator-card")}>
+        <Reveal as="li" key={title} delay={(index % 3) * 60} className={cn("flex gap-4 p-5 sm:p-6", brand ? "brand-card" : "creator-card")}>
           <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", brand ? "bg-[#3b82f6]/15 text-[var(--accent-ink)]" : "bg-[#ee2a7b]/10 text-[#c1176a]")}><Icon className="size-5" aria-hidden="true" /></span>
           <div className="min-w-0">
             <h3 className="font-bold leading-snug">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{body}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">{body}</p>
           </div>
         </Reveal>
       ))}
@@ -291,7 +291,7 @@ export function FeatureList({ items, audience }: { items: Feature[]; audience: A
 /** "Next: …" link at the end of each page, so the site reads as a guided tour. */
 export function NextPage({ to, label, body, audience }: { to: string; label: string; body: string; audience: Audience }) {
   return (
-    <Reveal className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
+    <Reveal className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-24">
       <Link to={to} className={cn("group flex items-center justify-between gap-4 p-6 sm:p-8", audience === "brand" ? "brand-card hover:border-[#3b82f6]/50" : "creator-card")}>
         <div className="min-w-0">
           <p className="eyebrow">Next</p>
@@ -308,8 +308,8 @@ export function NextPage({ to, label, body, audience }: { to: string; label: str
 
 export function CtaBand({ audience, title, body }: { audience: "creator" | "brand"; title: ReactNode; body: string }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <Reveal className={cn("relative overflow-hidden rounded-[32px] p-8 text-center sm:p-14",
+    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+      <Reveal className={cn("relative overflow-hidden rounded-[32px] px-6 py-12 text-center sm:p-16 lg:p-20",
         audience === "creator" ? "bg-[#1c1424] text-white" : "brand-rings border border-[#3b82f6]/25 bg-[radial-gradient(700px_380px_at_50%_-20%,#3b82f640,transparent),var(--surface)]")}>
         <Bubbles tone={audience} />
         {audience === "creator" && <div aria-hidden="true" className="absolute -top-24 left-1/2 h-48 w-[80%] -translate-x-1/2 rounded-full bg-[linear-gradient(90deg,#f9a03f,#ee2a7b,#8134af,#515bd4)] opacity-40 blur-3xl" />}
@@ -337,7 +337,7 @@ export function CtaBand({ audience, title, body }: { audience: "creator" | "bran
 export function Hero({ eyebrow, title, body, actions, visual, stickers, className }: { eyebrow: string; title: ReactNode; body: ReactNode; actions?: ReactNode; visual?: ReactNode; stickers?: ReactNode; className?: string }) {
   const mouse = useMouse();
   return (
-    <section {...mouse.handlers} className={cn("mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14", className)}>
+    <section {...mouse.handlers} className={cn("mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:pb-24 lg:grid-cols-[1.05fr_1fr] lg:gap-14", className)}>
       <Reveal>
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-4 text-[clamp(2.3rem,6.4vw,4.4rem)] font-extrabold leading-[1.02]"><Words inView={false} delay={0.1}>{title}</Words></h1>
@@ -354,11 +354,11 @@ export function Hero({ eyebrow, title, body, actions, visual, stickers, classNam
 /** Words beside a picture, alternating sides down the page. */
 export function Split({ eyebrow, title, body, points, visual, flip }: { eyebrow: string; title: ReactNode; body: ReactNode; points?: string[]; visual: ReactNode; flip?: boolean }) {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:py-11 lg:grid-cols-2 lg:gap-16">
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:py-20 lg:grid-cols-2 lg:gap-20">
       <div className={cn("min-w-0", flip && "lg:order-2")}>
         <SectionTitle eyebrow={eyebrow} title={title} body={body} />
         {points && (
-          <Reveal as="ul" className="mt-6 space-y-3">
+          <Reveal as="ul" className="mt-7 space-y-4">
             {points.map(point => (
               <li key={point} className="flex gap-3 text-[15px] leading-relaxed">
                 <span aria-hidden="true" className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-current/10 text-[11px] font-black">✓</span>

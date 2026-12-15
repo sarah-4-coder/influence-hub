@@ -34,9 +34,9 @@ const BrandSourcing = () => {
         visual={<SourcingShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="How it works" title={<>Brief in. <em className="brand-gradient-text">Shortlist out.</em></>} />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:mt-14 lg:gap-6">
           {STEPS.map(({ title, body }, index) => (
             <Reveal as="li" key={title} delay={index * 70} className="brand-card p-6">
               <span className="grid size-10 place-items-center rounded-full bg-[#3b82f6] font-outfit text-lg font-semibold">{index + 1}</span>
@@ -47,9 +47,9 @@ const BrandSourcing = () => {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Your brief" title="Six answers. That’s all we need." />
-        <div className="mt-10"><FeatureGrid audience="brand" items={BRIEF} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="brand" items={BRIEF} /></div>
       </section>
 
       <Split
@@ -72,7 +72,7 @@ const BrandSourcing = () => {
         }
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         <Reveal className="brand-card p-6 sm:p-8">
           <h2 className="text-xl font-semibold sm:text-2xl">For agencies too</h2>
           <p className="mt-2 max-w-3xl leading-relaxed text-[var(--muted)]">Send Dotfluence a client brief from your agency dashboard and get a tailored shortlist for that client’s workspace. Sourcing on demand, without growing your team.</p>
