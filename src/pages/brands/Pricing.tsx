@@ -50,7 +50,7 @@ const Pricing = () => {
         </Reveal>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:px-6 md:grid-cols-3">
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:px-6 md:grid-cols-3 lg:gap-6 lg:py-14">
         {PLANS[audience].map(plan => (
           <div key={plan.name} className={cn("relative flex flex-col rounded-2xl border p-6 sm:p-7", plan.highlight ? "border-[#3b82f6]/60 bg-[radial-gradient(400px_220px_at_50%_0,#3b82f633,transparent),var(--surface)]" : "border-[var(--line)] bg-[var(--surface)]")}>
             {plan.highlight && <span className="absolute -top-3 left-6 rounded-full bg-[#3b82f6] px-3 py-1 text-[11px] font-bold">Most popular</span>}
@@ -68,9 +68,9 @@ const Pricing = () => {
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Add when you need them" title="Services and extras" />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:gap-6">
           {EXTRAS.map(([name, price, body], index) => (
             <Reveal key={name} delay={(index % 2) * 60} className="brand-card p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="text-lg font-semibold">{name}</h3><p className="font-outfit text-lg font-semibold text-[var(--accent-ink)]">{price}</p></div>
@@ -80,7 +80,7 @@ const Pricing = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Questions" title="Pricing, plainly" />
         <div className="mt-8 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
           {FAQ.map(([q, a]) => <div key={q} className="p-5 sm:p-6"><h3 className="font-semibold">{q}</h3><p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)]">{a}</p></div>)}

@@ -49,15 +49,15 @@ const BrandCampaigns = () => {
         visual={<BoardShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Set it up in minutes" title="A campaign brief that does the filtering for you" />
-        <div className="mt-10"><FeatureGrid audience="brand" columns={4} items={SETUP} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="brand" columns={4} items={SETUP} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="The pipeline" title={<>See where <em className="brand-gradient-text">every creator</em> stands.</>} body="Paid and barter campaigns each have their own stages, from first application to final payment." />
         {[["Paid campaigns", PAID], ["Barter campaigns", BARTER]].map(([label, stages]) => (
-          <Reveal key={label as string} className="mt-8">
+          <Reveal key={label as string} className="mt-10 lg:mt-14">
             <p className="text-sm font-bold text-[var(--muted)]">{label as string}</p>
             <ol className="mt-3 flex flex-wrap gap-2">
               {(stages as string[]).map((stage, index) => (
@@ -70,14 +70,14 @@ const BrandCampaigns = () => {
         ))}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="The CRM" title="Built for managing 5 creators or 500" />
-        <div className="mt-10"><FeatureGrid audience="brand" items={CRM} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="brand" items={CRM} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Also in every campaign" title={<>The details that <em className="brand-gradient-text">save the argument later.</em></>} />
-        <div className="mt-10"><FeatureList audience="brand" items={MORE} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureList audience="brand" items={MORE} /></div>
       </section>
 
       <Split

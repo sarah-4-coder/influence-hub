@@ -33,10 +33,10 @@ const CreatorMediaKit = () => {
         visual={<MediaKitPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="What’s inside" title={<>A rate card that <em className="creator-gradient-text">sells you.</em></>} />
-        <div className="mt-10"><FeatureGrid audience="creator" items={FEATURES} /></div>
-        <div className="mt-10"><FeatureList audience="creator" items={EXTRAS} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="creator" items={FEATURES} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureList audience="creator" items={EXTRAS} /></div>
       </section>
 
       <Split

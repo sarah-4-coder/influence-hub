@@ -3,7 +3,8 @@ import type { ElementType } from "react";
 import { Link } from "react-router-dom";
 import { PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
 import { CampaignsPhone, PaymentTrack } from "@/components/site/CreatorMockups";
-import { ScrollStory, ScrollSwing, Tilt, Words } from "@/components/site/Motion";
+import { ScrollStory, ScrollSwing, Tilt } from "@/components/site/Motion";
+import { SideHero } from "@/components/site/SideHero";
 import { BoardShot, VerifyShot } from "@/components/site/BrandMockups";
 
 const PAINS = [
@@ -75,25 +76,11 @@ const Welcome = () => {
     "Dotfluence connects Instagram creators with brands and agencies. Real numbers, checked posts and payments on time.");
   return (
     <PageShell audience="home">
-      {/* 1. Hero: the choice comes first */}
-      <section className="relative mx-auto max-w-6xl px-4 pb-16 pt-6 text-center sm:px-6 sm:pt-14">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-bold text-white/80 sm:text-sm">
-            <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" aria-hidden="true" /> The Instagram campaign platform
-          </span>
-          <h1 className="mx-auto mt-5 max-w-4xl text-[clamp(2.4rem,7vw,5rem)] font-extrabold leading-[1]">
-            <Words inView={false} delay={0.1}>Brand deals, <em className="creator-gradient-text">made simple.</em></Words>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-            Dotfluence connects Instagram creators with brands and agencies. Fair deals, real numbers and payments on time.
-          </p>
-          <p className="mt-6 text-sm font-extrabold uppercase tracking-[.18em] text-white/60">Who are you?</p>
-        </Reveal>
-        <Reveal className="mt-4" delay={100}><Choice /></Reveal>
-      </section>
+      {/* 1. Hero: pick a side and the whole scene changes with you */}
+      <SideHero />
 
       {/* 2. What it looks like */}
-      <section className="relative mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 lg:pb-28 lg:pt-24">
         <SectionTitle center eyebrow="What is Dotfluence?" title={<>One place where creators and brands <em className="creator-gradient-text">work together.</em></>}
           body="Brands post campaigns. Creators apply. Dotfluence checks the numbers, checks the posts and makes sure everyone gets paid." />
         <ScrollSwing className="relative mx-auto mt-12 max-w-5xl"><div className="relative grid items-end gap-6 text-left md:grid-cols-[1fr_300px]">
@@ -104,12 +91,12 @@ const Welcome = () => {
       </section>
 
       {/* 3. The problem */}
-      <section id="problem" className="scroll-mt-20 border-y border-white/5 bg-white/[.02] py-14">
+      <section id="problem" className="scroll-mt-20 border-y border-white/5 bg-white/[.02] py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionTitle center eyebrow="Why we built it" title={<>Influencer marketing is <em className="creator-gradient-text">broken.</em> For everyone.</>}
             body="Most brand deals still happen in DMs and screenshots. Creators wait months to get paid. Brands can’t tell real followers from fake ones. Nobody checks the post." />
         </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-4 px-4 sm:px-6 md:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:mt-16 lg:gap-6 px-4 sm:px-6 md:grid-cols-2">
           {PAINS.map((group, groupIndex) => (
             <Reveal key={group.who} className="pain-card" delay={groupIndex * 80}>
               <p className="eyebrow">{group.who}</p>
@@ -136,10 +123,10 @@ const Welcome = () => {
           { eyebrow: "04 · Dotfluence", title: FLOW[3].title, body: FLOW[3].body, visual: <div className="flex justify-center"><PaymentTrack /></div> },
         ]} />
 
-      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:pb-28">
         <Reveal className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {PROMISES.map(promise => (
-            <div key={promise.label} className="bg-[#0d0b12] p-6">
+            <div key={promise.label} className="bg-[#0d0b12] p-6 lg:p-8">
               <p className="creator-gradient-text font-display text-5xl font-extrabold">{promise.value}</p>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">{promise.label}</p>
             </div>
@@ -148,9 +135,9 @@ const Welcome = () => {
       </section>
 
       {/* 5. Choose again at the end */}
-      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:pb-28">
         <SectionTitle center title={<>Ready? <em className="creator-gradient-text">Pick your side.</em></>} />
-        <Reveal className="mt-8"><Choice compact /></Reveal>
+        <Reveal className="mt-10 lg:mt-14"><Choice compact /></Reveal>
       </section>
     </PageShell>
   );

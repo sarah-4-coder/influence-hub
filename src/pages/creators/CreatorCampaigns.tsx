@@ -73,9 +73,9 @@ const CreatorCampaigns = () => {
         visual={<CampaignsPhone />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="How a campaign works" title={<>Four steps. <em className="creator-gradient-text">All in one place.</em></>} />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:mt-14 lg:gap-6">
           {JOURNEY.map(({ Icon, title, body }, index) => (
             <Reveal as="li" key={title} delay={index * 70} className="creator-card p-6">
               <div className="flex items-center justify-between"><span className="creator-gradient-text font-display text-4xl font-extrabold">0{index + 1}</span><Icon className="size-6 text-[#8134af]" aria-hidden="true" /></div>
@@ -94,7 +94,7 @@ const CreatorCampaigns = () => {
         visual={<div className="flex justify-center"><PaymentTrack /></div>}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <div className="mt-2"><FeatureGrid audience="creator" columns={4} items={PROTECTION} /></div>
       </section>
 
@@ -106,9 +106,9 @@ const CreatorCampaigns = () => {
         visual={<MyCampaigns />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Also included" title="More ways to land work" />
-        <div className="mt-10"><FeatureList audience="creator" items={MORE} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureList audience="creator" items={MORE} /></div>
       </section>
 
       <CtaBand audience="creator" title={<>Stop chasing. <em className="creator-gradient-text">Start getting paid.</em></>} body="Join free with your Instagram username and see the campaigns open for you." />

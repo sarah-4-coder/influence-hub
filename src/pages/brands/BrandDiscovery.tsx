@@ -36,10 +36,10 @@ const BrandDiscovery = () => {
         visual={<DiscoveryShot />}
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
         <SectionTitle eyebrow="Influencer Discovery" title={<>Every registered creator, <em className="brand-gradient-text">filtered your way.</em></>}
           body="Each creator in Discovery has joined Dotfluence with official Instagram numbers, so they can apply, agree a fee and get paid through the platform. Switch between a card grid and a list." />
-        <div className="mt-10"><FeatureList audience="brand" items={FILTERS} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureList audience="brand" items={FILTERS} /></div>
       </section>
 
       <Split
@@ -65,10 +65,10 @@ const BrandDiscovery = () => {
         }
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-11" id="roster">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20" id="roster">
         <SectionTitle eyebrow="Creator roster" title={<>Your own creator list, <em className="brand-gradient-text">minus the spreadsheet.</em></>}
           body="Brands and agencies both get a private creator roster. Bring the creators you already know, organise them, and move them into campaigns without copying rows between tabs." />
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:mt-14">
           <Reveal><RosterShot url="/company/roster" /></Reveal>
           <ul className="space-y-3">
             {["CSV import with column matching and a preview", "Name, Instagram handle and phone required. Email, followers, city, niche and more optional", "Find anyone in a list of hundreds in seconds"].map(point => (
@@ -76,10 +76,10 @@ const BrandDiscovery = () => {
             ))}
           </ul>
         </div>
-        <div className="mt-10"><FeatureGrid audience="brand" items={ROSTER} /></div>
+        <div className="mt-10 lg:mt-14"><FeatureGrid audience="brand" items={ROSTER} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
         <Reveal className="brand-card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
           <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#3b82f6]/15"><LayoutGrid className="size-6 text-[var(--accent-ink)]" aria-hidden="true" /></span>
           <div className="min-w-0">
