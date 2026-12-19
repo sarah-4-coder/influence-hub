@@ -1,5 +1,8 @@
 const platform = "https://platform.dotfluence.in";
 
+/** Set to true at launch: creator log in, sign up and the free score come back and the "launching soon" banner goes away. */
+export const CREATORS_OPEN = false;
+
 export const platformLinks = {
   creator: {
     login: platform + "/login",

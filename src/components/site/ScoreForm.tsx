@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, AtSign } from "lucide-react";
-import { instagramUsername, platformLinks } from "@/lib/platformLinks";
+import { CREATORS_OPEN, instagramUsername, platformLinks } from "@/lib/platformLinks";
 import { cn } from "@/lib/utils";
 
 /** "@username → Get my free score": opens the free score on the platform. */
@@ -13,6 +13,12 @@ export function ScoreForm({ className, id = "score-handle" }: { className?: stri
     if (!handle) { setError("Enter your Instagram username, like @yourname."); return; }
     window.location.href = platformLinks.creator.freeScore(handle);
   };
+  if (!CREATORS_OPEN) return (
+    <div className={className}>
+      <span className="creator-button creator-soon h-14 px-6 text-base">Coming soon</span>
+      <p className="mt-3 text-sm text-[#6a6175]">Your free Instagram score opens when we launch.</p>
+    </div>
+  );
   return (
     <form onSubmit={submit} className={cn("w-full", className)} noValidate>
       <div className="flex flex-col gap-2 rounded-[22px] bg-white p-2 shadow-[0_18px_50px_#8134af2e] ring-1 ring-[#2a1a3a17] sm:flex-row">

@@ -1,9 +1,8 @@
 import { ArrowRight, BarChart3, BriefcaseBusiness, CalendarCheck, IndianRupee, LayoutTemplate, MessageSquareText, ShieldCheck, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
+import { CreatorSignup, CtaBand, FeatureGrid, Hero, NextPage, PageShell, Reveal, SectionTitle, usePageMeta } from "@/components/site/Layout";
 import { ScrollStory, Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, GrowthPhone, MediaKitPhone, PaymentTrack } from "@/components/site/CreatorMockups";
-import { platformLinks } from "@/lib/platformLinks";
 
 const BEFORE_AFTER = [
   ["Asking brands for your money for months", "The payment date is on the campaign before you apply"],
@@ -38,7 +37,7 @@ const CreatorsHome = () => {
         title={<>Get brand deals. <em className="creator-gradient-text">Know your payday.</em></>}
         body="Find paid campaigns from real brands. See how much you’ll earn and when you’ll be paid, before you say yes. Free to join."
         actions={<>
-          <a href={platformLinks.creator.signup} className="creator-button">Join free <ArrowRight className="size-4" aria-hidden="true" /></a>
+          <CreatorSignup>Join free <ArrowRight className="size-4" aria-hidden="true" /></CreatorSignup>
           <Link to="/creators/campaigns" className="creator-ghost !min-h-12">How payments work</Link>
         </>}
         stickers={<><Sticker className="left-0 top-10" rotate={-8} delay={0}>💸 Payday shown first</Sticker><Sticker className="right-0 top-1/3" rotate={7} delay={1.2}>✨ No commission</Sticker><Sticker className="bottom-16 left-2" rotate={-4} delay={2.4}>🔥 New campaigns</Sticker></>}

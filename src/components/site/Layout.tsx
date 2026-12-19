@@ -2,7 +2,7 @@ import { useEffect, useState, type ElementType, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { Bubbles, HeroStage, Rise, ScrollStory, ScrollSwing, Tilt, Words, useMouse } from "./Motion";
-import { legalLinks, platformLinks } from "@/lib/platformLinks";
+import { CREATORS_OPEN, legalLinks, platformLinks } from "@/lib/platformLinks";
 import { cn } from "@/lib/utils";
 import { DotfluenceMark } from "./DotfluenceMark";
 
@@ -66,8 +66,22 @@ export function Wordmark({ audience }: { audience: Audience }) {
   );
 }
 
+/** The creator sign-up button. Until launch it says "Coming soon" and goes nowhere. */
+export function CreatorSignup({ children, className }: { children: ReactNode; className?: string }) {
+  if (!CREATORS_OPEN) return <span className={cn("creator-button creator-soon", className)}>Coming soon</span>;
+  return <a href={platformLinks.creator.signup} className={cn("creator-button", className)}>{children}</a>;
+}
+
+function CreatorSoonBanner() {
+  return (
+    <p className="relative bg-[linear-gradient(90deg,#c71c64,#8134af_62%,#515bd4)] px-4 py-2.5 text-center text-sm font-bold text-white">
+      Dotfluence for creators is launching soon. <span className="inline-block font-medium">Sign-ups open at launch.</span>
+    </p>
+  );
+}
+
 function PrimaryCta({ audience, className }: { audience: Audience; className?: string }) {
-  if (audience === "creator") return <a href={platformLinks.creator.signup} className={cn("creator-button !min-h-10 !px-4 whitespace-nowrap text-sm", className)}>Join free</a>;
+  if (audience === "creator") return <CreatorSignup className={cn("!min-h-10 !px-4 whitespace-nowrap text-sm", className)}>Join free</CreatorSignup>;
   if (audience === "brand") return <a href={platformLinks.brand.signup} className={cn("brand-button !min-h-10 !px-4 whitespace-nowrap text-sm", className)}>Start free</a>;
   return null;
 }
@@ -79,7 +93,7 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const links = audience === "creator" ? CREATOR_NAV : audience === "brand" ? BRAND_NAV : [];
-  const login = audience === "creator" ? platformLinks.creator.login : platformLinks.brand.login;
+  const login = audience === "brand" ? platformLinks.brand.login : CREATORS_OPEN ? platformLinks.creator.login : null;
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -103,7 +117,7 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
             <>
               <Link to="/creators" className="nav-link hidden sm:inline-flex">For creators</Link>
               <Link to="/brands" className="nav-link hidden sm:inline-flex">For brands</Link>
-              <a href={platformLinks.creator.login} className="rounded-full border border-white/15 px-4 py-2 text-sm font-bold hover:bg-white/5">Log in</a>
+              <a href={login ?? platformLinks.brand.login} className="rounded-full border border-white/15 px-4 py-2 text-sm font-bold hover:bg-white/5">Log in</a>
             </>
           ) : (
             <>
@@ -113,7 +127,7 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
                   {theme === "light" ? <Moon className="size-[18px]" aria-hidden="true" /> : <Sun className="size-[18px]" aria-hidden="true" />}
                 </button>
               )}
-              <a href={login} className="nav-link hidden whitespace-nowrap sm:inline-flex">Log in</a>
+              {login && <a href={login} className="nav-link hidden whitespace-nowrap sm:inline-flex">Log in</a>}
               <PrimaryCta audience={audience} />
               <button type="button" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls="site-menu"
                 className={cn("grid size-10 place-items-center rounded-full border border-current/15", audience === "brand" ? "xl:hidden" : "lg:hidden")} aria-label={open ? "Close menu" : "Open menu"}>
@@ -135,7 +149,7 @@ export function SiteNav({ audience, theme, onToggleTheme }: { audience: Audience
             ))}
           </ul>
           <div className="mx-auto mt-3 flex max-w-6xl flex-wrap gap-2 px-1 text-sm font-semibold">
-            <a href={login} className="rounded-full border border-current/15 px-4 py-2">Log in</a>
+            {login && <a href={login} className="rounded-full border border-current/15 px-4 py-2">Log in</a>}
             {audience === "brand" && <a href={platformLinks.agency.signup} className="rounded-full border border-current/15 px-4 py-2">Agency sign up</a>}
             {onToggleTheme && (
               <button type="button" onClick={onToggleTheme} className="inline-flex items-center gap-2 rounded-full border border-current/15 px-4 py-2 sm:hidden">
@@ -177,10 +191,10 @@ export function SiteFooter({ audience }: { audience: Audience }) {
         <div>
           <p className="text-sm font-extrabold">Get started</p>
           <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
-            <li><a href={platformLinks.creator.signup} className="hover:text-[var(--ink)]">Creator sign up</a></li>
+            <li>{CREATORS_OPEN ? <a href={platformLinks.creator.signup} className="hover:text-[var(--ink)]">Creator sign up</a> : "Creators: coming soon"}</li>
             <li><a href={platformLinks.brand.signup} className="hover:text-[var(--ink)]">Brand sign up</a></li>
             <li><a href={platformLinks.agency.signup} className="hover:text-[var(--ink)]">Agency sign up</a></li>
-            <li><a href={platformLinks.creator.freeScore()} className="hover:text-[var(--ink)]">Free Instagram score</a></li>
+            {CREATORS_OPEN && <li><a href={platformLinks.creator.freeScore()} className="hover:text-[var(--ink)]">Free Instagram score</a></li>}
             <li><a href={platformLinks.contact} className="hover:text-[var(--ink)]">Talk to us</a></li>
           </ul>
         </div>
@@ -211,6 +225,7 @@ export function PageShell({ audience, children }: { audience: Audience; children
     <div className={cn(THEME[audience], "relative flex min-h-screen flex-col")} data-theme={audience === "brand" ? theme : undefined}>
       {audience !== "brand" && <Bubbles className="!fixed" />}
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
+      {audience === "creator" && !CREATORS_OPEN && <CreatorSoonBanner />}
       <SiteNav audience={audience} theme={theme} onToggleTheme={audience === "brand" ? toggleTheme : undefined} />
       <main id="main" className="relative z-[1] flex-1">{children}</main>
       <SiteFooter audience={audience} />
@@ -318,8 +333,8 @@ export function CtaBand({ audience, title, body }: { audience: "creator" | "bran
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           {audience === "creator" ? (
             <>
-              <a href={platformLinks.creator.signup} className="creator-button">Join free <ArrowRight className="size-4" aria-hidden="true" /></a>
-              <a href={platformLinks.creator.freeScore()} className="inline-flex min-h-12 items-center rounded-2xl border border-white/20 px-5 font-bold hover:bg-white/5">Get my free score</a>
+              <CreatorSignup>Join free <ArrowRight className="size-4" aria-hidden="true" /></CreatorSignup>
+              {CREATORS_OPEN && <a href={platformLinks.creator.freeScore()} className="inline-flex min-h-12 items-center rounded-2xl border border-white/20 px-5 font-bold hover:bg-white/5">Get my free score</a>}
             </>
           ) : (
             <>

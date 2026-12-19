@@ -1,8 +1,7 @@
 import { ArrowRight, BellRing, CalendarCheck, CircleDollarSign, FileCheck2, FileDown, FileSignature, Gift, Hash, Inbox, Link2, ListChecks, LogOut, MessageSquareText, Receipt, Search, ShieldCheck, Smartphone, Wallet, Zap } from "lucide-react";
-import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { CreatorSignup, CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, Reveal, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { Sticker } from "@/components/site/Motion";
 import { CampaignsPhone, PaymentTrack, Tile } from "@/components/site/CreatorMockups";
-import { platformLinks } from "@/lib/platformLinks";
 
 const PROTECTION = [
   { Icon: CalendarCheck, title: "The date is fixed first", body: "A brand can’t publish a paid campaign without a payment deadline, and can’t change it once it’s live. You see it before you apply." },
@@ -68,7 +67,7 @@ const CreatorCampaigns = () => {
         eyebrow="Campaigns & getting paid"
         title={<>See your pay and your payday <em className="creator-gradient-text">before you say yes.</em></>}
         body="On Dotfluence every paid campaign shows what you’ll earn and the brand’s payment deadline, before you apply. The brand pays us, and we pay you. Simple."
-        actions={<a href={platformLinks.creator.signup} className="creator-button">Find campaigns <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        actions={<CreatorSignup>Find campaigns <ArrowRight className="size-4" aria-hidden="true" /></CreatorSignup>}
         stickers={<><Sticker className="left-0 top-16" rotate={-7} delay={0}>📅 Paid by 30 Jan</Sticker><Sticker className="bottom-20 right-0" rotate={6} delay={1.5}>✅ Post verified</Sticker></>}
         visual={<CampaignsPhone />}
       />

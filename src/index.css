@@ -58,6 +58,7 @@
     box-shadow: 0 10px 26px #8134af44; transition: transform .15s ease, box-shadow .15s ease;
   }
   .creator-button:hover { transform: translateY(-1px); box-shadow: 0 14px 30px #8134af55; }
+  .creator-soon, .creator-soon:hover { transform: none; cursor: default; opacity: .85; box-shadow: none; }
   .creator-ghost {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 16px;
     border-radius: 999px; font-weight: 700; color: var(--ink); background: #ffffffb3; border: 1px solid var(--line);

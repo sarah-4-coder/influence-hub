@@ -1,8 +1,7 @@
 import { ArrowRight, BadgeCheck, Eye, Inbox, Lock, MousePointerClick, QrCode, RefreshCw, Share2, Sparkles, Star, Tags } from "lucide-react";
-import { CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
+import { CreatorSignup, CtaBand, FeatureGrid, FeatureList, Hero, NextPage, PageShell, SectionTitle, Split, usePageMeta } from "@/components/site/Layout";
 import { Sticker } from "@/components/site/Motion";
 import { LeadCard, MediaKitPhone } from "@/components/site/CreatorMockups";
-import { platformLinks } from "@/lib/platformLinks";
 
 const EXTRAS = [
   { Icon: Tags, title: "Your services and prices", body: "List up to 6 services, like a Reel, a Story set, a carousel or UGC, each with your price or ‘Contact for pricing’." },
@@ -28,7 +27,7 @@ const CreatorMediaKit = () => {
         eyebrow="Your media kit"
         title={<>One link to show brands <em className="creator-gradient-text">your best work.</em></>}
         body="Your media kit fills itself from Instagram: your numbers, your score and your best posts. Share the link, and brands can hire you from it."
-        actions={<a href={platformLinks.creator.signup} className="creator-button">Make my media kit <ArrowRight className="size-4" aria-hidden="true" /></a>}
+        actions={<CreatorSignup>Make my media kit <ArrowRight className="size-4" aria-hidden="true" /></CreatorSignup>}
         stickers={<><Sticker className="left-0 top-20" rotate={-8} delay={0}>🔗 One link</Sticker><Sticker className="right-0 top-1/2" rotate={7} delay={1.3}>👋 Hire me</Sticker></>}
         visual={<MediaKitPhone />}
       />
